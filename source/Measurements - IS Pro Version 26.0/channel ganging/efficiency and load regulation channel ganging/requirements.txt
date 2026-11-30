@@ -1,3 +1,4 @@
 ni-measurement-plugin-sdk-service>=3.1.0
 nidcpower>=1.6.0
 click>=8.5.1
+exceptiongroup>=1.2; python_version < "3.11"

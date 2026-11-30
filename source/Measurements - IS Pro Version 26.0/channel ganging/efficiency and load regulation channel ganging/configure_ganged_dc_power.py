@@ -11,6 +11,7 @@ energizing a DUT. Physical synchronization has not been validated.
 
 import logging
 import math
+import sys
 from collections.abc import Iterator, Sequence
 from contextlib import contextmanager
 from dataclasses import dataclass, replace
@@ -28,6 +29,9 @@ from nidcpower import (
     SourceMode,
     TriggerType,
 )
+
+if sys.version_info < (3, 11):
+    from exceptiongroup import BaseExceptionGroup, ExceptionGroup
 
 
 class ModeOfOperation(Enum):
@@ -216,6 +220,11 @@ class ResolvedPin(NamedTuple):
     device_name: str
     channel: str
 
+    @property
+    def channel_name(self) -> str:
+        """Return the channel name without its device prefix."""
+        return self.channel.rpartition("/")[2]
+
 
 def resolve_pin(session_infos: Sequence[SessionInformation], pin: str) -> ResolvedPin:
     """Resolve a pin to its single NI-DCPower session, device and channel."""
@@ -228,17 +237,17 @@ def resolve_pin(session_infos: Sequence[SessionInformation], pin: str) -> Resolv
     if len(matches) != 1:
         raise ValueError(f"Pin {pin!r} must map to exactly one NI-DCPower channel.")
     info, mapped_channel = matches[0]
-    device_name, separator, channel = mapped_channel.rpartition("/")
+    device_name, separator, _ = mapped_channel.rpartition("/")
     if not separator:
-        device_name, channel = info.resource_name, mapped_channel
-    return ResolvedPin(info.session, device_name, channel)
+        device_name = info.resource_name
+    return ResolvedPin(info.session, device_name, mapped_channel)
 
 
 def trigger_terminal(pin: ResolvedPin, signal: str) -> str:
     """Return the device-specific trigger terminal for a channel."""
-    if pin.session.instrument_model == "NI PXI-4132":
+    if pin.session.channels[pin.device_name].instrument_model == "NI PXI-4132":
         return f"/{pin.device_name}/{signal}"
-    return build_trigger_terminal(pin.device_name, pin.channel, signal)
+    return build_trigger_terminal(pin.device_name, pin.channel_name, signal)
 
 
 def configure_channel_settings(
@@ -441,7 +450,7 @@ class GangedSession:
         if len(set(resources)) != len(resources):
             raise ValueError("A channel group cannot contain duplicate resources.")
         channels = tuple(resolve_pin(session_infos, resource) for resource in resources)
-        if len({(pin.device_name, pin.channel) for pin in channels}) != len(channels):
+        if len({(pin.device_name, pin.channel_name) for pin in channels}) != len(channels):
             raise ValueError("Resources in a channel group must map to distinct channels.")
         return channels
 
@@ -465,8 +474,8 @@ class GangedSession:
 
     def validate_distinct_group(self, other: "GangedSession") -> None:
         """Reject physical channels shared by two groups."""
-        if {(pin.device_name, pin.channel) for pin in self._channels} & {
-            (pin.device_name, pin.channel) for pin in other._channels
+        if {(pin.device_name, pin.channel_name) for pin in self._channels} & {
+            (pin.device_name, pin.channel_name) for pin in other._channels
         }:
             raise ValueError("Source and load groups must not share a channel.")
 
@@ -574,7 +583,9 @@ class GangedSession:
                     try:
                         operation(pin)
                     except Exception as exc:
-                        logging.exception("Failed to %s %s/%s", name, pin.device_name, pin.channel)
+                        logging.exception(
+                            "Failed to %s %s/%s", name, pin.device_name, pin.channel_name
+                        )
                         errors.append(exc)
         if errors:
             raise ExceptionGroup("Failed to clean up NI-DCPower channels", errors)

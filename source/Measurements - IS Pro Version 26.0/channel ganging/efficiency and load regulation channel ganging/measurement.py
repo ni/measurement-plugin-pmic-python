@@ -27,6 +27,9 @@ from configure_ganged_dc_power import (
 from ni.protobuf.types.xydata_pb2 import DoubleXYData
 from ni_measurement_plugin_sdk_service.session_management import INSTRUMENT_TYPE_NI_DCPOWER
 
+if sys.version_info < (3, 11):
+    from exceptiongroup import BaseExceptionGroup
+
 MeasurementResult = tuple[
     str,
     list[float],
