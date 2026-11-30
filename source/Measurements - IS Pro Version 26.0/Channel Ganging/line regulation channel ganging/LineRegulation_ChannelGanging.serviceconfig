@@ -12,7 +12,7 @@
       "version": "1.0.0.0",
       "annotations": {
         "ni/service.description": "Line regulation measurement with multiple power supplies and e-loads for PMIC.",
-        "ni/service.collection": "PMIC - GANGING/STACKING",
+        "ni/service.collection": "PMIC - GANGING",
         "ni/service.tags": []
       }
     }
