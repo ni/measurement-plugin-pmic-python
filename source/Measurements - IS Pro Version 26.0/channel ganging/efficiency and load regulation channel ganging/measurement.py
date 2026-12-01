@@ -434,8 +434,7 @@ def measure(
                             load, voltage_values, load_values, source_delay, aperture_time
                         )
                         source.initiate_sweep(load)
-                        source.wait_for_sweep()
-                        load.wait_for_sweep()
+                        # The timeout applies to each fetch, not the entire sweep.
                         for _ in range(source_sweep_points * load_sweep_points):
                             source_voltage, source_current = source.fetch_channel_group()
                             load_voltage, load_current = load.fetch_channel_group()
@@ -453,6 +452,8 @@ def measure(
                                 * 100
                             )
                             yield result()
+                        source.wait_for_sweep()
+                        load.wait_for_sweep()
                         status = "The measurement is performed successfully"
     else:
         raise ValueError(f"Unsupported mode of operation: {mode_of_operation}")

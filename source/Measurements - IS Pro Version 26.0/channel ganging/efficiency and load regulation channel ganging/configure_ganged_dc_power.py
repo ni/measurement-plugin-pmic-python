@@ -2,15 +2,13 @@
 
 Series ganging divides voltage settings by the number of channels, sums the measured voltages
 and averages the measured currents. Parallel ganging divides current settings, averages the
-measured voltages and sums the measured currents. Manual ganging applies every setting unchanged
-and reports NaN measurements.
+measured voltages and sums the measured currents.
 
 Verify device-specific wiring, sensing, trigger routing and safe load sharing before
 energizing a DUT. Physical synchronization has not been validated.
 """
 
 import logging
-import math
 import sys
 from collections.abc import Iterator, Sequence
 from contextlib import contextmanager
@@ -64,7 +62,6 @@ class SystemConfiguration(Enum):
 
     Series = 0
     Parallel = 1
-    Manual = 2
 
 
 class PowerOnOutputFunction(Enum):
@@ -410,8 +407,6 @@ def _aggregate(
 ) -> tuple[float, float]:
     if not readings:
         raise ValueError("At least one reading is required.")
-    if topology == SystemConfiguration.Manual:
-        return math.nan, math.nan
     voltage = sum(reading[0] for reading in readings)
     current = sum(reading[1] for reading in readings)
     if topology == SystemConfiguration.Parallel:
