@@ -2,8 +2,7 @@
 
 A ganged group is one master and zero or more slave pins, each resolved to one NI-DCPower
 channel. Series ganging divides voltage settings by the number of channels and sums the measured
-voltages. Parallel ganging divides current settings and averages the measured voltages. Manual
-ganging applies every setting unchanged and reports NaN measurements.
+voltages. Parallel ganging divides current settings and averages the measured voltages.
 
 The sessions are opened and closed by the Measurement Plug-In SDK; nothing here closes a session.
 """
@@ -33,7 +32,6 @@ class SystemConfiguration(Enum):
 
     SERIES = 0
     PARALLEL = 1
-    MANUAL = 2
 
 
 class LimitSymmetry(Enum):
@@ -330,16 +328,12 @@ class GangedSession:
         channel.measure_trigger_type = nidcpower.TriggerType.DIGITAL_EDGE
         channel.digital_edge_measure_trigger_input_terminal = input_terminal
 
-    def fetch_voltage(self) -> float:
+    def fetch_voltage(self, timeout: float | hightime.timedelta = FETCH_TIMEOUT) -> float:
         """Fetch one voltage measurement of every channel and combine them for the ganging."""
-        voltages = [
-            channel.fetch_multiple(1, FETCH_TIMEOUT)[0].voltage for channel in self.channels
-        ]
+        voltages = [channel.fetch_multiple(1, timeout)[0].voltage for channel in self.channels]
         if self.config == SystemConfiguration.SERIES:
             return sum(voltages)
-        if self.config == SystemConfiguration.PARALLEL:
-            return sum(voltages) / len(voltages)
-        return math.nan
+        return sum(voltages) / len(voltages)
 
 
 def build_terminal_name(ganged_channel: GangedChannel, local_terminal_name: str) -> str:

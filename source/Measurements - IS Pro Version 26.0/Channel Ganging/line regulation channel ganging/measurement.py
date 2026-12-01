@@ -3,6 +3,7 @@
 import logging
 import pathlib
 import sys
+from collections.abc import Generator
 
 import click
 import ni_measurement_plugin_sdk_service as nims
@@ -132,16 +133,16 @@ def _configure_and_settle_load(
     SystemConfiguration.PARALLEL,
     enum_type=SystemConfiguration,
 )
-@measurement_service.configuration("Source voltage level range", nims.DataType.Double, 20.0)
+@measurement_service.configuration("Source voltage level range (V)", nims.DataType.Double, 20.0)
 @measurement_service.configuration(
     "Source limit symmetry",
     nims.DataType.Enum,
     LimitSymmetry.ASYMMETRIC,
     enum_type=LimitSymmetry,
 )
-@measurement_service.configuration("Source current limit range", nims.DataType.Double, 25.0)
-@measurement_service.configuration("Source current limit low", nims.DataType.Double, -0.6)
-@measurement_service.configuration("Source current limit high", nims.DataType.Double, 25.0)
+@measurement_service.configuration("Source current limit range (A)", nims.DataType.Double, 25.0)
+@measurement_service.configuration("Source current limit low (A)", nims.DataType.Double, -0.6)
+@measurement_service.configuration("Source current limit high (A)", nims.DataType.Double, 25.0)
 @measurement_service.configuration(
     "Source transient response",
     nims.DataType.Enum,
@@ -151,14 +152,16 @@ def _configure_and_settle_load(
 @measurement_service.configuration(
     "Source sense", nims.DataType.Enum, SenseMode.REMOTE, enum_type=SenseMode
 )
-@measurement_service.configuration("Source start voltage", nims.DataType.Double, 6.0)
+@measurement_service.configuration("Source start voltage (V)", nims.DataType.Double, 6.0)
 @measurement_service.configuration(
-    "Source current sweep points or points per decade", nims.DataType.Int32, 10
+    "Source voltage sweep points or points per decade", nims.DataType.Int32, 10
 )
-@measurement_service.configuration("Source stop voltage", nims.DataType.Double, 14.0)
-@measurement_service.configuration("Source voltage gain bandwidth", nims.DataType.Double, 2000.0)
+@measurement_service.configuration("Source stop voltage (V)", nims.DataType.Double, 14.0)
 @measurement_service.configuration(
-    "Source voltage compensation frequency", nims.DataType.Double, 3530.0
+    "Source voltage gain bandwidth (Hz)", nims.DataType.Double, 2000.0
+)
+@measurement_service.configuration(
+    "Source voltage compensation frequency (Hz)", nims.DataType.Double, 3530.0
 )
 @measurement_service.configuration("Source voltage pole-zero ratio", nims.DataType.Double, 2.0)
 # Load settings
@@ -168,14 +171,16 @@ def _configure_and_settle_load(
     SystemConfiguration.PARALLEL,
     enum_type=SystemConfiguration,
 )
-@measurement_service.configuration("Load current level", nims.DataType.Double, 1.0)
-@measurement_service.configuration("Load current level range", nims.DataType.Double, 80.0)
+@measurement_service.configuration("Load current level (A)", nims.DataType.Double, 1.0)
+@measurement_service.configuration("Load current level range (A)", nims.DataType.Double, 80.0)
 @measurement_service.configuration(
     "Load limit symmetry", nims.DataType.Enum, LimitSymmetry.SYMMETRIC, enum_type=LimitSymmetry
 )
-@measurement_service.configuration("Load voltage limit range", nims.DataType.Double, 6.0)
-@measurement_service.configuration("Load voltage limit low", nims.DataType.Double, 0.0)
-@measurement_service.configuration("Load voltage limit high", nims.DataType.Double, float("inf"))
+@measurement_service.configuration("Load voltage limit range (V)", nims.DataType.Double, 6.0)
+@measurement_service.configuration("Load voltage limit low (V)", nims.DataType.Double, 0.0)
+@measurement_service.configuration(
+    "Load voltage limit high (V)", nims.DataType.Double, float("inf")
+)
 @measurement_service.configuration(
     "Load transient response",
     nims.DataType.Enum,
@@ -186,16 +191,18 @@ def _configure_and_settle_load(
     "Load sense", nims.DataType.Enum, SenseMode.REMOTE, enum_type=SenseMode
 )
 # Measurement settings
-@measurement_service.configuration("DUT setup time", nims.DataType.Double, 1.0)
-@measurement_service.configuration("Source delay", nims.DataType.Double, 0.005)
+@measurement_service.configuration("DUT setup time (s)", nims.DataType.Double, 1.0)
+@measurement_service.configuration("Source delay (s)", nims.DataType.Double, 0.005)
 # Aperture time is the ADC integration time for a voltage or current reading.
-@measurement_service.configuration("Aperture time", nims.DataType.Double, 0.005)
-@measurement_service.configuration("Load current gain bandwidth", nims.DataType.Double, 14000.0)
+@measurement_service.configuration("Aperture time (s)", nims.DataType.Double, 0.005)
 @measurement_service.configuration(
-    "Load current compensation frequency", nims.DataType.Double, 180000.0
+    "Load current gain bandwidth (Hz)", nims.DataType.Double, 14000.0
+)
+@measurement_service.configuration(
+    "Load current compensation frequency (Hz)", nims.DataType.Double, 180000.0
 )
 @measurement_service.configuration("Load current pole-zero ratio", nims.DataType.Double, 0.3)
-@measurement_service.configuration("Nominal output voltage", nims.DataType.Double, 1.0)
+@measurement_service.configuration("Nominal output voltage (V)", nims.DataType.Double, 1.0)
 @measurement_service.configuration(
     "Source sweep type", nims.DataType.Enum, SweepType.LOGARITHMIC, enum_type=SweepType
 )
@@ -219,7 +226,7 @@ def measure(
     source_transient_response: TransientResponse,
     source_sense: SenseMode,
     source_start_voltage: float,
-    source_current_sweep_points_or_points_per_decade: int,
+    source_voltage_sweep_points_or_points_per_decade: int,
     source_stop_voltage: float,
     source_voltage_gain_bandwidth: float,
     source_voltage_compensation_frequency: float,
@@ -241,7 +248,7 @@ def measure(
     load_current_pole_zero_ratio: float,
     nominal_output_voltage: float,
     source_sweep_type: SweepType,
-) -> MeasurementResult:
+) -> Generator[MeasurementResult, None, MeasurementResult]:
     """Sweep the ganged source voltage and measure the ganged load voltage."""
     if not source_master_resource_name or not load_master_resource_name:
         raise ValueError("The source and load master resource names are required.")
@@ -249,7 +256,7 @@ def measure(
         source_sweep_type,
         source_start_voltage,
         source_stop_voltage,
-        source_current_sweep_points_or_points_per_decade,
+        source_voltage_sweep_points_or_points_per_decade,
     )
     if not voltage_values:
         raise ValueError(
@@ -345,17 +352,24 @@ def measure(
                 load.wait_for_event(nidcpower.Event.SOURCE_COMPLETE)
 
                 sequence_timeout = len(voltage_values) * (source_delay + aperture_time) + 1.0
+                source_voltages = []
+                load_voltages = []
+                for _ in voltage_values:
+                    source_voltages.append(source.fetch_voltage(sequence_timeout))
+                    load_voltages.append(load.fetch_voltage(sequence_timeout))
+                    deviations = calculate_voltage_deviation(load_voltages, nominal_output_voltage)
+                    yield (
+                        source_voltages,
+                        load_voltages,
+                        deviations,
+                        DoubleXYData(x_data=source_voltages, y_data=load_voltages),
+                        DoubleXYData(x_data=source_voltages, y_data=deviations),
+                    )
                 for channel in source.channels:
                     channel.wait_for_event(
                         nidcpower.Event.SEQUENCE_ITERATION_COMPLETE,
                         timeout=sequence_timeout,
                     )
-
-                source_voltages = []
-                load_voltages = []
-                for _ in voltage_values:
-                    source_voltages.append(source.fetch_voltage())
-                    load_voltages.append(load.fetch_voltage())
                 load.abort()
                 source.abort()
             finally:
