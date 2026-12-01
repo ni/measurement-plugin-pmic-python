@@ -1,13 +1,19 @@
 # PSRR
 This service performs PSRR measurement for PMIC.
 
+Configure a pin map for the source, load, FGEN, and scope resource inputs. The
+source and load must map to distinct NI-DCPower channels. The FGEN and scope
+resource inputs select their instruments; use the existing channel controls to
+choose the FGEN output and scope Vin/Vout channels.
+
 ## Hardware Setup
    ![alt text](meas-images/hw-setup-psrr.png)
 
 ## InstrumentStudio Panel
 
 ### Note:
-By default, the application uses the LabVIEW GUI. If you want to switch to the Measurement UI Editor GUI, update the file name in 'measurement.py', by modifying the ui_file_paths parameter as shown below:
+By default, the application uses the Measurement UI Editor GUI. To switch
+between the available UIs, update `ui_file_paths` in `measurement.py`:
 
 i. LabVIEW GUI:
 

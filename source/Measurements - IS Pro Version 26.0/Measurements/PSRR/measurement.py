@@ -27,8 +27,6 @@ from typing import Generator, Tuple # For type hinting of generator return value
 import click
 import ni_measurement_plugin_sdk_service as nims
 import nidcpower      # For controlling source and load
-import nifgen         # For controlling function generator 
-import niscope        # For controlling oscilloscope for ripple capture
 import numpy as np    # For numeric array processing
 from ni.protobuf.types.xydata_pb2 import DoubleXYData  # XY container for graph outputs
 
@@ -42,6 +40,7 @@ from _helpers import (
     configure_source_resource,
     create_sweep_frequencies,
     configure_fgen,
+    shutdown_instruments,
 )
 
 _logger = logging.getLogger(__name__)
@@ -61,7 +60,7 @@ service_directory = pathlib.Path(script_or_exe).resolve().parent
 # e.g. [service_directory / "PSRR.measui", service_directory / "OtherView.measui"].
 measurement_service = nims.MeasurementService(
     service_config_path=service_directory / "PSRR_PMIC.serviceconfig",
-    ui_file_paths=[service_directory / "PSRR_PMIC.vi"],
+    ui_file_paths=[service_directory / "PSRR_PMIC.measui"],
 )
 
 
@@ -70,17 +69,23 @@ measurement_service = nims.MeasurementService(
 @measurement_service.configuration("Nominal output voltage (V)", nims.DataType.Double, 3.3)
 @measurement_service.configuration("DUT setup time (s)", nims.DataType.Double, 1.0)
 # Source Configuration
-@measurement_service.configuration("Source resource name", nims.DataType.String, "NISMU1")
+@measurement_service.configuration(
+    "Source resource name", nims.DataType.IOResource, "NISMU1",
+    instrument_type=nims.session_management.INSTRUMENT_TYPE_NI_DCPOWER)
 @measurement_service.configuration("Source voltage level (V)", nims.DataType.Double, 20.0)
 @measurement_service.configuration("Source current limit (A)", nims.DataType.Double, 0.5)
 @measurement_service.configuration("Source sense", nims.DataType.String, "Remote")
 # Load Configuration
-@measurement_service.configuration("Load resource name", nims.DataType.String, "NISMU2")
+@measurement_service.configuration(
+    "Load resource name", nims.DataType.IOResource, "NISMU2",
+    instrument_type=nims.session_management.INSTRUMENT_TYPE_NI_DCPOWER)
 @measurement_service.configuration("Load current level (A)", nims.DataType.Double, 0.050)
 @measurement_service.configuration("Load voltage limit (V)", nims.DataType.Double, 5.0)
 @measurement_service.configuration("Load sense", nims.DataType.String, "Remote")
 # FGEN Configuration
-@measurement_service.configuration("FGEN resource name", nims.DataType.String, "NIFGEN")
+@measurement_service.configuration(
+    "FGEN resource name", nims.DataType.IOResource, "NIFGEN",
+    instrument_type=nims.session_management.INSTRUMENT_TYPE_NI_FGEN)
 @measurement_service.configuration("FGEN channel name", nims.DataType.String, "0")
 @measurement_service.configuration("FGEN load impedance (ohm)", nims.DataType.Double, 1.0e6)
 @measurement_service.configuration("FGEN pk-pk amplitude (V)", nims.DataType.Double, 1.0)
@@ -89,7 +94,9 @@ measurement_service = nims.MeasurementService(
 @measurement_service.configuration("FGEN sweep type", nims.DataType.String, "Logarithmic")
 @measurement_service.configuration("FGEN points or points per decade", nims.DataType.Int32, 8)
 # Scope Configuration
-@measurement_service.configuration("Scope resource name", nims.DataType.String, "NISCOPE1")
+@measurement_service.configuration(
+    "Scope resource name", nims.DataType.IOResource, "NISCOPE1",
+    instrument_type=nims.session_management.INSTRUMENT_TYPE_NI_SCOPE)
 @measurement_service.configuration("Scope Vin channel", nims.DataType.String, "0")
 @measurement_service.configuration("Scope Vout channel", nims.DataType.String, "1")
 @measurement_service.configuration("Scope samples per cycle", nims.DataType.Int32, 100_000)
@@ -146,104 +153,99 @@ def measure(
     num_points = len(freqs)                    # Number of frequency points to sweep
     vin_ripple = np.full(num_points, np.nan)   # Vin ripple values corresponding to the frequencies in freqs
     vout_ripple = np.full(num_points, np.nan)  # Vout ripple values corresponding to the frequencies in freqs
-    # Sessions created inside try so partial failures still get cleaned up
-    source_session = None 
-    load_session = None
-    fgen = None
-    scope = None
+    pins = [source_resource_name, load_resource_name, fgen_resource_name, scope_resource_name]
+    with measurement_service.context.reserve_sessions(pins) as reservation:
+        with (
+            reservation.initialize_nidcpower_sessions(),
+            reservation.initialize_nifgen_session() as fgen_info,
+            reservation.initialize_niscope_session() as scope_info,
+        ):
+            fgen = fgen_info.session
+            scope = scope_info.session
+            source_connection = reservation.get_nidcpower_connection(source_resource_name)
+            load_connection = reservation.get_nidcpower_connection(load_resource_name)
+            if (source_connection.session is load_connection.session
+                    and source_connection.channel_name == load_connection.channel_name):
+                raise ValueError("Source and load must map to different NI-DCPower channels.")
+            source_session = source_connection.session.channels[source_connection.channel_name]
+            load_session = load_connection.session.channels[load_connection.channel_name]
 
-    try:
-        source_session = nidcpower.Session(resource_name=source_resource_name) # Create a session for the source instrument
-        load_session = nidcpower.Session(resource_name=load_resource_name) # Create a session for the load instrument
-        fgen = nifgen.Session(resource_name=fgen_resource_name) # Create a session for the function generator
-        scope = niscope.Session(resource_name=scope_resource_name) # Create a session for the oscilloscope
+            try:
+                # Source: DC voltage source
+                configure_source_resource(
+                    source_session, source_voltage_level, source_current_limit,
+                    _SENSE_MAP[source_sense.upper()])
 
-        # Source: DC voltage source
-        configure_source_resource(
-            source_session, source_voltage_level, source_current_limit,
-            _SENSE_MAP[source_sense.upper()])
+                # FGEN: sine at first frequency
+                configure_fgen(
+                    fgen, fgen_load_impedance, fgen_pk_pk_amplitude, fgen_start_frequency,
+                    fgen_channel_name)
 
-        # FGEN: sine at first frequency
-        configure_fgen(
-            fgen, fgen_load_impedance, fgen_pk_pk_amplitude, fgen_start_frequency,
-            fgen_channel_name)
+                # Load: DC current sink
+                load_device = load_connection.channel_name.rpartition("/")[0]
+                load_instrument = load_connection.session.channels[load_device]
+                configure_load_resource(
+                    load_session, load_current_level, load_voltage_limit,
+                    load_instrument.instrument_model, _SENSE_MAP[load_sense.upper()])
 
-        # Load: DC current sink
-        configure_load_resource(
-            load_session, load_current_level, load_voltage_limit,
-            _SENSE_MAP[load_sense.upper()])
+                # Scope channel characteristics (in = Vin, out = Vout)
+                configure_scope_channels(
+                    scope, scope_input_impedance, scope_vin_channel, scope_vout_channel)
 
-        # Scope channel characteristics (in = Vin, out = Vout)
-        configure_scope_channels(
-            scope, scope_input_impedance, scope_vin_channel, scope_vout_channel)
+                # DC pre-check of Vin and Vout before starting the frequency sweep
+                time.sleep(dut_setup_time)  # Wait for the source and load to settle
+                m1 = source_session.measure_multiple()[0]
+                m2 = load_session.measure_multiple()[0]
+                _logger.info("DC pre-check: Vin set=%.3f V meas=%.3f V Iin=%.1f mA",
+                             source_voltage_level, m1.voltage, m1.current * 1e3)
+                _logger.info("DC pre-check: Vout exp=%.3f V meas=%.3f V Iload=%.1f mA",
+                             nominal_output_voltage, m2.voltage, abs(m2.current) * 1e3)
+                if abs(m1.voltage - source_voltage_level) > 0.1:
+                    _logger.warning("Vin out of tolerance")
+                if abs(m2.voltage - nominal_output_voltage) > 0.25:
+                    _logger.warning("Vout out of tolerance")
 
-        # DC pre-check of Vin and Vout before starting the frequency sweep
-        time.sleep(dut_setup_time)  # Wait for the source and load to settle
-        m1 = source_session.measure_multiple()[0]
-        m2 = load_session.measure_multiple()[0]
-        _logger.info("DC pre-check: Vin set=%.3f V meas=%.3f V Iin=%.1f mA",
-                     source_voltage_level, m1.voltage, m1.current * 1e3)
-        _logger.info("DC pre-check: Vout exp=%.3f V meas=%.3f V Iload=%.1f mA",
-                     nominal_output_voltage, m2.voltage, abs(m2.current) * 1e3)
-        if abs(m1.voltage - source_voltage_level) > 0.1:
-            _logger.warning("Vin out of tolerance")
-        if abs(m2.voltage - nominal_output_voltage) > 0.25:
-            _logger.warning("Vout out of tolerance")
+                # Input channel vertical range ~ injection level
+                vin_range = max(2.0 * fgen_pk_pk_amplitude, 0.05)
 
-        # Input channel vertical range ~ injection level
-        vin_range = max(2.0 * fgen_pk_pk_amplitude, 0.05)
+                # Frequency sweep
+                for i, f in enumerate(freqs):
+                    configure_fgen_sine(fgen, fgen_pk_pk_amplitude, f, fgen_channel_name)
+                    if i == 0:
+                        time.sleep(dut_setup_time)  # Settle only at the first frequency
+                    # Compute the sample rate and number of points for the scope acquisition
+                    sample_rate, num_pts = compute_acquisition_plan(
+                        f, scope_samples_per_cycle, scope_minimum_sample_rate,
+                        scope_maximum_sample_rate, scope_number_of_cycles)
+                    # Acquire Vin and Vout ripple at the current frequency
+                    w0, w1 = acquire_ripple(
+                        scope, sample_rate, num_pts, vin_range, scope_vout_range,
+                        scope_probe_attenuation_vin, scope_probe_attenuation_vout,
+                        scope_vin_channel, scope_vout_channel)
 
-        # Frequency sweep 
-        for i, f in enumerate(freqs):
-            configure_fgen_sine(fgen, fgen_pk_pk_amplitude, f, fgen_channel_name)
-            if i == 0:
-                time.sleep(dut_setup_time)  # Settle only at the first frequency
-            # Compute the sample rate and number of points for the scope acquisition
-            sample_rate, num_pts = compute_acquisition_plan(
-                f, scope_samples_per_cycle, scope_minimum_sample_rate,
-                scope_maximum_sample_rate, scope_number_of_cycles)
-            # Acquire Vin and Vout ripple at the current frequency
-            w0, w1 = acquire_ripple(
-                scope, sample_rate, num_pts, vin_range, scope_vout_range,
-                scope_probe_attenuation_vin, scope_probe_attenuation_vout,
-                scope_vin_channel, scope_vout_channel)
+                    # Actual (coerced) sample interval, needed for a correct reference phase.
+                    dt = w1.x_increment
+                    # Narrowband lock-in RMS of the ripple at the injection frequency
+                    vin_ripple[i] = compute_ac_rms_lockin(w0.samples, dt, f)
+                    vout_ripple[i] = compute_ac_rms_lockin(w1.samples, dt, f)
 
-            # Actual (coerced) sample interval, needed for a correct reference phase.
-            dt = w1.x_increment
-            # Narrowband lock-in RMS of the ripple at the injection frequency
-            vin_ripple[i] = compute_ac_rms_lockin(w0.samples, dt, f)
-            vout_ripple[i] = compute_ac_rms_lockin(w1.samples, dt, f)
+                    # PSRR in dB from the input/output ripple ratio
+                    psrr = abs(20.0 * math.log10(vout_ripple[i] / vin_ripple[i]))
+                    # Per-point diagnostic log line
+                    _logger.info(
+                        "[%3d/%d] f=%12.1f Hz  Vin=%8.3f mVrms  Vout=%10.3f uVrms  "
+                        "PSRR=%7.2f dB",
+                        i + 1, num_points, f, vin_ripple[i] * 1e3, vout_ripple[i] * 1e6,
+                        psrr)
 
-            # PSRR in dB from the input/output ripple ratio
-            psrr = abs(20.0 * math.log10(vout_ripple[i] / vin_ripple[i]))
-            # Per-point diagnostic log line
-            _logger.info(
-                "[%3d/%d] f=%12.1f Hz  Vin=%8.3f mVrms  Vout=%10.3f uVrms  "
-                "PSRR=%7.2f dB",
-                i + 1, num_points, f, vin_ripple[i] * 1e3, vout_ripple[i] * 1e6,
-                psrr)
-
-            # Stream the results collected so far so InstrumentStudio updates live.
-            status = f"Sweeping {i + 1}/{num_points} ({f:.1f} Hz)  PSRR={psrr:.2f} dB"
-            freq_out = freqs[: i + 1].tolist()
-            psrr_out = np.abs(20.0 * np.log10(vout_ripple[: i + 1] / vin_ripple[: i + 1])).tolist()
-            psrr_vs_freq = DoubleXYData(x_data=freq_out, y_data=psrr_out)
-            yield (status, psrr_vs_freq)
-
-    finally:
-        if fgen is not None:
-            fgen.abort()                        # Stop the function generator output
-            fgen.close()                        # Close the function generator session
-        if scope is not None:
-            scope.close()                       # Close the oscilloscope session
-        if load_session is not None:
-            load_session.output_enabled = False # Disable the load output
-            load_session.abort()                # Abort the load session
-            load_session.close()                # Close the load session
-        if source_session is not None:
-            source_session.output_enabled = False   # Disable the source output
-            source_session.abort()              # Abort the source session
-            source_session.close()              # Close the source session
+                    # Stream the results collected so far so InstrumentStudio updates live.
+                    status = f"Sweeping {i + 1}/{num_points} ({f:.1f} Hz)  PSRR={psrr:.2f} dB"
+                    freq_out = freqs[: i + 1].tolist()
+                    psrr_out = np.abs(20.0 * np.log10(vout_ripple[: i + 1] / vin_ripple[: i + 1])).tolist()
+                    psrr_vs_freq = DoubleXYData(x_data=freq_out, y_data=psrr_out)
+                    yield (status, psrr_vs_freq)
+            finally:
+                shutdown_instruments(source_session, load_session, fgen)
 
     lines = "\n".join(
         f"Frequency = {fq:.1f} Hz ; PSRR = {pv:.2f} dB"
