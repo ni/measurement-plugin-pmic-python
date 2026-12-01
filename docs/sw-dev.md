@@ -36,13 +36,22 @@ Tested with:
 
 ### InstrumentStudio Pro 2026 (IS Pro Version 26.0)
 
-Use Python 3.10 or higher.
+Use Python 3.10 to 3.x and install [Poetry](https://python-poetry.org/docs/#installation).
 
-Install each plug-in's dependencies using pip from its directory:
+Each plug-in has its own `pyproject.toml` and `poetry.lock`. From the plug-in's directory,
+select an installed Python interpreter and install its locked dependencies:
 
 ```bash
-pip install -r requirements.txt
+poetry env use 3.12
+poetry install --only main
+poetry env info --path
+poetry run python --version
 ```
+
+Each project requests an in-project `.venv`, which its `start.bat` uses. Confirm that
+`poetry env info --path` points to that `.venv`: Poetry may reuse an existing environment
+elsewhere. Use `poetry add` to change dependencies and include the updated lock file with the
+project changes. Protobuf is constrained below version 7 due to a reported SDK compatibility issue.
 
 Source: [Measurements - IS Pro Version 26.0](../source/Measurements%20-%20IS%20Pro%20Version%2026.0)
 

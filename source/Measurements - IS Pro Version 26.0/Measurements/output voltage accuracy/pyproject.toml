@@ -1,0 +1,18 @@
+[tool.poetry]
+name = "pmic-output-voltage-accuracy"
+version = "1.0.0"
+description = "PMIC output voltage accuracy measurement."
+authors = ["National Instruments"]
+package-mode = false
+
+[tool.poetry.dependencies]
+python = ">=3.10,<4.0"
+ni-measurement-plugin-sdk-service = ">=3.1.0,<4.0"
+ni-protobuf-types = ">=1.0.0,<2.0"
+nidcpower = { version = ">=1.4.4", extras = ["grpc"] }
+click = ">=8.1.0"
+protobuf = ">=4.21.6,<7"
+
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"
