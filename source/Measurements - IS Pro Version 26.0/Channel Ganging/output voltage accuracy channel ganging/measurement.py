@@ -46,7 +46,7 @@ class ModeOfOperation(Enum):
     Power_off_dut = 2
 
 
-def _validate_settings(
+def _validate_measurement_settings(
     dut_setup_time: float,
     aperture_time: float,
     measurement_duration: float,
@@ -66,7 +66,7 @@ def _validate_settings(
         raise ValueError("The nominal output voltage must not be zero.")
 
 
-def _start_source(
+def _configure_and_settle_source(
     source: GangedSession,
     voltage_level: float,
     current_limit: float,
@@ -90,7 +90,7 @@ def _start_source(
     )
 
 
-def _start_load(
+def _configure_and_start_load_acquisition(
     load: GangedSession,
     current_level: float,
     voltage_limit_range: float,
@@ -222,7 +222,7 @@ def measure(
 
             if mode_of_operation == ModeOfOperation.Power_on_dut:
                 try:
-                    _start_source(
+                    _configure_and_settle_source(
                         source,
                         source_voltage_level,
                         source_current_limit,
@@ -242,7 +242,7 @@ def measure(
                 )
 
             elif mode_of_operation == ModeOfOperation.Perform_measurement:
-                _validate_settings(
+                _validate_measurement_settings(
                     dut_setup_time,
                     aperture_time,
                     measurement_duration,
@@ -250,7 +250,7 @@ def measure(
                 )
                 sample_count = int(measurement_duration / aperture_time) + 1
                 try:
-                    _start_source(
+                    _configure_and_settle_source(
                         source,
                         source_voltage_level,
                         source_current_limit,
@@ -258,7 +258,7 @@ def measure(
                         aperture_time,
                     )
                     source.abort()
-                    _start_load(
+                    _configure_and_start_load_acquisition(
                         load,
                         load_current_level,
                         load_voltage_limit_range,
