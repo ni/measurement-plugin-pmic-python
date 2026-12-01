@@ -80,13 +80,13 @@ measurement_service = nims.MeasurementService(
     PowerOnOutputFunction.DC_Voltage,
     enum_type=PowerOnOutputFunction,
 )
-@measurement_service.configuration("Power ON level", nims.DataType.Double, 6.0)
-@measurement_service.configuration("Power ON limit", nims.DataType.Double, 15.0)
-@measurement_service.configuration("DUT setup time", nims.DataType.Double, 1.0)
-@measurement_service.configuration("Source delay", nims.DataType.Double, 0.005)
-@measurement_service.configuration("Aperture time", nims.DataType.Double, 0.005)
-@measurement_service.configuration("Nominal output voltage", nims.DataType.Double, 1.0)
-@measurement_service.configuration("Measurement timeout", nims.DataType.Double, 10.0)
+@measurement_service.configuration("Power ON level (V or A)", nims.DataType.Double, 6.0)
+@measurement_service.configuration("Power ON limit (A or V)", nims.DataType.Double, 15.0)
+@measurement_service.configuration("DUT setup time (s)", nims.DataType.Double, 1.0)
+@measurement_service.configuration("Source delay (s)", nims.DataType.Double, 0.005)
+@measurement_service.configuration("Aperture time (s)", nims.DataType.Double, 0.005)
+@measurement_service.configuration("Nominal output voltage (V)", nims.DataType.Double, 1.0)
+@measurement_service.configuration("Measurement timeout (s)", nims.DataType.Double, 10.0)
 @measurement_service.configuration(
     "Source master resource name",
     nims.DataType.IOResource,
@@ -105,10 +105,10 @@ measurement_service = nims.MeasurementService(
     SystemConfiguration.Parallel,
     enum_type=SystemConfiguration,
 )
-@measurement_service.configuration("Source start voltage", nims.DataType.Double, 6.0)
-@measurement_service.configuration("Source stop voltage", nims.DataType.Double, 14.0)
+@measurement_service.configuration("Source start voltage (V)", nims.DataType.Double, 6.0)
+@measurement_service.configuration("Source stop voltage (V)", nims.DataType.Double, 14.0)
 @measurement_service.configuration("Source voltage sweep points", nims.DataType.Int32, 4)
-@measurement_service.configuration("Source voltage level range", nims.DataType.Double, 20.0)
+@measurement_service.configuration("Source voltage level range (V)", nims.DataType.Double, 20.0)
 @measurement_service.configuration(
     "Source sense", nims.DataType.Enum, SenseMode.Remote, enum_type=SenseMode
 )
@@ -118,18 +118,18 @@ measurement_service = nims.MeasurementService(
     LimitSymmetry.Asymmetric,
     enum_type=LimitSymmetry,
 )
-@measurement_service.configuration("Source current limit range", nims.DataType.Double, 25.0)
-@measurement_service.configuration("Source current limit low", nims.DataType.Double, -0.6)
-@measurement_service.configuration("Source current limit high", nims.DataType.Double, 25.0)
+@measurement_service.configuration("Source current limit range (A)", nims.DataType.Double, 25.0)
+@measurement_service.configuration("Source current limit low (A)", nims.DataType.Double, -0.6)
+@measurement_service.configuration("Source current limit high (A)", nims.DataType.Double, 25.0)
 @measurement_service.configuration(
     "Source transient response",
     nims.DataType.Enum,
     TransientResponse.Normal,
     enum_type=TransientResponse,
 )
-@measurement_service.configuration("Source voltage gain bandwidth", nims.DataType.Double, 2000.0)
+@measurement_service.configuration("Source voltage gain bandwidth (Hz)", nims.DataType.Double, 2000.0)
 @measurement_service.configuration(
-    "Source voltage compensation frequency", nims.DataType.Double, 3530.0
+    "Source voltage compensation frequency (Hz)", nims.DataType.Double, 3530.0
 )
 @measurement_service.configuration("Source voltage pole-zero ratio", nims.DataType.Double, 2.0)
 @measurement_service.configuration(
@@ -150,34 +150,34 @@ measurement_service = nims.MeasurementService(
     SystemConfiguration.Parallel,
     enum_type=SystemConfiguration,
 )
-@measurement_service.configuration("Load maximum current per load", nims.DataType.Double, 40.0)
+@measurement_service.configuration("Load maximum current per load (A)", nims.DataType.Double, 40.0)
 @measurement_service.configuration(
     "Load sweep type", nims.DataType.Enum, SweepType.Logarithmic, enum_type=SweepType
 )
-@measurement_service.configuration("Load start current", nims.DataType.Double, 2.0)
-@measurement_service.configuration("Load stop current", nims.DataType.Double, 50.0)
+@measurement_service.configuration("Load start current (A)", nims.DataType.Double, 2.0)
+@measurement_service.configuration("Load stop current (A)", nims.DataType.Double, 50.0)
 @measurement_service.configuration(
     "Load current sweep points or points per decade", nims.DataType.Int32, 10
 )
-@measurement_service.configuration("Load current level range", nims.DataType.Double, 80.0)
+@measurement_service.configuration("Load current level range (A)", nims.DataType.Double, 80.0)
 @measurement_service.configuration(
     "Load sense", nims.DataType.Enum, SenseMode.Remote, enum_type=SenseMode
 )
 @measurement_service.configuration(
     "Load limit symmetry", nims.DataType.Enum, LimitSymmetry.Symmetric, enum_type=LimitSymmetry
 )
-@measurement_service.configuration("Load voltage limit range", nims.DataType.Double, 6.0)
-@measurement_service.configuration("Load voltage limit low", nims.DataType.Double, 0.0)
-@measurement_service.configuration("Load voltage limit high", nims.DataType.Double, float("inf"))
+@measurement_service.configuration("Load voltage limit range (V)", nims.DataType.Double, 6.0)
+@measurement_service.configuration("Load voltage limit low (V)", nims.DataType.Double, 0.0)
+@measurement_service.configuration("Load voltage limit high (V)", nims.DataType.Double, float("inf"))
 @measurement_service.configuration(
     "Load transient response",
     nims.DataType.Enum,
     TransientResponse.Normal,
     enum_type=TransientResponse,
 )
-@measurement_service.configuration("Load current gain bandwidth", nims.DataType.Double, 14000.0)
+@measurement_service.configuration("Load current gain bandwidth (Hz)", nims.DataType.Double, 14000.0)
 @measurement_service.configuration(
-    "Load current compensation frequency", nims.DataType.Double, 180000.0
+    "Load current compensation frequency (Hz)", nims.DataType.Double, 180000.0
 )
 @measurement_service.configuration("Load current pole-zero ratio", nims.DataType.Double, 0.3)
 @measurement_service.output("Status", nims.DataType.String)
