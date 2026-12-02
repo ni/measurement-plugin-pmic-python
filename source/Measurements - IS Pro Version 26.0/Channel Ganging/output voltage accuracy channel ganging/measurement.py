@@ -182,8 +182,8 @@ def _configure_and_start_load_acquisition(
 # Measurement results
 @measurement_service.output("Load voltage vs time", nims.DataType.DoubleXYData)
 @measurement_service.output("Measured output voltage(V)", nims.DataType.Float)
-@measurement_service.output("Output voltage accuracy (V)", nims.DataType.Float)
-@measurement_service.output("Output voltage accuracy (percent)", nims.DataType.Float)
+@measurement_service.output("Output voltage error (V)", nims.DataType.Float)
+@measurement_service.output("Output voltage error (percent)", nims.DataType.Float)
 @measurement_service.output("DUT status", nims.DataType.String)
 def measure(
     mode_of_operation: ModeOfOperation,
@@ -208,7 +208,7 @@ def measure(
     source_pins = [source_master_resource_name, *source_slave_resource_names]
     load_pins = [load_master_resource_name, *load_slave_resource_names]
     load_volt_vs_time = DoubleXYData()
-    output_voltage = output_voltage_accuracy_mv = output_voltage_accuracy = 0.0
+    output_voltage = output_voltage_error = output_voltage_error_percent = 0.0
     dut_status = ""
 
     pins = [pin for pin in (*source_pins, *load_pins) if pin]
@@ -288,11 +288,11 @@ def measure(
                             load_volt_vs_time.y_data.append(voltage)
                             total += voltage
                         output_voltage = total / len(load_volt_vs_time.y_data)
-                        output_voltage_accuracy_mv = abs(
+                        output_voltage_error = abs(
                             output_voltage - nominal_output_voltage
                         )
-                        output_voltage_accuracy = (
-                            output_voltage_accuracy_mv / nominal_output_voltage * 100
+                        output_voltage_error_percent = (
+                            output_voltage_error / nominal_output_voltage * 100
                         )
                         acquired = len(load_volt_vs_time.y_data)
                         if acquired < sample_count:
@@ -305,8 +305,8 @@ def measure(
                                     y_data=load_volt_vs_time.y_data,
                                 ),
                                 output_voltage,
-                                output_voltage_accuracy_mv,
-                                output_voltage_accuracy,
+                                output_voltage_error,
+                                output_voltage_error_percent,
                                 dut_status,
                             )
                     load.abort()
@@ -333,8 +333,8 @@ def measure(
     return (
         load_volt_vs_time,
         output_voltage,
-        output_voltage_accuracy_mv,
-        output_voltage_accuracy,
+        output_voltage_error,
+        output_voltage_error_percent,
         dut_status,
     )
 
