@@ -2,11 +2,22 @@
 
 #### [GitHub explanation](https://github.com/ni/measurementlink-python?tab=readme-ov-file#create-executable-for-python-scripts)
 
-1. Install [pyinstaller](https://pyinstaller.org/en/stable/) using command 'pip install -U pyinstaller' in command prompt.
-      
-   ![alt text](images/install-pyinstaller.png)
+1. Set up the plug-in environment as described in [software development](sw-dev.md#setup-by-instrumentstudio-version), then install [PyInstaller](https://pyinstaller.org/en/stable/) in that environment. For a 26.0 Poetry project, first confirm that `poetry env info --path` points to the plug-in's `.venv`, then run these commands from the plug-in directory:
 
-2. Open command prompt in working directory and run command 'pyinstaller --onefile --console --paths .venv\Lib\site-packages measurement.py'.
+   ```bat
+   poetry run python -m ensurepip --upgrade
+   poetry run python -m pip install pyinstaller
+   ```
+
+   PyInstaller is a build-only tool and is not included in the Poetry lock file. For a 24.0 plug-in, install it with `pip install -U pyinstaller` in its activated environment.
+
+2. From the plug-in directory, run the following for a 26.0 project:
+
+   ```bat
+   poetry run python -m PyInstaller --onefile --console --paths .venv\Lib\site-packages measurement.py
+   ```
+
+   For a 24.0 plug-in, use `pyinstaller --onefile --console --paths .venv\Lib\site-packages measurement.py` in its activated environment.
 
    ![alt text](images/build-exe.png)
 

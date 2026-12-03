@@ -1,6 +1,6 @@
 # PMIC - Python
 
- This MeasurementLink Python plugin makes measurements for Power Management IC's.
+ This repository contains Python measurement plug-ins for Power Management IC's.
  
  The tests supplies power to the DUT and sinks power from the DUT and validates the DUT's specifications by performing measurements that are common for PMIC's.
 
@@ -19,7 +19,9 @@ Click here for a detailed list of measurements and their functionality: [Measure
 The source is split into two sets of plug-ins under [source](source):
 
 - **Measurements - IS Pro Version 24.0**: built for InstrumentStudio Pro 2024 Q1 using the `ni-measurementlink-service` package. Includes Output Voltage Accuracy, Ripple, Line Regulation, and Efficiency and Load Regulation.
-- **Measurements - IS Pro Version 26.0**: built for InstrumentStudio Pro 2026 Q4 using the newer `ni-measurement-plugin-sdk-service` package. Includes Efficiency and Load Regulation and PSRR.
+- **Measurements - IS Pro Version 26.0**: built for InstrumentStudio Pro 2026 Q4 using `ni-measurement-plugin-sdk-service`. Includes Output Voltage Accuracy, Line Regulation, Efficiency and Load Regulation, PSRR, and channel-ganging examples for Line Regulation and Efficiency and Load Regulation.
+
+The 26.0 examples use a separate Poetry project per plug-in; the 24.0 examples continue to use pip. See [development setup](docs/sw-dev.md#setup-by-instrumentstudio-version) for instructions.
 
 Use the set that matches your installed InstrumentStudio Pro version. For the mapping between InstrumentStudio versions and Measurement Plug-In SDK for Python releases (for example, InstrumentStudio 2026 Q1 corresponds to SDK 3.1.0), see the [examples version table](https://github.com/ni/measurement-plugin-python#examples). The 24.0 plug-ins predate the SDK rename, so for InstrumentStudio 2024 Q1 use the older `ni-measurementlink-service` releases listed under "Older versions" in that table.
 
