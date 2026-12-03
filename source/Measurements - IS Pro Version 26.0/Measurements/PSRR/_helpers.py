@@ -30,7 +30,7 @@ def create_sweep_frequencies(
 
 
 def configure_source_resource(
-    resource: nidcpower.Session,
+    resource: nidcpower.session._SessionBase,
     voltage: float,
     current_limit: float,
     sense: nidcpower.Sense = nidcpower.Sense.REMOTE,
@@ -47,9 +47,10 @@ def configure_source_resource(
 
 
 def configure_load_resource(
-    resource: nidcpower.Session,
+    resource: nidcpower.session._SessionBase,
     current: float,
     voltage_limit: float,
+    instrument_model: str,
     sense: nidcpower.Sense = nidcpower.Sense.REMOTE,
 ) -> None:
     """Configure and start load resource as a DC current sink (draws ``current``)."""
@@ -59,7 +60,7 @@ def configure_load_resource(
     resource.voltage_limit_autorange = False  # fixed range for predictable compliance
     resource.voltage_limit_range = voltage_limit
     resource.voltage_limit = voltage_limit
-    if resource.instrument_model == "NI PXIe-4151":  # this model sinks with a positive level
+    if instrument_model == "NI PXIe-4151":  # this model sinks with a positive level
         resource.current_level = current
     else:
         resource.current_level = -current  # sinks current from the DUT
@@ -74,6 +75,27 @@ def configure_fgen(
     fgen.channels[channel].load_impedance = load_impedance
     configure_fgen_sine(fgen, vpp, freq, channel)
     fgen.initiate()  # start generating
+
+
+def shutdown_instruments(
+    source: nidcpower.session._SessionBase,
+    load: nidcpower.session._SessionBase,
+    fgen: nifgen.Session,
+) -> None:
+    """Stop the generator and disable and abort both DC channels."""
+    try:
+        fgen.abort()
+    finally:
+        try:
+            load.output_enabled = False
+        finally:
+            try:
+                load.abort()
+            finally:
+                try:
+                    source.output_enabled = False
+                finally:
+                    source.abort()
 
 
 def configure_fgen_sine(
