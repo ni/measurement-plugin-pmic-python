@@ -9,7 +9,7 @@
         "ni.measurementlink.measurement.v2.MeasurementService"
       ],
       "path": "start.bat",
-      "version": "0.1.0.0",
+      "version": "1.0.0.0",
       "annotations": {
         "ni/service.description": "Ripple measurement for PMIC",
         "ni/service.collection": "PMIC",
