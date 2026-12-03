@@ -15,10 +15,10 @@ import nidcpower
 from configure_ganged_dc_power import (
     GangedSession,
     LimitSymmetry,
+    resolve_pins,
     SenseMode,
     ShutdownError,
     SystemConfiguration,
-    resolve_pins,
     validate_distinct_channels,
 )
 from ni.protobuf.types.xydata_pb2 import DoubleXYData
@@ -32,8 +32,7 @@ UPDATE_INTERVAL = 0.1
 script_or_exe = sys.executable if getattr(sys, "frozen", False) else __file__
 service_directory = pathlib.Path(script_or_exe).resolve().parent
 measurement_service = nims.MeasurementService(
-    service_config_path=service_directory
-    / "OutputVoltageAccuracy_ChannelGanging.serviceconfig",
+    service_config_path=service_directory / "OutputVoltageAccuracy_ChannelGanging.serviceconfig",
     ui_file_paths=[service_directory / "OutputVoltageAccuracy_ChannelGanging.measui"],
 )
 
@@ -61,9 +60,7 @@ def _validate_measurement_settings(
     if dut_setup_time < 0:
         raise ValueError("The DUT setup time must not be negative.")
     if aperture_time <= 0 or measurement_duration <= 0:
-        raise ValueError(
-            "The aperture time and the measurement duration must be positive."
-        )
+        raise ValueError("The aperture time and the measurement duration must be positive.")
     if nominal == 0:
         raise ValueError("The nominal output voltage must not be zero.")
 
@@ -181,9 +178,7 @@ def _configure_and_start_load_acquisition(
     enum_type=SystemConfiguration,
 )
 @measurement_service.configuration("Source voltage level (V)", nims.DataType.Float, 6.0)
-@measurement_service.configuration(
-    "Source current limit (A)", nims.DataType.Float, 10.0
-)
+@measurement_service.configuration("Source current limit (A)", nims.DataType.Float, 10.0)
 # Load settings
 @measurement_service.configuration(
     "Load system configuration",
@@ -192,17 +187,13 @@ def _configure_and_start_load_acquisition(
     enum_type=SystemConfiguration,
 )
 @measurement_service.configuration("Load current level (A)", nims.DataType.Float, 1.0)
-@measurement_service.configuration(
-    "Load voltage limit range (V)", nims.DataType.Float, 2.0
-)
+@measurement_service.configuration("Load voltage limit range (V)", nims.DataType.Float, 2.0)
 # Measurement settings
 @measurement_service.configuration("Dut setup time (s)", nims.DataType.Float, 1.0)
 # Aperture time is the period during which an ADC reads the voltage or current
 # on a power supply or SMU
 @measurement_service.configuration("Aperture time (s)", nims.DataType.Float, 0.005)
-@measurement_service.configuration(
-    "Nominal output voltage (V)", nims.DataType.Float, 1.0
-)
+@measurement_service.configuration("Nominal output voltage (V)", nims.DataType.Float, 1.0)
 @measurement_service.configuration("Measurement duration (s)", nims.DataType.Float, 1.0)
 # Measurement results
 @measurement_service.output("Load voltage vs time", nims.DataType.DoubleXYData)
@@ -228,10 +219,13 @@ def measure(
     measurement_duration: float,
 ) -> Generator[MeasurementResult, None, MeasurementResult]:
     """Power the DUT on or off, or measure the output voltage accuracy of ganged channels."""
-    if not source_master_resource_name or not load_master_resource_name:
-        raise ValueError("The source and load master resource names are required.")
+    uses_load = mode_of_operation != ModeOfOperation.Power_on_dut
+    if not source_master_resource_name:
+        raise ValueError("The source master resource name is required.")
+    if uses_load and not load_master_resource_name:
+        raise ValueError("The load master resource name is required.")
     source_pins = [source_master_resource_name, *source_slave_resource_names]
-    load_pins = [load_master_resource_name, *load_slave_resource_names]
+    load_pins = [load_master_resource_name, *load_slave_resource_names] if uses_load else []
     load_volt_vs_time = DoubleXYData()
     output_voltage = output_voltage_error = output_voltage_error_percent = 0.0
     dut_status = ""
@@ -243,7 +237,6 @@ def measure(
             load_channels = resolve_pins(session_infos, load_pins)
             validate_distinct_channels(source_channels, load_channels)
             source = GangedSession(source_system_configuration, source_channels)
-            load = GangedSession(load_system_configuration, load_channels)
 
             if mode_of_operation == ModeOfOperation.Power_on_dut:
                 try:
@@ -269,6 +262,7 @@ def measure(
                 )
 
             elif mode_of_operation == ModeOfOperation.Perform_measurement:
+                load = GangedSession(load_system_configuration, load_channels)
                 _validate_measurement_settings(
                     dut_setup_time,
                     aperture_time,
@@ -284,15 +278,13 @@ def measure(
                         aperture_time,
                     )
                     source.abort()
-                    sample_count, sample_interval = (
-                        _configure_and_start_load_acquisition(
-                            load,
-                            load_current_level,
-                            load_voltage_limit_range,
-                            dut_setup_time,
-                            aperture_time,
-                            measurement_duration,
-                        )
+                    sample_count, sample_interval = _configure_and_start_load_acquisition(
+                        load,
+                        load_current_level,
+                        load_voltage_limit_range,
+                        dut_setup_time,
+                        aperture_time,
+                        measurement_duration,
                     )
                     batch_size = max(1, int(UPDATE_INTERVAL / sample_interval))
                     total = 0.0
@@ -311,17 +303,13 @@ def measure(
                             load_volt_vs_time.y_data.append(voltage)
                             total += voltage
                         output_voltage = total / len(load_volt_vs_time.y_data)
-                        output_voltage_error = abs(
-                            output_voltage - nominal_output_voltage
-                        )
+                        output_voltage_error = abs(output_voltage - nominal_output_voltage)
                         output_voltage_error_percent = (
                             output_voltage_error / abs(nominal_output_voltage) * 100
                         )
                         acquired = len(load_volt_vs_time.y_data)
                         if acquired < sample_count:
-                            dut_status = (
-                                f"Measuring: {acquired} of {sample_count} samples"
-                            )
+                            dut_status = f"Measuring: {acquired} of {sample_count} samples"
                             yield (
                                 DoubleXYData(
                                     x_data=load_volt_vs_time.x_data,
@@ -345,6 +333,7 @@ def measure(
                 _shut_down_outputs(load, source)
 
             elif mode_of_operation == ModeOfOperation.Power_off_dut:
+                load = GangedSession(load_system_configuration, load_channels)
                 _shut_down_outputs(load, source)
                 dut_status = "The DUT is powered OFF"
 
@@ -383,3 +372,4 @@ def main(verbose: int) -> None:
 
 if __name__ == "__main__":
     main()
+

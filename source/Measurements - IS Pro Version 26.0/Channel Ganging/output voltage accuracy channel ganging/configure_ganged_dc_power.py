@@ -125,9 +125,7 @@ def validate_distinct_channels(*groups: Sequence[GangedChannel]) -> None:
 class GangedSession:
     """Channels of one master (first) and its slaves."""
 
-    def __init__(
-        self, config: SystemConfiguration, ganged_channels: list[GangedChannel]
-    ) -> None:
+    def __init__(self, config: SystemConfiguration, ganged_channels: list[GangedChannel]) -> None:
         """Wrap resolved channels; the first channel is the master."""
         if not ganged_channels:
             raise ValueError("A ganged group needs at least a master pin.")
@@ -174,9 +172,7 @@ class GangedSession:
         for channel in self.channels:
             channel.sense = _SENSE[sense]
 
-    def configure_output_function(
-        self, output_function: nidcpower.OutputFunction
-    ) -> None:
+    def configure_output_function(self, output_function: nidcpower.OutputFunction) -> None:
         """Set the output function of every channel."""
         for channel in self.channels:
             channel.output_function = output_function
@@ -187,9 +183,7 @@ class GangedSession:
             channel.voltage_level_autorange = True
             channel.voltage_level = self._voltage_share(voltage_level)
 
-    def configure_current_limit(
-        self, low: float, high: float, symmetry: LimitSymmetry
-    ) -> None:
+    def configure_current_limit(self, low: float, high: float, symmetry: LimitSymmetry) -> None:
         """Set the current limit, divided between the channels in parallel."""
         for channel in self.channels:
             channel.current_limit_autorange = True
@@ -301,13 +295,9 @@ class GangedSession:
         """Time between the samples of a measurement record, as reported by the master."""
         return self.channels[0].measure_record_delta_time
 
-    def fetch_measurement(
-        self, timeout: hightime.timedelta = FETCH_TIMEOUT
-    ) -> tuple[float, float]:
+    def fetch_measurement(self, timeout: hightime.timedelta = FETCH_TIMEOUT) -> tuple[float, float]:
         """Fetch one measurement of every channel and combine the voltages and the currents."""
-        measurements = [
-            channel.fetch_multiple(1, timeout)[0] for channel in self.channels
-        ]
+        measurements = [channel.fetch_multiple(1, timeout)[0] for channel in self.channels]
         return (
             self._combine_voltages([item.voltage for item in measurements]),
             self._combine_currents([item.current for item in measurements]),
@@ -341,3 +331,4 @@ def build_terminal_name(ganged_channel: GangedChannel, local_terminal_name: str)
 def build_trigger_terminal(device: str, channel: str, trigger_or_event: str) -> str:
     """Return the terminal name of a trigger or event of the device's engine."""
     return f"/{device}/Engine{channel}/{trigger_or_event}"
+
