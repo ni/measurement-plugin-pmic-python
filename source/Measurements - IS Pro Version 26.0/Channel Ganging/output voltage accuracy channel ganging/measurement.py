@@ -125,6 +125,7 @@ def _configure_and_start_load_acquisition(
     load.configure_timing(dut_setup_time, aperture_time)
     load.set_output_enabled(True)
     load.configure_triggers(nidcpower.MeasureWhen.AUTOMATICALLY_AFTER_SOURCE_COMPLETE)
+    load.configure_record_length(max(2, int(measurement_duration / aperture_time) + 1))
     load.commit()
     sample_interval = load.sample_interval.total_seconds()
     if not math.isfinite(sample_interval) or sample_interval <= 0:
@@ -283,13 +284,15 @@ def measure(
                         aperture_time,
                     )
                     source.abort()
-                    sample_count, sample_interval = _configure_and_start_load_acquisition(
-                        load,
-                        load_current_level,
-                        load_voltage_limit_range,
-                        dut_setup_time,
-                        aperture_time,
-                        measurement_duration,
+                    sample_count, sample_interval = (
+                        _configure_and_start_load_acquisition(
+                            load,
+                            load_current_level,
+                            load_voltage_limit_range,
+                            dut_setup_time,
+                            aperture_time,
+                            measurement_duration,
+                        )
                     )
                     batch_size = max(1, int(UPDATE_INTERVAL / sample_interval))
                     total = 0.0
