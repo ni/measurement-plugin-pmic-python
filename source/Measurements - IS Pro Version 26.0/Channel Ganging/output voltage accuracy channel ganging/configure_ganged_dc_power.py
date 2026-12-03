@@ -26,6 +26,21 @@ FETCH_TIMEOUT = hightime.timedelta(seconds=1)
 PXI_4132_MODEL = "NI PXI-4132"
 
 
+class ShutdownError(RuntimeError):
+    """One or more channels could not be fully shut down.
+
+    Every cleanup operation is still attempted on every channel before this is raised.
+    """
+
+    def __init__(self, failures: list[str]) -> None:
+        """Summarize the failed operations, one entry per channel and operation."""
+        super().__init__(
+            "Failed to shut down NI-DCPower channels; outputs may still be energized: "
+            + "; ".join(failures)
+        )
+        self.failures = failures
+
+
 class SystemConfiguration(Enum):
     """How the channels of a ganged group are combined."""
 
@@ -241,8 +256,14 @@ class GangedSession:
             channel.abort()
 
     def shutdown(self) -> None:
-        """Attempt all cleanup operations for every channel, logging driver errors."""
-        for channel in self.channels:
+        """Abort, disable, disconnect and reset every channel.
+
+        Every operation is attempted on every channel even if others fail. Failures are logged
+        and then reported together as a ShutdownError so callers never mistake a failed
+        shutdown for a successful power off.
+        """
+        failures: list[str] = []
+        for ganged_channel, channel in zip(self.ganged_channels, self.channels):
             for operation, action in (
                 ("abort", lambda: channel.abort()),
                 ("disable", lambda: setattr(channel, "output_enabled", False)),
@@ -251,23 +272,27 @@ class GangedSession:
             ):
                 try:
                     action()
-                except nidcpower.Error:
+                except nidcpower.Error as error:
                     _logger.warning(
-                        "Failed to %s channel %s", operation, channel, exc_info=True
+                        "Failed to %s channel %s",
+                        operation,
+                        ganged_channel.channel,
+                        exc_info=True,
                     )
+                    failures.append(f"{operation} {ganged_channel.channel}: {error}")
+        if failures:
+            raise ShutdownError(failures)
 
     def configure_triggers(self, measure_when: nidcpower.MeasureWhen) -> None:
-        """Set Measure When on the master and synchronize the slaves to the master's triggers."""
+        """Set Measure When on the master and start the slaves' measurements from the master."""
         master_channel, *slave_channels = self.channels
-        source_terminal = build_terminal_name(self.master, "SourceTrigger")
-        measure_terminal = build_terminal_name(self.master, "MeasureTrigger")
+        master_event_terminal = build_terminal_name(self.master, "SourceCompleteEvent")
         master_channel.measure_when = measure_when
         master_channel.commit()
         for channel in slave_channels:
-            channel.source_trigger_type = nidcpower.TriggerType.DIGITAL_EDGE
-            channel.digital_edge_source_trigger_input_terminal = source_terminal
+            channel.source_trigger_type = nidcpower.TriggerType.NONE
             channel.measure_trigger_type = nidcpower.TriggerType.DIGITAL_EDGE
-            channel.digital_edge_measure_trigger_input_terminal = measure_terminal
+            channel.digital_edge_measure_trigger_input_terminal = master_event_terminal
             channel.measure_when = nidcpower.MeasureWhen.ON_MEASURE_TRIGGER
             channel.commit()
 

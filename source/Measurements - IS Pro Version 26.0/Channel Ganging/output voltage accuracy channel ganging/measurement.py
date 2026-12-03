@@ -1,5 +1,6 @@
 """PMIC Output Voltage Accuracy measurement with ganged power supplies and electronic loads."""
 
+import contextlib
 import logging
 import math
 import pathlib
@@ -15,6 +16,7 @@ from configure_ganged_dc_power import (
     GangedSession,
     LimitSymmetry,
     SenseMode,
+    ShutdownError,
     SystemConfiguration,
     resolve_pins,
     validate_distinct_channels,
@@ -66,6 +68,22 @@ def _validate_measurement_settings(
         raise ValueError("The nominal output voltage must not be zero.")
 
 
+def _shut_down_outputs(load: GangedSession, source: GangedSession) -> None:
+    """Shut down the load, then the source.
+
+    Both groups are always shut down. If any channel fails, a ShutdownError listing every
+    failure is raised afterwards.
+    """
+    failures: list[str] = []
+    for group in (load, source):
+        try:
+            group.shutdown()
+        except ShutdownError as error:
+            failures.extend(error.failures)
+    if failures:
+        raise ShutdownError(failures)
+
+
 def _configure_and_settle_source(
     source: GangedSession,
     voltage_level: float,
@@ -96,8 +114,8 @@ def _configure_and_start_load_acquisition(
     voltage_limit_range: float,
     dut_setup_time: float,
     aperture_time: float,
-    sample_count: int,
-) -> None:
+    measurement_duration: float,
+) -> tuple[int, float]:
     """Configure the load to acquire a finite voltage record and initiate it."""
     load.configure_source_mode(nidcpower.SourceMode.SINGLE_POINT)
     load.configure_sense(SenseMode.REMOTE)
@@ -105,11 +123,17 @@ def _configure_and_start_load_acquisition(
     load.configure_current_level(current_level)
     load.configure_voltage_limit_range(voltage_limit_range)
     load.configure_timing(dut_setup_time, aperture_time)
-    load.configure_record_length(sample_count)
     load.set_output_enabled(True)
     load.configure_triggers(nidcpower.MeasureWhen.AUTOMATICALLY_AFTER_SOURCE_COMPLETE)
     load.commit()
+    sample_interval = load.sample_interval.total_seconds()
+    if not math.isfinite(sample_interval) or sample_interval <= 0:
+        raise ValueError("The measurement sample interval must be positive.")
+    sample_count = int(measurement_duration / sample_interval) + 1
+    load.configure_record_length(sample_count)
+    load.commit()
     load.initiate()
+    return sample_count, sample_interval
 
 
 @measurement_service.register_measurement
@@ -234,7 +258,9 @@ def measure(
                     )
                     source.abort()
                 except BaseException:
-                    source.shutdown()
+                    # Keep the original error; shutdown failures are already logged.
+                    with contextlib.suppress(ShutdownError):
+                        source.shutdown()
                     raise
                 dut_status = (
                     f"The DUT is powered ON\nVoltage Level: {supply_voltage:.3f} V\n"
@@ -248,7 +274,6 @@ def measure(
                     measurement_duration,
                     nominal_output_voltage,
                 )
-                sample_count = int(measurement_duration / aperture_time) + 1
                 try:
                     _configure_and_settle_source(
                         source,
@@ -258,19 +283,14 @@ def measure(
                         aperture_time,
                     )
                     source.abort()
-                    _configure_and_start_load_acquisition(
+                    sample_count, sample_interval = _configure_and_start_load_acquisition(
                         load,
                         load_current_level,
                         load_voltage_limit_range,
                         dut_setup_time,
                         aperture_time,
-                        sample_count,
+                        measurement_duration,
                     )
-                    sample_interval = load.sample_interval.total_seconds()
-                    if not math.isfinite(sample_interval) or sample_interval <= 0:
-                        raise ValueError(
-                            "The measurement sample interval must be positive."
-                        )
                     batch_size = max(1, int(UPDATE_INTERVAL / sample_interval))
                     total = 0.0
                     while len(load_volt_vs_time.y_data) < sample_count:
@@ -292,7 +312,7 @@ def measure(
                             output_voltage - nominal_output_voltage
                         )
                         output_voltage_error_percent = (
-                            output_voltage_error / nominal_output_voltage * 100
+                            output_voltage_error / abs(nominal_output_voltage) * 100
                         )
                         acquired = len(load_volt_vs_time.y_data)
                         if acquired < sample_count:
@@ -314,17 +334,15 @@ def measure(
                         f"Measurement complete\nSamples: {sample_count}\n"
                         f"Measured output voltage: {output_voltage:.3f} V"
                     )
-                finally:
-                    try:
-                        load.shutdown()
-                    finally:
-                        source.shutdown()
+                except BaseException:
+                    # Keep the original error; shutdown failures are already logged.
+                    with contextlib.suppress(ShutdownError):
+                        _shut_down_outputs(load, source)
+                    raise
+                _shut_down_outputs(load, source)
 
             elif mode_of_operation == ModeOfOperation.Power_off_dut:
-                try:
-                    load.shutdown()
-                finally:
-                    source.shutdown()
+                _shut_down_outputs(load, source)
                 dut_status = "The DUT is powered OFF"
 
             else:
