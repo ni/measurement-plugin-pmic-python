@@ -14,7 +14,7 @@ Refer to [this](https://www.ni.com/docs/en-US/bundle/measurementlink/page/python
 
 ## Setup by InstrumentStudio Version
 
-The plug-in sets in [source](../source) target different InstrumentStudio Pro versions and use different measurement SDKs. Set up the environment for the version you are working on, and use a separate virtual environment for each set. See the [README](../README.md#plug-in-versions) for details.
+The plug-in sets in [source](../source) target different InstrumentStudio Pro versions and use different measurement SDKs. Set up the environment for the version you are working on; each 26.0 plug-in uses its own virtual environment. See the [README](../README.md#plug-in-versions) for details.
 
 ### InstrumentStudio Pro 2024 (IS Pro Version 24.0)
 
@@ -36,22 +36,38 @@ Tested with:
 
 ### InstrumentStudio Pro 2026 (IS Pro Version 26.0)
 
-Use Python 3.10 to 3.x and install [Poetry](https://python-poetry.org/docs/#installation).
+Use Python 3.10 or later, but below 4.0, and install [Poetry](https://python-poetry.org/docs/#installation).
 
 Each plug-in has its own `pyproject.toml` and `poetry.lock`. From the plug-in's directory,
-select an installed Python interpreter and install its locked dependencies:
+select an installed Python interpreter and install its locked dependencies. The following
+uses Python 3.12 as an example; repeat these steps for each plug-in:
 
 ```bash
 poetry env use 3.12
 poetry install --only main
+```
+
+Verify the virtual environment path and that the Python version is the one you selected:
+
+```bash
 poetry env info --path
 poetry run python --version
 ```
 
-Each project requests an in-project `.venv`, which its `start.bat` uses. Confirm that
-`poetry env info --path` points to that `.venv`: Poetry may reuse an existing environment
-elsewhere. Use `poetry add` to change dependencies and include the updated lock file with the
-project changes. Protobuf is constrained below version 7 due to a reported SDK compatibility issue.
+Each project's `poetry.toml` requests an in-project `.venv`, which its `start.bat` and
+build instructions use. Confirm that `poetry env info --path` points to that `.venv`:
+Poetry may reuse an existing environment elsewhere. `poetry run` uses Poetry's selected
+environment even if it is outside the project.
+
+To start the measurement service manually from the same directory, run:
+
+```bash
+poetry run python measurement.py
+```
+
+Press Enter to stop the service. Use `poetry add` to change dependencies and include the
+updated lock file with the project changes. Protobuf is constrained below version 7 due to a
+reported SDK compatibility issue.
 
 Source: [Measurements - IS Pro Version 26.0](../source/Measurements%20-%20IS%20Pro%20Version%2026.0)
 

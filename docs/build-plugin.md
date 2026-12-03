@@ -2,7 +2,7 @@
 
 #### [GitHub explanation](https://github.com/ni/measurementlink-python?tab=readme-ov-file#create-executable-for-python-scripts)
 
-1. Set up the plug-in environment as described in [software development](sw-dev.md#setup-by-instrumentstudio-version), then install [PyInstaller](https://pyinstaller.org/en/stable/) in that environment. For a 26.0 Poetry project, run:
+1. Set up the plug-in environment as described in [software development](sw-dev.md#setup-by-instrumentstudio-version), then install [PyInstaller](https://pyinstaller.org/en/stable/) in that environment. For a 26.0 Poetry project, first confirm that `poetry env info --path` points to the plug-in's `.venv`, then run these commands from the plug-in directory:
 
    ```bat
    poetry run python -m ensurepip --upgrade
