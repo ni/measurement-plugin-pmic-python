@@ -84,9 +84,8 @@ measurement_service = nims.MeasurementService(
 @measurement_service.configuration("Load sense", nims.DataType.String, "Remote")
 # FGEN Configuration
 @measurement_service.configuration(
-    "FGEN resource name", nims.DataType.IOResource, "NIFGEN",
+    "FGEN channel name", nims.DataType.IOResource, "NIFGEN/0",
     instrument_type=nims.session_management.INSTRUMENT_TYPE_NI_FGEN)
-@measurement_service.configuration("FGEN channel name", nims.DataType.String, "0")
 @measurement_service.configuration("FGEN load impedance (ohm)", nims.DataType.Double, 1.0e6)
 @measurement_service.configuration("FGEN pk-pk amplitude (V)", nims.DataType.Double, 1.0)
 @measurement_service.configuration("FGEN start frequency (Hz)", nims.DataType.Double, 10.0)
@@ -95,10 +94,11 @@ measurement_service = nims.MeasurementService(
 @measurement_service.configuration("FGEN points or points per decade", nims.DataType.Int32, 8)
 # Scope Configuration
 @measurement_service.configuration(
-    "Scope resource name", nims.DataType.IOResource, "NISCOPE1",
+    "Scope Vin channel", nims.DataType.IOResource, "NISCOPE1/0",
     instrument_type=nims.session_management.INSTRUMENT_TYPE_NI_SCOPE)
-@measurement_service.configuration("Scope Vin channel", nims.DataType.String, "0")
-@measurement_service.configuration("Scope Vout channel", nims.DataType.String, "1")
+@measurement_service.configuration(
+    "Scope Vout channel", nims.DataType.IOResource, "NISCOPE1/1",
+    instrument_type=nims.session_management.INSTRUMENT_TYPE_NI_SCOPE)
 @measurement_service.configuration("Scope samples per cycle", nims.DataType.Int32, 100_000)
 @measurement_service.configuration("Scope number of cycles", nims.DataType.Int32, 8)
 @measurement_service.configuration("Scope maximum sample rate", nims.DataType.Double, 100.0e6)
@@ -122,7 +122,6 @@ def measure(
     load_current_level: float,
     load_voltage_limit: float,
     load_sense: str,
-    fgen_resource_name: str,
     fgen_channel_name: str,
     fgen_load_impedance: float,
     fgen_pk_pk_amplitude: float,
@@ -130,7 +129,6 @@ def measure(
     fgen_stop_frequency: float,
     fgen_sweep_type: str,
     fgen_points_per_decade: int,
-    scope_resource_name: str,
     scope_vin_channel: str,
     scope_vout_channel: str,
     scope_samples_per_cycle: int,
@@ -153,22 +151,38 @@ def measure(
     num_points = len(freqs)                    # Number of frequency points to sweep
     vin_ripple = np.full(num_points, np.nan)   # Vin ripple values corresponding to the frequencies in freqs
     vout_ripple = np.full(num_points, np.nan)  # Vout ripple values corresponding to the frequencies in freqs
-    pins = [source_resource_name, load_resource_name, fgen_resource_name, scope_resource_name]
+    pins = [
+        source_resource_name, load_resource_name, fgen_channel_name,
+        scope_vin_channel, scope_vout_channel,
+    ]
     with measurement_service.context.reserve_sessions(pins) as reservation:
         with (
             reservation.initialize_nidcpower_sessions(),
-            reservation.initialize_nifgen_session() as fgen_info,
-            reservation.initialize_niscope_session() as scope_info,
+            reservation.initialize_nifgen_session(),
+            reservation.initialize_niscope_sessions(),
         ):
-            fgen = fgen_info.session
-            scope = scope_info.session
             source_connection = reservation.get_nidcpower_connection(source_resource_name)
             load_connection = reservation.get_nidcpower_connection(load_resource_name)
+            fgen_connection = reservation.get_nifgen_connection(fgen_channel_name)
+            vin_connection = reservation.get_niscope_connection(scope_vin_channel)
+            vout_connection = reservation.get_niscope_connection(scope_vout_channel)
+            if not all((fgen_connection.channel_name, vin_connection.channel_name,
+                        vout_connection.channel_name)):
+                raise ValueError("Select an instrument channel for FGEN, scope Vin, and scope Vout.")
             if (source_connection.session is load_connection.session
                     and source_connection.channel_name == load_connection.channel_name):
                 raise ValueError("Source and load must map to different NI-DCPower channels.")
+            if vin_connection.session is not vout_connection.session:
+                raise ValueError("Scope Vin and Vout must use channels on the same oscilloscope.")
+            if vin_connection.channel_name == vout_connection.channel_name:
+                raise ValueError("Scope Vin and Vout must use different oscilloscope channels.")
             source_session = source_connection.session.channels[source_connection.channel_name]
             load_session = load_connection.session.channels[load_connection.channel_name]
+            fgen = fgen_connection.session
+            scope = vin_connection.session
+            fgen_channel = fgen_connection.channel_name
+            vin_channel = vin_connection.channel_name
+            vout_channel = vout_connection.channel_name
 
             try:
                 # Source: DC voltage source
@@ -179,7 +193,7 @@ def measure(
                 # FGEN: sine at first frequency
                 configure_fgen(
                     fgen, fgen_load_impedance, fgen_pk_pk_amplitude, fgen_start_frequency,
-                    fgen_channel_name)
+                    fgen_channel)
 
                 # Load: DC current sink
                 load_device = load_connection.channel_name.rpartition("/")[0]
@@ -190,7 +204,7 @@ def measure(
 
                 # Scope channel characteristics (in = Vin, out = Vout)
                 configure_scope_channels(
-                    scope, scope_input_impedance, scope_vin_channel, scope_vout_channel)
+                    scope, scope_input_impedance, vin_channel, vout_channel)
 
                 # DC pre-check of Vin and Vout before starting the frequency sweep
                 time.sleep(dut_setup_time)  # Wait for the source and load to settle
@@ -210,7 +224,7 @@ def measure(
 
                 # Frequency sweep
                 for i, f in enumerate(freqs):
-                    configure_fgen_sine(fgen, fgen_pk_pk_amplitude, f, fgen_channel_name)
+                    configure_fgen_sine(fgen, fgen_pk_pk_amplitude, f, fgen_channel)
                     if i == 0:
                         time.sleep(dut_setup_time)  # Settle only at the first frequency
                     # Compute the sample rate and number of points for the scope acquisition
@@ -221,7 +235,7 @@ def measure(
                     w0, w1 = acquire_ripple(
                         scope, sample_rate, num_pts, vin_range, scope_vout_range,
                         scope_probe_attenuation_vin, scope_probe_attenuation_vout,
-                        scope_vin_channel, scope_vout_channel)
+                        vin_channel, vout_channel)
 
                     # Actual (coerced) sample interval, needed for a correct reference phase.
                     dt = w1.x_increment
