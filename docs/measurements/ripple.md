@@ -1,6 +1,10 @@
 # Ripple
 This service performs Ripple measurement.
 
+The 26.0 plug-in uses pin-map resources for the source, load, and scope. Map each
+resource to one instrument channel; the scope channel is selected through its pin map.
+The 24.0 plug-in continues to use device names and a separate scope channel.
+
 ## Hardware Setup
 
 ![alt text](meas-images/ripple-hardware-setup.png)
