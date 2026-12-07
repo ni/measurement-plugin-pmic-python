@@ -9,7 +9,7 @@
    Specifies the amount of time the source and load instruments collect samples and average the samples together to form a single measurement. Longer aperture time increases the test time but improves the noise rejection.
 
 3. Nominal Output Voltage:
-   Enter the expected nominal output voltage of the DUT. This value is used only for the calculation of load voltage deviation.
+   Enter the expected nominal output voltage of the DUT. It is used to calculate load voltage deviation or output voltage error, depending on the measurement.
 
 4. Source Delay:
    Specifies the delay between setting the source level and taking a measurement (sweep measurements).
@@ -23,7 +23,7 @@
    Specifies the start and stop values of the sweep.
 
 2. Sweep Type:
-   Specifies a linear or logarithmic sweep.
+   Specifies a linear or logarithmic sweep where supported. In Efficiency and Load Regulation, the source voltage sweep is linear and this setting selects the load current sweep.
 
 3. Points / Points per Decade:
    Specifies the number of points (linear) or points per decade (logarithmic) in the sweep.
@@ -56,7 +56,7 @@
 
 ## FGEN configuration (PSRR)
 
-1. FGEN Channel Name: Specifies the function generator channel.
+1. FGEN Channel Name: Specifies the IO resource or pin-map entry for the function generator channel.
 2. Load Impedance and Pk-Pk Amplitude: Specifies the output load impedance and the amplitude.
 3. Sweep Type, Points / Points per Decade, Start and Stop Frequency: Specifies the frequency sweep.
 

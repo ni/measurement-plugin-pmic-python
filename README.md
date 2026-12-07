@@ -14,13 +14,15 @@
    - Efficiency and Load Regulation
    - PSRR (IS Pro Version 26.0 only)
 
+See the [measurement list](docs/measurements/meas-index.md) for details.
+
 ### Ganged Measurements (IS Pro Version 26.0 only)
 
    - Output Voltage Accuracy
    - Line Regulation
    - Efficiency and Load Regulation
 
-
+See the [channel-ganging measurement list](docs/channel-ganging/channel-ganging-index.md) for details.
 
 ## Plug-in Versions
 

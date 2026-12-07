@@ -4,11 +4,13 @@ This service performs Line Regulation measurements with ganged source and load c
 ## Hardware Setup
    ![alt text](meas-images/hw-setup-channel-ganging.png)
 
+The diagram illustrates a parallel source and load setup. Select the system configuration that matches the actual wiring and instrument capabilities.
+
 ## InstrumentStudio Panel
 
 ### Usage
 
-1. Select the source and load master and slave resources and update other parameters as needed. Please note that, the measurement is in 'Perform Measurement' mode of operation by default.
+1. Select the source and load master resources and any slave resources, then update the other parameters as needed. See [channel-ganging parameters](common/parameters-def.md).
 
    ![alt text](meas-images/line-reg-config-channel-ganging.png)
 
