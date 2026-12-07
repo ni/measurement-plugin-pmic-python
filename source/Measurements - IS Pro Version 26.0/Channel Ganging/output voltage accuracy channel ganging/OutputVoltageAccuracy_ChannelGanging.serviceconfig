@@ -1,0 +1,20 @@
+{
+  "services": [
+    {
+      "displayName": "Output Voltage Accuracy Channel Ganging (Py)",
+      "serviceClass": "OutputVoltageAccuracy_ChannelGanging_Python",
+      "descriptionUrl": "",
+      "providedInterfaces": [
+        "ni.measurementlink.measurement.v1.MeasurementService",
+        "ni.measurementlink.measurement.v2.MeasurementService"
+      ],
+      "path": "start.bat",
+      "version": "1.0.0.0",
+      "annotations": {
+        "ni/service.description": "Output voltage accuracy measurement with ganged source and load channels for PMIC.",
+        "ni/service.collection": "PMIC - GANGING",
+        "ni/service.tags": ["output voltage accuracy", "pmic"]
+      }
+    }
+  ]
+}
