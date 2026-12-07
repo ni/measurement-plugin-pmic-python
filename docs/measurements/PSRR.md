@@ -21,6 +21,12 @@ IO resource controls.
    Source and load Configuration
    ![alt text](meas-images/psrr-py-source-load-config.png)
 
+   FGEN Configuration
+   ![alt text](meas-images/psrr-python-fgen-config.png)
+
+   Scope Configuration
+   ![alt text](meas-images/psrr-python-scope-config.png)
+
  2. Run the measurement. PSRR graphs should be visible without any error.
 
     PSRR:

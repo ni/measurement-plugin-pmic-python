@@ -1,6 +1,9 @@
 # Output Voltage Accuracy
 This service performs Output Voltage Accuracy measurements.
 
+> The 26.0 plug-in uses pin-map resources for the source and load. Map each resource to one instrument channel.  
+> The 24.0 plug-in continues to use device names.
+
 ## Hardware Setup
 ![alt text](meas-images/hw-setup.png)
 
