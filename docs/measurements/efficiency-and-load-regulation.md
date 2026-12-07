@@ -2,7 +2,8 @@
 
 This service performs Efficiency and Load Regulation measurements.
 
-> The 26.0 plug-in uses pin-map resources for the source and load. Map each resource to one instrument channel.  
+> The 26.0 plug-in uses pin-map resources for the source and load. Map each resource to one instrument channel.
+>
 > The 24.0 plug-in continues to use device names.
 
 ## Hardware Setup
