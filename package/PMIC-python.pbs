@@ -3,79 +3,151 @@
     <SourceItems>
         <SourceItem z:Id="i2">
             <PluginConfigurationOptions />
-            <RelativePath>..\builds\Efficiency And Load Regulation_Py_PMIC\Efficiency And Load Regulation_Py_PMIC.exe</RelativePath>
+            <RelativePath>..\..\builds-26.0\Efficiency And Load Regulation Channel Ganging_Py_PMIC\Efficiency And Load Regulation Channel Ganging_Py_PMIC.exe</RelativePath>
             <DependentItems />
             <IsDiscoverable>true</IsDiscoverable>
         </SourceItem>
         <SourceItem z:Id="i3">
             <PluginConfigurationOptions />
-            <RelativePath>..\builds\Efficiency And Load Regulation_Py_PMIC\EfficiencyAndLoadRegulation_PMIC.serviceconfig</RelativePath>
+            <RelativePath>..\..\builds-26.0\Efficiency And Load Regulation Channel Ganging_Py_PMIC\EfficiencyAndLoadRegulation_ChannelGanging.measui</RelativePath>
             <DependentItems />
             <IsDiscoverable>true</IsDiscoverable>
         </SourceItem>
         <SourceItem z:Id="i4">
             <PluginConfigurationOptions />
-            <RelativePath>..\builds\Efficiency And Load Regulation_Py_PMIC\EfficiencyAndLoadRegulation_PMIC.vi</RelativePath>
+            <RelativePath>..\..\builds-26.0\Efficiency And Load Regulation Channel Ganging_Py_PMIC\EfficiencyAndLoadRegulation_ChannelGanging.serviceconfig</RelativePath>
             <DependentItems />
             <IsDiscoverable>true</IsDiscoverable>
         </SourceItem>
         <SourceItem z:Id="i5">
             <PluginConfigurationOptions />
-            <RelativePath>..\builds\Line Regulation_Py_PMIC\Line Regulation_Py_PMIC.exe</RelativePath>
+            <RelativePath>..\..\builds-26.0\Efficiency And Load Regulation_Py_PMIC\Efficiency And Load Regulation_Py_PMIC.exe</RelativePath>
             <DependentItems />
             <IsDiscoverable>true</IsDiscoverable>
         </SourceItem>
         <SourceItem z:Id="i6">
             <PluginConfigurationOptions />
-            <RelativePath>..\builds\Line Regulation_Py_PMIC\LineRegulation_PMIC.measui</RelativePath>
+            <RelativePath>..\..\builds-26.0\Efficiency And Load Regulation_Py_PMIC\EfficiencyAndLoadRegulation_PMIC.measui</RelativePath>
             <DependentItems />
             <IsDiscoverable>true</IsDiscoverable>
         </SourceItem>
         <SourceItem z:Id="i7">
             <PluginConfigurationOptions />
-            <RelativePath>..\builds\Line Regulation_Py_PMIC\LineRegulation_PMIC.serviceconfig</RelativePath>
+            <RelativePath>..\..\builds-26.0\Efficiency And Load Regulation_Py_PMIC\EfficiencyAndLoadRegulation_PMIC.serviceconfig</RelativePath>
             <DependentItems />
             <IsDiscoverable>true</IsDiscoverable>
         </SourceItem>
         <SourceItem z:Id="i8">
             <PluginConfigurationOptions />
-            <RelativePath>..\builds\Output Voltage Accuracy_Py_PMIC\Output Voltage Accuracy_Py_PMIC.exe</RelativePath>
+            <RelativePath>..\..\builds-26.0\Line Regulation Channel Ganging_Py_PMIC\Line Regulation Channel Ganging_Py_PMIC.exe</RelativePath>
             <DependentItems />
             <IsDiscoverable>true</IsDiscoverable>
         </SourceItem>
         <SourceItem z:Id="i9">
             <PluginConfigurationOptions />
-            <RelativePath>..\builds\Output Voltage Accuracy_Py_PMIC\OutputVoltageAccuracy_PMIC.measui</RelativePath>
+            <RelativePath>..\..\builds-26.0\Line Regulation Channel Ganging_Py_PMIC\LineRegulation_ChannelGanging.measui</RelativePath>
             <DependentItems />
             <IsDiscoverable>true</IsDiscoverable>
         </SourceItem>
         <SourceItem z:Id="i10">
             <PluginConfigurationOptions />
-            <RelativePath>..\builds\Output Voltage Accuracy_Py_PMIC\OutputVoltageAccuracy_PMIC.serviceconfig</RelativePath>
+            <RelativePath>..\..\builds-26.0\Line Regulation Channel Ganging_Py_PMIC\LineRegulation_ChannelGanging.serviceconfig</RelativePath>
             <DependentItems />
             <IsDiscoverable>true</IsDiscoverable>
         </SourceItem>
         <SourceItem z:Id="i11">
             <PluginConfigurationOptions />
-            <RelativePath>..\builds\Ripple_Py_PMIC\Ripple_PMIC.measui</RelativePath>
+            <RelativePath>..\..\builds-26.0\Line Regulation_Py_PMIC\Line Regulation_Py_PMIC.exe</RelativePath>
             <DependentItems />
             <IsDiscoverable>true</IsDiscoverable>
         </SourceItem>
         <SourceItem z:Id="i12">
             <PluginConfigurationOptions />
-            <RelativePath>..\builds\Ripple_Py_PMIC\Ripple_PMIC.serviceconfig</RelativePath>
+            <RelativePath>..\..\builds-26.0\Line Regulation_Py_PMIC\LineRegulation_PMIC.measui</RelativePath>
             <DependentItems />
             <IsDiscoverable>true</IsDiscoverable>
         </SourceItem>
         <SourceItem z:Id="i13">
             <PluginConfigurationOptions />
-            <RelativePath>..\builds\Ripple_Py_PMIC\Ripple_Py_PMIC.exe</RelativePath>
+            <RelativePath>..\..\builds-26.0\Line Regulation_Py_PMIC\LineRegulation_PMIC.serviceconfig</RelativePath>
             <DependentItems />
             <IsDiscoverable>true</IsDiscoverable>
         </SourceItem>
         <SourceItem z:Id="i14">
             <PluginConfigurationOptions />
-            <RelativePath>..\builds\Efficiency And Load Regulation_Py_PMIC</RelativePath>
+            <RelativePath>..\..\builds-26.0\Output Voltage Accuracy Channel Ganging_Py_PMIC\Output Voltage Accuracy Channel Ganging_Py_PMIC.exe</RelativePath>
+            <DependentItems />
+            <IsDiscoverable>true</IsDiscoverable>
+        </SourceItem>
+        <SourceItem z:Id="i15">
+            <PluginConfigurationOptions />
+            <RelativePath>..\..\builds-26.0\Output Voltage Accuracy Channel Ganging_Py_PMIC\OutputVoltageAccuracy_ChannelGanging.measui</RelativePath>
+            <DependentItems />
+            <IsDiscoverable>true</IsDiscoverable>
+        </SourceItem>
+        <SourceItem z:Id="i16">
+            <PluginConfigurationOptions />
+            <RelativePath>..\..\builds-26.0\Output Voltage Accuracy Channel Ganging_Py_PMIC\OutputVoltageAccuracy_ChannelGanging.serviceconfig</RelativePath>
+            <DependentItems />
+            <IsDiscoverable>true</IsDiscoverable>
+        </SourceItem>
+        <SourceItem z:Id="i17">
+            <PluginConfigurationOptions />
+            <RelativePath>..\..\builds-26.0\Output Voltage Accuracy_Py_PMIC\Output Voltage Accuracy_Py_PMIC.exe</RelativePath>
+            <DependentItems />
+            <IsDiscoverable>true</IsDiscoverable>
+        </SourceItem>
+        <SourceItem z:Id="i18">
+            <PluginConfigurationOptions />
+            <RelativePath>..\..\builds-26.0\Output Voltage Accuracy_Py_PMIC\OutputVoltageAccuracy_PMIC.measui</RelativePath>
+            <DependentItems />
+            <IsDiscoverable>true</IsDiscoverable>
+        </SourceItem>
+        <SourceItem z:Id="i19">
+            <PluginConfigurationOptions />
+            <RelativePath>..\..\builds-26.0\Output Voltage Accuracy_Py_PMIC\OutputVoltageAccuracy_PMIC.serviceconfig</RelativePath>
+            <DependentItems />
+            <IsDiscoverable>true</IsDiscoverable>
+        </SourceItem>
+        <SourceItem z:Id="i20">
+            <PluginConfigurationOptions />
+            <RelativePath>..\..\builds-26.0\PSRR_Py_PMIC\PSRR_PMIC.measui</RelativePath>
+            <DependentItems />
+            <IsDiscoverable>true</IsDiscoverable>
+        </SourceItem>
+        <SourceItem z:Id="i21">
+            <PluginConfigurationOptions />
+            <RelativePath>..\..\builds-26.0\PSRR_Py_PMIC\PSRR_PMIC.serviceconfig</RelativePath>
+            <DependentItems />
+            <IsDiscoverable>true</IsDiscoverable>
+        </SourceItem>
+        <SourceItem z:Id="i22">
+            <PluginConfigurationOptions />
+            <RelativePath>..\..\builds-26.0\PSRR_Py_PMIC\PSRR_Py_PMIC.exe</RelativePath>
+            <DependentItems />
+            <IsDiscoverable>true</IsDiscoverable>
+        </SourceItem>
+        <SourceItem z:Id="i23">
+            <PluginConfigurationOptions />
+            <RelativePath>..\..\builds-26.0\Ripple_Py_PMIC\Ripple_PMIC.measui</RelativePath>
+            <DependentItems />
+            <IsDiscoverable>true</IsDiscoverable>
+        </SourceItem>
+        <SourceItem z:Id="i24">
+            <PluginConfigurationOptions />
+            <RelativePath>..\..\builds-26.0\Ripple_Py_PMIC\Ripple_PMIC.serviceconfig</RelativePath>
+            <DependentItems />
+            <IsDiscoverable>true</IsDiscoverable>
+        </SourceItem>
+        <SourceItem z:Id="i25">
+            <PluginConfigurationOptions />
+            <RelativePath>..\..\builds-26.0\Ripple_Py_PMIC\Ripple_Py_PMIC.exe</RelativePath>
+            <DependentItems />
+            <IsDiscoverable>true</IsDiscoverable>
+        </SourceItem>
+        <SourceItem z:Id="i26">
+            <PluginConfigurationOptions />
+            <RelativePath>..\..\builds-26.0\Efficiency And Load Regulation Channel Ganging_Py_PMIC</RelativePath>
             <DependentItems>
                 <SourceItem z:Ref="i2" />
                 <SourceItem z:Ref="i3" />
@@ -83,9 +155,9 @@
             </DependentItems>
             <IsDiscoverable>true</IsDiscoverable>
         </SourceItem>
-        <SourceItem z:Id="i15">
+        <SourceItem z:Id="i27">
             <PluginConfigurationOptions />
-            <RelativePath>..\builds\Line Regulation_Py_PMIC</RelativePath>
+            <RelativePath>..\..\builds-26.0\Efficiency And Load Regulation_Py_PMIC</RelativePath>
             <DependentItems>
                 <SourceItem z:Ref="i5" />
                 <SourceItem z:Ref="i6" />
@@ -93,9 +165,9 @@
             </DependentItems>
             <IsDiscoverable>true</IsDiscoverable>
         </SourceItem>
-        <SourceItem z:Id="i16">
+        <SourceItem z:Id="i28">
             <PluginConfigurationOptions />
-            <RelativePath>..\builds\Output Voltage Accuracy_Py_PMIC</RelativePath>
+            <RelativePath>..\..\builds-26.0\Line Regulation Channel Ganging_Py_PMIC</RelativePath>
             <DependentItems>
                 <SourceItem z:Ref="i8" />
                 <SourceItem z:Ref="i9" />
@@ -103,9 +175,9 @@
             </DependentItems>
             <IsDiscoverable>true</IsDiscoverable>
         </SourceItem>
-        <SourceItem z:Id="i17">
+        <SourceItem z:Id="i29">
             <PluginConfigurationOptions />
-            <RelativePath>..\builds\Ripple_Py_PMIC</RelativePath>
+            <RelativePath>..\..\builds-26.0\Line Regulation_Py_PMIC</RelativePath>
             <DependentItems>
                 <SourceItem z:Ref="i11" />
                 <SourceItem z:Ref="i12" />
@@ -113,145 +185,293 @@
             </DependentItems>
             <IsDiscoverable>true</IsDiscoverable>
         </SourceItem>
-        <SourceItem z:Id="i18">
+        <SourceItem z:Id="i30">
             <PluginConfigurationOptions />
-            <RelativePath>..\builds</RelativePath>
+            <RelativePath>..\..\builds-26.0\Output Voltage Accuracy Channel Ganging_Py_PMIC</RelativePath>
             <DependentItems>
                 <SourceItem z:Ref="i14" />
                 <SourceItem z:Ref="i15" />
                 <SourceItem z:Ref="i16" />
+            </DependentItems>
+            <IsDiscoverable>true</IsDiscoverable>
+        </SourceItem>
+        <SourceItem z:Id="i31">
+            <PluginConfigurationOptions />
+            <RelativePath>..\..\builds-26.0\Output Voltage Accuracy_Py_PMIC</RelativePath>
+            <DependentItems>
                 <SourceItem z:Ref="i17" />
+                <SourceItem z:Ref="i18" />
+                <SourceItem z:Ref="i19" />
+            </DependentItems>
+            <IsDiscoverable>true</IsDiscoverable>
+        </SourceItem>
+        <SourceItem z:Id="i32">
+            <PluginConfigurationOptions />
+            <RelativePath>..\..\builds-26.0\PSRR_Py_PMIC</RelativePath>
+            <DependentItems>
+                <SourceItem z:Ref="i20" />
+                <SourceItem z:Ref="i21" />
+                <SourceItem z:Ref="i22" />
+            </DependentItems>
+            <IsDiscoverable>true</IsDiscoverable>
+        </SourceItem>
+        <SourceItem z:Id="i33">
+            <PluginConfigurationOptions />
+            <RelativePath>..\..\builds-26.0\Ripple_Py_PMIC</RelativePath>
+            <DependentItems>
+                <SourceItem z:Ref="i23" />
+                <SourceItem z:Ref="i24" />
+                <SourceItem z:Ref="i25" />
+            </DependentItems>
+            <IsDiscoverable>true</IsDiscoverable>
+        </SourceItem>
+        <SourceItem z:Id="i34">
+            <PluginConfigurationOptions />
+            <RelativePath>..\..\builds-26.0</RelativePath>
+            <DependentItems>
+                <SourceItem z:Ref="i26" />
+                <SourceItem z:Ref="i27" />
+                <SourceItem z:Ref="i28" />
+                <SourceItem z:Ref="i29" />
+                <SourceItem z:Ref="i30" />
+                <SourceItem z:Ref="i31" />
+                <SourceItem z:Ref="i32" />
+                <SourceItem z:Ref="i33" />
             </DependentItems>
             <IsDiscoverable>true</IsDiscoverable>
         </SourceItem>
     </SourceItems>
     <InputSourceItems>
-        <SourceItem z:Ref="i18" />
+        <SourceItem z:Ref="i34" />
     </InputSourceItems>
     <Distributions>
-        <Distribution z:Id="i19" i:type="Package">
+        <Distribution z:Id="i35" i:type="Package">
             <DistributionItems>
-                <DistributionItem z:Id="i20" i:type="DistributionDirectoryItem">
+                <DistributionItem z:Id="i36" i:type="DistributionDirectoryItem">
                     <DestinationRelativePath>[ProgramData]\National Instruments</DestinationRelativePath>
                     <Name>National Instruments</Name>
                     <SourceItem i:nil="true" />
                 </DistributionItem>
-                <DistributionItem z:Id="i21" i:type="DistributionDirectoryItem">
-                    <DestinationRelativePath>[ProgramData]\National Instruments\MeasurementLink</DestinationRelativePath>
-                    <Name>MeasurementLink</Name>
+                <DistributionItem z:Id="i37" i:type="DistributionDirectoryItem">
+                    <DestinationRelativePath>[ProgramData]\National Instruments\Plug-Ins</DestinationRelativePath>
+                    <Name>Plug-Ins</Name>
                     <SourceItem i:nil="true" />
                 </DistributionItem>
-                <DistributionItem z:Id="i22" i:type="DistributionDirectoryItem">
-                    <DestinationRelativePath>[ProgramData]\National Instruments\MeasurementLink\Services</DestinationRelativePath>
-                    <Name>Services</Name>
+                <DistributionItem z:Id="i38" i:type="DistributionDirectoryItem">
+                    <DestinationRelativePath>[ProgramData]\National Instruments\Plug-Ins\Measurements</DestinationRelativePath>
+                    <Name>Measurements</Name>
                     <SourceItem i:nil="true" />
                 </DistributionItem>
-                <DistributionItem z:Id="i23" i:type="DistributionDirectoryItem">
-                    <DestinationRelativePath>[ProgramData]\National Instruments\MeasurementLink\Services\PMIC</DestinationRelativePath>
+                <DistributionItem z:Id="i39" i:type="DistributionDirectoryItem">
+                    <DestinationRelativePath>[ProgramData]\National Instruments\Plug-Ins\Measurements\PMIC</DestinationRelativePath>
                     <Name>PMIC</Name>
                     <SourceItem i:nil="true" />
                 </DistributionItem>
-                <DistributionItem z:Id="i24" i:type="DistributionDirectoryItem">
-                    <DestinationRelativePath>[ProgramData]\National Instruments\MeasurementLink\Services\PMIC\Efficiency And Load Regulation_Py_PMIC</DestinationRelativePath>
-                    <Name>Efficiency And Load Regulation_Py_PMIC</Name>
+                <DistributionItem z:Id="i40" i:type="DistributionDirectoryItem">
+                    <DestinationRelativePath>[ProgramData]\National Instruments\Plug-Ins\Measurements\PMIC\Efficiency And Load Regulation Channel Ganging_Py_PMIC</DestinationRelativePath>
+                    <Name>Efficiency And Load Regulation Channel Ganging_Py_PMIC</Name>
                     <SourceItem i:nil="true" />
                 </DistributionItem>
-                <DistributionItem z:Id="i25" i:type="DistributionFileItem">
-                    <DestinationRelativePath>[ProgramData]\National Instruments\MeasurementLink\Services\PMIC\Efficiency And Load Regulation_Py_PMIC\Efficiency And Load Regulation_Py_PMIC.exe</DestinationRelativePath>
-                    <Name>Efficiency And Load Regulation_Py_PMIC.exe</Name>
+                <DistributionItem z:Id="i41" i:type="DistributionFileItem">
+                    <DestinationRelativePath>[ProgramData]\National Instruments\Plug-Ins\Measurements\PMIC\Efficiency And Load Regulation Channel Ganging_Py_PMIC\Efficiency And Load Regulation Channel Ganging_Py_PMIC.exe</DestinationRelativePath>
+                    <Name>Efficiency And Load Regulation Channel Ganging_Py_PMIC.exe</Name>
                     <SourceItem z:Ref="i2" />
                     <PluginConfigurationOptions />
                     <ProcessDuringStaging>true</ProcessDuringStaging>
                 </DistributionItem>
-                <DistributionItem z:Id="i26" i:type="DistributionFileItem">
-                    <DestinationRelativePath>[ProgramData]\National Instruments\MeasurementLink\Services\PMIC\Efficiency And Load Regulation_Py_PMIC\EfficiencyAndLoadRegulation_PMIC.serviceconfig</DestinationRelativePath>
-                    <Name>EfficiencyAndLoadRegulation_PMIC.serviceconfig</Name>
+                <DistributionItem z:Id="i42" i:type="DistributionFileItem">
+                    <DestinationRelativePath>[ProgramData]\National Instruments\Plug-Ins\Measurements\PMIC\Efficiency And Load Regulation Channel Ganging_Py_PMIC\EfficiencyAndLoadRegulation_ChannelGanging.measui</DestinationRelativePath>
+                    <Name>EfficiencyAndLoadRegulation_ChannelGanging.measui</Name>
                     <SourceItem z:Ref="i3" />
                     <PluginConfigurationOptions />
                     <ProcessDuringStaging>true</ProcessDuringStaging>
                 </DistributionItem>
-                <DistributionItem z:Id="i27" i:type="DistributionFileItem">
-                    <DestinationRelativePath>[ProgramData]\National Instruments\MeasurementLink\Services\PMIC\Efficiency And Load Regulation_Py_PMIC\EfficiencyAndLoadRegulation_PMIC.vi</DestinationRelativePath>
-                    <Name>EfficiencyAndLoadRegulation_PMIC.vi</Name>
+                <DistributionItem z:Id="i43" i:type="DistributionFileItem">
+                    <DestinationRelativePath>[ProgramData]\National Instruments\Plug-Ins\Measurements\PMIC\Efficiency And Load Regulation Channel Ganging_Py_PMIC\EfficiencyAndLoadRegulation_ChannelGanging.serviceconfig</DestinationRelativePath>
+                    <Name>EfficiencyAndLoadRegulation_ChannelGanging.serviceconfig</Name>
                     <SourceItem z:Ref="i4" />
                     <PluginConfigurationOptions />
                     <ProcessDuringStaging>true</ProcessDuringStaging>
                 </DistributionItem>
-                <DistributionItem z:Id="i28" i:type="DistributionDirectoryItem">
-                    <DestinationRelativePath>[ProgramData]\National Instruments\MeasurementLink\Services\PMIC\Line Regulation_Py_PMIC</DestinationRelativePath>
-                    <Name>Line Regulation_Py_PMIC</Name>
+                <DistributionItem z:Id="i44" i:type="DistributionDirectoryItem">
+                    <DestinationRelativePath>[ProgramData]\National Instruments\Plug-Ins\Measurements\PMIC\Efficiency And Load Regulation_Py_PMIC</DestinationRelativePath>
+                    <Name>Efficiency And Load Regulation_Py_PMIC</Name>
                     <SourceItem i:nil="true" />
                 </DistributionItem>
-                <DistributionItem z:Id="i29" i:type="DistributionFileItem">
-                    <DestinationRelativePath>[ProgramData]\National Instruments\MeasurementLink\Services\PMIC\Line Regulation_Py_PMIC\Line Regulation_Py_PMIC.exe</DestinationRelativePath>
-                    <Name>Line Regulation_Py_PMIC.exe</Name>
+                <DistributionItem z:Id="i45" i:type="DistributionFileItem">
+                    <DestinationRelativePath>[ProgramData]\National Instruments\Plug-Ins\Measurements\PMIC\Efficiency And Load Regulation_Py_PMIC\Efficiency And Load Regulation_Py_PMIC.exe</DestinationRelativePath>
+                    <Name>Efficiency And Load Regulation_Py_PMIC.exe</Name>
                     <SourceItem z:Ref="i5" />
                     <PluginConfigurationOptions />
                     <ProcessDuringStaging>true</ProcessDuringStaging>
                 </DistributionItem>
-                <DistributionItem z:Id="i30" i:type="DistributionFileItem">
-                    <DestinationRelativePath>[ProgramData]\National Instruments\MeasurementLink\Services\PMIC\Line Regulation_Py_PMIC\LineRegulation_PMIC.measui</DestinationRelativePath>
-                    <Name>LineRegulation_PMIC.measui</Name>
+                <DistributionItem z:Id="i46" i:type="DistributionFileItem">
+                    <DestinationRelativePath>[ProgramData]\National Instruments\Plug-Ins\Measurements\PMIC\Efficiency And Load Regulation_Py_PMIC\EfficiencyAndLoadRegulation_PMIC.measui</DestinationRelativePath>
+                    <Name>EfficiencyAndLoadRegulation_PMIC.measui</Name>
                     <SourceItem z:Ref="i6" />
                     <PluginConfigurationOptions />
                     <ProcessDuringStaging>true</ProcessDuringStaging>
                 </DistributionItem>
-                <DistributionItem z:Id="i31" i:type="DistributionFileItem">
-                    <DestinationRelativePath>[ProgramData]\National Instruments\MeasurementLink\Services\PMIC\Line Regulation_Py_PMIC\LineRegulation_PMIC.serviceconfig</DestinationRelativePath>
-                    <Name>LineRegulation_PMIC.serviceconfig</Name>
+                <DistributionItem z:Id="i47" i:type="DistributionFileItem">
+                    <DestinationRelativePath>[ProgramData]\National Instruments\Plug-Ins\Measurements\PMIC\Efficiency And Load Regulation_Py_PMIC\EfficiencyAndLoadRegulation_PMIC.serviceconfig</DestinationRelativePath>
+                    <Name>EfficiencyAndLoadRegulation_PMIC.serviceconfig</Name>
                     <SourceItem z:Ref="i7" />
                     <PluginConfigurationOptions />
                     <ProcessDuringStaging>true</ProcessDuringStaging>
                 </DistributionItem>
-                <DistributionItem z:Id="i32" i:type="DistributionDirectoryItem">
-                    <DestinationRelativePath>[ProgramData]\National Instruments\MeasurementLink\Services\PMIC\Output Voltage Accuracy_Py_PMIC</DestinationRelativePath>
-                    <Name>Output Voltage Accuracy_Py_PMIC</Name>
+                <DistributionItem z:Id="i48" i:type="DistributionDirectoryItem">
+                    <DestinationRelativePath>[ProgramData]\National Instruments\Plug-Ins\Measurements\PMIC\Line Regulation Channel Ganging_Py_PMIC</DestinationRelativePath>
+                    <Name>Line Regulation Channel Ganging_Py_PMIC</Name>
                     <SourceItem i:nil="true" />
                 </DistributionItem>
-                <DistributionItem z:Id="i33" i:type="DistributionFileItem">
-                    <DestinationRelativePath>[ProgramData]\National Instruments\MeasurementLink\Services\PMIC\Output Voltage Accuracy_Py_PMIC\Output Voltage Accuracy_Py_PMIC.exe</DestinationRelativePath>
-                    <Name>Output Voltage Accuracy_Py_PMIC.exe</Name>
+                <DistributionItem z:Id="i49" i:type="DistributionFileItem">
+                    <DestinationRelativePath>[ProgramData]\National Instruments\Plug-Ins\Measurements\PMIC\Line Regulation Channel Ganging_Py_PMIC\Line Regulation Channel Ganging_Py_PMIC.exe</DestinationRelativePath>
+                    <Name>Line Regulation Channel Ganging_Py_PMIC.exe</Name>
                     <SourceItem z:Ref="i8" />
                     <PluginConfigurationOptions />
                     <ProcessDuringStaging>true</ProcessDuringStaging>
                 </DistributionItem>
-                <DistributionItem z:Id="i34" i:type="DistributionFileItem">
-                    <DestinationRelativePath>[ProgramData]\National Instruments\MeasurementLink\Services\PMIC\Output Voltage Accuracy_Py_PMIC\OutputVoltageAccuracy_PMIC.measui</DestinationRelativePath>
-                    <Name>OutputVoltageAccuracy_PMIC.measui</Name>
+                <DistributionItem z:Id="i50" i:type="DistributionFileItem">
+                    <DestinationRelativePath>[ProgramData]\National Instruments\Plug-Ins\Measurements\PMIC\Line Regulation Channel Ganging_Py_PMIC\LineRegulation_ChannelGanging.measui</DestinationRelativePath>
+                    <Name>LineRegulation_ChannelGanging.measui</Name>
                     <SourceItem z:Ref="i9" />
                     <PluginConfigurationOptions />
                     <ProcessDuringStaging>true</ProcessDuringStaging>
                 </DistributionItem>
-                <DistributionItem z:Id="i35" i:type="DistributionFileItem">
-                    <DestinationRelativePath>[ProgramData]\National Instruments\MeasurementLink\Services\PMIC\Output Voltage Accuracy_Py_PMIC\OutputVoltageAccuracy_PMIC.serviceconfig</DestinationRelativePath>
-                    <Name>OutputVoltageAccuracy_PMIC.serviceconfig</Name>
+                <DistributionItem z:Id="i51" i:type="DistributionFileItem">
+                    <DestinationRelativePath>[ProgramData]\National Instruments\Plug-Ins\Measurements\PMIC\Line Regulation Channel Ganging_Py_PMIC\LineRegulation_ChannelGanging.serviceconfig</DestinationRelativePath>
+                    <Name>LineRegulation_ChannelGanging.serviceconfig</Name>
                     <SourceItem z:Ref="i10" />
                     <PluginConfigurationOptions />
                     <ProcessDuringStaging>true</ProcessDuringStaging>
                 </DistributionItem>
-                <DistributionItem z:Id="i36" i:type="DistributionDirectoryItem">
-                    <DestinationRelativePath>[ProgramData]\National Instruments\MeasurementLink\Services\PMIC\Ripple_Py_PMIC</DestinationRelativePath>
-                    <Name>Ripple_Py_PMIC</Name>
+                <DistributionItem z:Id="i52" i:type="DistributionDirectoryItem">
+                    <DestinationRelativePath>[ProgramData]\National Instruments\Plug-Ins\Measurements\PMIC\Line Regulation_Py_PMIC</DestinationRelativePath>
+                    <Name>Line Regulation_Py_PMIC</Name>
                     <SourceItem i:nil="true" />
                 </DistributionItem>
-                <DistributionItem z:Id="i37" i:type="DistributionFileItem">
-                    <DestinationRelativePath>[ProgramData]\National Instruments\MeasurementLink\Services\PMIC\Ripple_Py_PMIC\Ripple_PMIC.measui</DestinationRelativePath>
-                    <Name>Ripple_PMIC.measui</Name>
+                <DistributionItem z:Id="i53" i:type="DistributionFileItem">
+                    <DestinationRelativePath>[ProgramData]\National Instruments\Plug-Ins\Measurements\PMIC\Line Regulation_Py_PMIC\Line Regulation_Py_PMIC.exe</DestinationRelativePath>
+                    <Name>Line Regulation_Py_PMIC.exe</Name>
                     <SourceItem z:Ref="i11" />
                     <PluginConfigurationOptions />
                     <ProcessDuringStaging>true</ProcessDuringStaging>
                 </DistributionItem>
-                <DistributionItem z:Id="i38" i:type="DistributionFileItem">
-                    <DestinationRelativePath>[ProgramData]\National Instruments\MeasurementLink\Services\PMIC\Ripple_Py_PMIC\Ripple_PMIC.serviceconfig</DestinationRelativePath>
-                    <Name>Ripple_PMIC.serviceconfig</Name>
+                <DistributionItem z:Id="i54" i:type="DistributionFileItem">
+                    <DestinationRelativePath>[ProgramData]\National Instruments\Plug-Ins\Measurements\PMIC\Line Regulation_Py_PMIC\LineRegulation_PMIC.measui</DestinationRelativePath>
+                    <Name>LineRegulation_PMIC.measui</Name>
                     <SourceItem z:Ref="i12" />
                     <PluginConfigurationOptions />
                     <ProcessDuringStaging>true</ProcessDuringStaging>
                 </DistributionItem>
-                <DistributionItem z:Id="i39" i:type="DistributionFileItem">
-                    <DestinationRelativePath>[ProgramData]\National Instruments\MeasurementLink\Services\PMIC\Ripple_Py_PMIC\Ripple_Py_PMIC.exe</DestinationRelativePath>
-                    <Name>Ripple_Py_PMIC.exe</Name>
+                <DistributionItem z:Id="i55" i:type="DistributionFileItem">
+                    <DestinationRelativePath>[ProgramData]\National Instruments\Plug-Ins\Measurements\PMIC\Line Regulation_Py_PMIC\LineRegulation_PMIC.serviceconfig</DestinationRelativePath>
+                    <Name>LineRegulation_PMIC.serviceconfig</Name>
                     <SourceItem z:Ref="i13" />
+                    <PluginConfigurationOptions />
+                    <ProcessDuringStaging>true</ProcessDuringStaging>
+                </DistributionItem>
+                <DistributionItem z:Id="i56" i:type="DistributionDirectoryItem">
+                    <DestinationRelativePath>[ProgramData]\National Instruments\Plug-Ins\Measurements\PMIC\Output Voltage Accuracy Channel Ganging_Py_PMIC</DestinationRelativePath>
+                    <Name>Output Voltage Accuracy Channel Ganging_Py_PMIC</Name>
+                    <SourceItem i:nil="true" />
+                </DistributionItem>
+                <DistributionItem z:Id="i57" i:type="DistributionFileItem">
+                    <DestinationRelativePath>[ProgramData]\National Instruments\Plug-Ins\Measurements\PMIC\Output Voltage Accuracy Channel Ganging_Py_PMIC\Output Voltage Accuracy Channel Ganging_Py_PMIC.exe</DestinationRelativePath>
+                    <Name>Output Voltage Accuracy Channel Ganging_Py_PMIC.exe</Name>
+                    <SourceItem z:Ref="i14" />
+                    <PluginConfigurationOptions />
+                    <ProcessDuringStaging>true</ProcessDuringStaging>
+                </DistributionItem>
+                <DistributionItem z:Id="i58" i:type="DistributionFileItem">
+                    <DestinationRelativePath>[ProgramData]\National Instruments\Plug-Ins\Measurements\PMIC\Output Voltage Accuracy Channel Ganging_Py_PMIC\OutputVoltageAccuracy_ChannelGanging.measui</DestinationRelativePath>
+                    <Name>OutputVoltageAccuracy_ChannelGanging.measui</Name>
+                    <SourceItem z:Ref="i15" />
+                    <PluginConfigurationOptions />
+                    <ProcessDuringStaging>true</ProcessDuringStaging>
+                </DistributionItem>
+                <DistributionItem z:Id="i59" i:type="DistributionFileItem">
+                    <DestinationRelativePath>[ProgramData]\National Instruments\Plug-Ins\Measurements\PMIC\Output Voltage Accuracy Channel Ganging_Py_PMIC\OutputVoltageAccuracy_ChannelGanging.serviceconfig</DestinationRelativePath>
+                    <Name>OutputVoltageAccuracy_ChannelGanging.serviceconfig</Name>
+                    <SourceItem z:Ref="i16" />
+                    <PluginConfigurationOptions />
+                    <ProcessDuringStaging>true</ProcessDuringStaging>
+                </DistributionItem>
+                <DistributionItem z:Id="i60" i:type="DistributionDirectoryItem">
+                    <DestinationRelativePath>[ProgramData]\National Instruments\Plug-Ins\Measurements\PMIC\Output Voltage Accuracy_Py_PMIC</DestinationRelativePath>
+                    <Name>Output Voltage Accuracy_Py_PMIC</Name>
+                    <SourceItem i:nil="true" />
+                </DistributionItem>
+                <DistributionItem z:Id="i61" i:type="DistributionFileItem">
+                    <DestinationRelativePath>[ProgramData]\National Instruments\Plug-Ins\Measurements\PMIC\Output Voltage Accuracy_Py_PMIC\Output Voltage Accuracy_Py_PMIC.exe</DestinationRelativePath>
+                    <Name>Output Voltage Accuracy_Py_PMIC.exe</Name>
+                    <SourceItem z:Ref="i17" />
+                    <PluginConfigurationOptions />
+                    <ProcessDuringStaging>true</ProcessDuringStaging>
+                </DistributionItem>
+                <DistributionItem z:Id="i62" i:type="DistributionFileItem">
+                    <DestinationRelativePath>[ProgramData]\National Instruments\Plug-Ins\Measurements\PMIC\Output Voltage Accuracy_Py_PMIC\OutputVoltageAccuracy_PMIC.measui</DestinationRelativePath>
+                    <Name>OutputVoltageAccuracy_PMIC.measui</Name>
+                    <SourceItem z:Ref="i18" />
+                    <PluginConfigurationOptions />
+                    <ProcessDuringStaging>true</ProcessDuringStaging>
+                </DistributionItem>
+                <DistributionItem z:Id="i63" i:type="DistributionFileItem">
+                    <DestinationRelativePath>[ProgramData]\National Instruments\Plug-Ins\Measurements\PMIC\Output Voltage Accuracy_Py_PMIC\OutputVoltageAccuracy_PMIC.serviceconfig</DestinationRelativePath>
+                    <Name>OutputVoltageAccuracy_PMIC.serviceconfig</Name>
+                    <SourceItem z:Ref="i19" />
+                    <PluginConfigurationOptions />
+                    <ProcessDuringStaging>true</ProcessDuringStaging>
+                </DistributionItem>
+                <DistributionItem z:Id="i64" i:type="DistributionDirectoryItem">
+                    <DestinationRelativePath>[ProgramData]\National Instruments\Plug-Ins\Measurements\PMIC\PSRR_Py_PMIC</DestinationRelativePath>
+                    <Name>PSRR_Py_PMIC</Name>
+                    <SourceItem i:nil="true" />
+                </DistributionItem>
+                <DistributionItem z:Id="i65" i:type="DistributionFileItem">
+                    <DestinationRelativePath>[ProgramData]\National Instruments\Plug-Ins\Measurements\PMIC\PSRR_Py_PMIC\PSRR_PMIC.measui</DestinationRelativePath>
+                    <Name>PSRR_PMIC.measui</Name>
+                    <SourceItem z:Ref="i20" />
+                    <PluginConfigurationOptions />
+                    <ProcessDuringStaging>true</ProcessDuringStaging>
+                </DistributionItem>
+                <DistributionItem z:Id="i66" i:type="DistributionFileItem">
+                    <DestinationRelativePath>[ProgramData]\National Instruments\Plug-Ins\Measurements\PMIC\PSRR_Py_PMIC\PSRR_PMIC.serviceconfig</DestinationRelativePath>
+                    <Name>PSRR_PMIC.serviceconfig</Name>
+                    <SourceItem z:Ref="i21" />
+                    <PluginConfigurationOptions />
+                    <ProcessDuringStaging>true</ProcessDuringStaging>
+                </DistributionItem>
+                <DistributionItem z:Id="i67" i:type="DistributionFileItem">
+                    <DestinationRelativePath>[ProgramData]\National Instruments\Plug-Ins\Measurements\PMIC\PSRR_Py_PMIC\PSRR_Py_PMIC.exe</DestinationRelativePath>
+                    <Name>PSRR_Py_PMIC.exe</Name>
+                    <SourceItem z:Ref="i22" />
+                    <PluginConfigurationOptions />
+                    <ProcessDuringStaging>true</ProcessDuringStaging>
+                </DistributionItem>
+                <DistributionItem z:Id="i68" i:type="DistributionDirectoryItem">
+                    <DestinationRelativePath>[ProgramData]\National Instruments\Plug-Ins\Measurements\PMIC\Ripple_Py_PMIC</DestinationRelativePath>
+                    <Name>Ripple_Py_PMIC</Name>
+                    <SourceItem i:nil="true" />
+                </DistributionItem>
+                <DistributionItem z:Id="i69" i:type="DistributionFileItem">
+                    <DestinationRelativePath>[ProgramData]\National Instruments\Plug-Ins\Measurements\PMIC\Ripple_Py_PMIC\Ripple_PMIC.measui</DestinationRelativePath>
+                    <Name>Ripple_PMIC.measui</Name>
+                    <SourceItem z:Ref="i23" />
+                    <PluginConfigurationOptions />
+                    <ProcessDuringStaging>true</ProcessDuringStaging>
+                </DistributionItem>
+                <DistributionItem z:Id="i70" i:type="DistributionFileItem">
+                    <DestinationRelativePath>[ProgramData]\National Instruments\Plug-Ins\Measurements\PMIC\Ripple_Py_PMIC\Ripple_PMIC.serviceconfig</DestinationRelativePath>
+                    <Name>Ripple_PMIC.serviceconfig</Name>
+                    <SourceItem z:Ref="i24" />
+                    <PluginConfigurationOptions />
+                    <ProcessDuringStaging>true</ProcessDuringStaging>
+                </DistributionItem>
+                <DistributionItem z:Id="i71" i:type="DistributionFileItem">
+                    <DestinationRelativePath>[ProgramData]\National Instruments\Plug-Ins\Measurements\PMIC\Ripple_Py_PMIC\Ripple_Py_PMIC.exe</DestinationRelativePath>
+                    <Name>Ripple_Py_PMIC.exe</Name>
+                    <SourceItem z:Ref="i25" />
                     <PluginConfigurationOptions />
                     <ProcessDuringStaging>true</ProcessDuringStaging>
                 </DistributionItem>
@@ -262,44 +482,35 @@
             <PrebuildAnalysisEnabled>true</PrebuildAnalysisEnabled>
             <Architecture>windows_x64</Architecture>
             <AutoIncrementVersion>Build</AutoIncrementVersion>
-            <BuildStatus z:Id="i40">
+            <BuildStatus z:Id="i72">
                 <BuildEverSuccessful>true</BuildEverSuccessful>
-                <FileName>community-pmic-python_1.0.0.2_windows_x64.nipkg</FileName>
-                <Version>1.0.0.2</Version>
+                <FileName>community-pmic-python_1.1.0.0_windows_x64.nipkg</FileName>
+                <Version>1.1.0.0</Version>
             </BuildStatus>
             <CompanyName>MyCompany</CompanyName>
             <CustomExecutes />
             <Description>Measurements for PMIC using MeasurementLink</Description>
             <DisplayName>PMIC MeasurementLink Plug-In (Python)</DisplayName>
-            <FileName>community-pmic-python_1.0.0.3_windows_x64.nipkg</FileName>
+            <FileName>community-pmic-python_1.1.0.1_windows_x64.nipkg</FileName>
             <Homepage>https://github.com/NI-MeasurementLink-Plug-Ins/pmic-python</Homepage>
             <MaintainerEmail>email@mycompany.com</MaintainerEmail>
             <MaintainerName>GitHub Community</MaintainerName>
             <Messages xmlns:d4p1="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
             <PackageName>community-pmic-python</PackageName>
-            <PackageRelationships>
-                <PackageRelationship z:Id="i41">
-                    <Constraint>LaterOrEqual</Constraint>
-                    <DisplayName>LabVIEW Runtime (64-bit)</DisplayName>
-                    <PackageName>ni-labview-2021-runtime-engine</PackageName>
-                    <Relation>Depends</Relation>
-                    <Version>21.1.2.49154-0+f2</Version>
-                    <VersionType>AutoUpdate</VersionType>
-                </PackageRelationship>
-            </PackageRelationships>
+            <PackageRelationships />
             <ProductName>MyProduct</ProductName>
             <ReleaseNotes>Supports Efficiency and Load Regulation, Line Regulation, Output Voltage Accuracy and Ripple Measurements</ReleaseNotes>
             <Section>Add-Ons</Section>
             <StoreProduct>true</StoreProduct>
             <Synopsis>community-pmic-python</Synopsis>
-            <Version>1.0.0.3</Version>
+            <Version>1.1.0.1</Version>
         </Distribution>
     </Distributions>
     <Feeds />
     <DistributionGroups>
-        <DistributionGroup z:Id="i42">
+        <DistributionGroup z:Id="i73">
             <Distributions>
-                <Distribution z:Ref="i19" />
+                <Distribution z:Ref="i35" />
             </Distributions>
             <Name>Distribution Group</Name>
             <PrebuildAnalysisEnabled>true</PrebuildAnalysisEnabled>
@@ -307,62 +518,5 @@
         </DistributionGroup>
     </DistributionGroups>
     <TestStandMode>true</TestStandMode>
-    <PluginConfigurationOptions>
-        <ConfigurationOption z:Id="i43">
-            <Definition z:Id="i44">
-                <Description i:nil="true" />
-                <Name>TestStand Options</Name>
-            </Definition>
-            <HasDefaultValues>true</HasDefaultValues>
-            <Value z:Id="i45" i:type="DialogConfigurationOptionValue">
-                <Values>
-                    <ConfigurationOptionValue z:Id="i46" i:type="BooleanConfigurationOptionValue" />
-                    <ConfigurationOptionValue z:Id="i47" i:type="BooleanConfigurationOptionValue" />
-                    <ConfigurationOptionValue z:Id="i48" i:type="BooleanConfigurationOptionValue" />
-                    <ConfigurationOptionValue z:Id="i49" i:type="StringConfigurationOptionValue">
-                        <Value />
-                    </ConfigurationOptionValue>
-                    <ConfigurationOptionValue z:Id="i50" i:type="StringConfigurationOptionValue">
-                        <Value>SupportVIs</Value>
-                    </ConfigurationOptionValue>
-                    <ConfigurationOptionValue z:Id="i51" i:type="BooleanConfigurationOptionValue" />
-                    <ConfigurationOptionValue z:Id="i52" i:type="StringConfigurationOptionValue">
-                        <Value />
-                    </ConfigurationOptionValue>
-                    <ConfigurationOptionValue z:Id="i53" i:type="BooleanConfigurationOptionValue" />
-                    <ConfigurationOptionValue z:Id="i54" i:type="BooleanConfigurationOptionValue" />
-                    <ConfigurationOptionValue z:Id="i55" i:type="BooleanConfigurationOptionValue" />
-                    <ConfigurationOptionValue z:Id="i56" i:type="BooleanConfigurationOptionValue">
-                        <Value>true</Value>
-                    </ConfigurationOptionValue>
-                    <ConfigurationOptionValue z:Id="i57" i:type="BooleanConfigurationOptionValue">
-                        <Value>true</Value>
-                    </ConfigurationOptionValue>
-                    <ConfigurationOptionValue z:Id="i58" i:type="BooleanConfigurationOptionValue" />
-                    <ConfigurationOptionValue z:Id="i59" i:type="BooleanConfigurationOptionValue" />
-                    <ConfigurationOptionValue z:Id="i60" i:type="PathConfigurationOptionValue">
-                        <RelativePath />
-                    </ConfigurationOptionValue>
-                    <ConfigurationOptionValue z:Id="i61" i:type="BooleanConfigurationOptionValue" />
-                    <ConfigurationOptionValue z:Id="i62" i:type="BooleanConfigurationOptionValue" />
-                    <ConfigurationOptionValue z:Id="i63" i:type="StringConfigurationOptionValue">
-                        <Value>[BootVolume]</Value>
-                    </ConfigurationOptionValue>
-                    <ConfigurationOptionValue z:Id="i64" i:type="StringConfigurationOptionValue">
-                        <Value />
-                    </ConfigurationOptionValue>
-                    <ConfigurationOptionValue z:Id="i65" i:type="StringConfigurationOptionValue">
-                        <Value />
-                    </ConfigurationOptionValue>
-                    <ConfigurationOptionValue z:Id="i66" i:type="StringConfigurationOptionValue">
-                        <Value />
-                    </ConfigurationOptionValue>
-                    <ConfigurationOptionValue z:Id="i67" i:type="BooleanConfigurationOptionValue" />
-                    <ConfigurationOptionValue z:Id="i68" i:type="BooleanConfigurationOptionValue" />
-                    <ConfigurationOptionValue z:Id="i69" i:type="BooleanConfigurationOptionValue" />
-                    <ConfigurationOptionValue z:Id="i70" i:type="BooleanConfigurationOptionValue" />
-                </Values>
-            </Value>
-        </ConfigurationOption>
-    </PluginConfigurationOptions>
+    <PluginConfigurationOptions />
 </Solution>
