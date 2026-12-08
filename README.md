@@ -1,25 +1,35 @@
 # PMIC - Python
 
- This repository contains Python measurement plug-ins for Power Management IC's.
- 
- The tests supplies power to the DUT and sinks power from the DUT and validates the DUT's specifications by performing measurements that are common for PMIC's.
+This repository contains Python measurement plug-ins for Power Management IC's.
+
+The tests supplies power to the DUT and sinks power from the DUT and validates the DUT's specifications by performing measurements that are common for PMIC's.
 
 ## Key Features
 
-   - Output Voltage Accuracy
-   - Ripple
-   - Line Regulation
-   - Efficiency and Load Regulation
-   - PSRR (IS Pro Version 26.0 only)
+### Single-Channel Measurements
 
-Click here for a detailed list of measurements and their functionality: [Measurement List](docs/measurements/meas-index.md)
+- Output Voltage Accuracy
+- Ripple
+- Line Regulation
+- Efficiency and Load Regulation
+- PSRR (IS Pro Version 26.0 only)
+
+See the [measurement list](docs/measurements/meas-index.md) for details.
+
+### Ganged Measurements (IS Pro Version 26.0 only)
+
+- Output Voltage Accuracy
+- Line Regulation
+- Efficiency and Load Regulation
+
+See the [channel-ganging measurement list](docs/channel-ganging/channel-ganging-index.md) for details.
 
 ## Plug-in Versions
 
 The source is split into two sets of plug-ins under [source](source):
 
 - **Measurements - IS Pro Version 24.0**: built for InstrumentStudio Pro 2024 Q1 using the `ni-measurementlink-service` package. Includes Output Voltage Accuracy, Ripple, Line Regulation, and Efficiency and Load Regulation.
-- **Measurements - IS Pro Version 26.0**: built for InstrumentStudio Pro 2026 Q4 using `ni-measurement-plugin-sdk-service`. Includes Output Voltage Accuracy, Line Regulation, Efficiency and Load Regulation, PSRR, and channel-ganging examples for Line Regulation and Efficiency and Load Regulation.
+- **Measurements - IS Pro Version 26.0**: built for InstrumentStudio Pro 2026 Q4 using `ni-measurement-plugin-sdk-service`. Includes Output Voltage Accuracy, Ripple, Line Regulation, Efficiency and Load Regulation, PSRR, and channel-ganging plug-ins for Output Voltage Accuracy, Line Regulation and Efficiency and Load Regulation.
 
 The 26.0 examples use a separate Poetry project per plug-in; the 24.0 examples continue to use pip. See [development setup](docs/sw-dev.md#setup-by-instrumentstudio-version) for instructions.
 
@@ -33,13 +43,16 @@ Use the set that matches your installed InstrumentStudio Pro version. For the ma
 - NI Oscilloscope (PXI-5122) (note: required for Ripple measurement)
 
 Tested hardware setup:
+
 - PXIe-4151
 - PXIe-4051
 - PXI-5122
 - PXIe-6570/1
 
 ## Software Dependencies
-(*This section is applicable if you only want to use the pre-compiled plug-ins. If you want to open the source code, go to [software development](docs/sw-dev.md).*)  
+
+(*This section is applicable if you only want to use the pre-compiled plug-ins. If you want to open the source code, go to [software development](docs/sw-dev.md).*)
+
 Install from NI Package Manager:
 
 - InstrumentStudio (2024 Q1 or higher)
@@ -52,7 +65,9 @@ Install from NI Package Manager:
 Download the latest NI package from the releases section of this repo or add the feed to NI Package Manager to get updates from this repo and other in this community. To use the NI Package Manager feeds, refer to this: [Subscribing to package feeds](https://github.com/NI-MeasurementLink-Plug-Ins/package-manager-feeds)
 
 ## Getting Started
+
 When you are ready to start using the software, check out [this](docs/help.md).
 
 ## Contributing
+
 Use the instructions in [software development](docs/sw-dev.md) for setting up a development environment and overview of the code.
