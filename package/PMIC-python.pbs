@@ -489,17 +489,17 @@
             </BuildStatus>
             <CompanyName>MyCompany</CompanyName>
             <CustomExecutes />
-            <Description>Measurements for PMIC using MeasurementLink</Description>
+            <Description>Measurements for PMIC using Measurement Plug-in</Description>
             <DisplayName>PMIC MeasurementLink Plug-In (Python)</DisplayName>
             <FileName>community-pmic-python_1.1.0.1_windows_x64.nipkg</FileName>
             <Homepage>https://github.com/NI-MeasurementLink-Plug-Ins/pmic-python</Homepage>
-            <MaintainerEmail>email@mycompany.com</MaintainerEmail>
+            <MaintainerEmail>support@ni.com</MaintainerEmail>
             <MaintainerName>GitHub Community</MaintainerName>
             <Messages xmlns:d4p1="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
             <PackageName>community-pmic-python</PackageName>
             <PackageRelationships />
             <ProductName>MyProduct</ProductName>
-            <ReleaseNotes>Supports Efficiency and Load Regulation, Line Regulation, Output Voltage Accuracy and Ripple Measurements</ReleaseNotes>
+            <ReleaseNotes>Supports Efficiency and Load Regulation, Line Regulation, Output Voltage Accuracy, Ripple and PSRR Measurements</ReleaseNotes>
             <Section>Add-Ons</Section>
             <StoreProduct>true</StoreProduct>
             <Synopsis>community-pmic-python</Synopsis>
