@@ -1,0 +1,21 @@
+[tool.poetry]
+name = "pmic-start-up-test"
+version = "1.0.0"
+description = "PMIC start-up measurement."
+package-mode = false
+
+[tool.poetry.dependencies]
+python = ">=3.13,<3.14"
+ni-measurement-plugin-sdk-service = "3.1.0"
+ni-protobuf-types = "1.3.0"
+nidcpower = "1.6.0"
+niscope = "1.5.0"
+nisyscfg = "0.2.1"
+click = "8.5.1"
+grpcio = "1.86.0"
+numpy = "2.5.5"
+protobuf = "7.36.2"
+
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"

@@ -1,0 +1,20 @@
+// TPS536C7EVM-051: turn channel A (rail A) OFF.
+// Soft off: output ramps down over TOFF_FALL. Use 0 instead of 64 for immediate off.
+
+writereg TPS536C7-addressing_write_protect-PAGE 0
+writereg TPS536C7-addressing_write_protect-WRITE_PROTECT 0
+// Hand control to PMBus first (ON, so the change itself is not an abrupt off).
+writereg TPS536C7-on_off_margin-OPERATION 128
+// 0x1F = S1 AND OPERATION. Resets to 0x17 (S1 only) at every power-up.
+writereg TPS536C7-on_off_margin-ON_OFF_CONFIG 31
+wait 50
+// OPERATION is only acted on once ON_OFF_CONFIG allows PMBus control.
+writereg TPS536C7-on_off_margin-OPERATION 64
+wait 500
+
+// Expect 64, 31, READ_VOUT ~0, STATUS_WORD bit 6 (OFF) set.
+readreg TPS536C7-on_off_margin-OPERATION
+readreg TPS536C7-on_off_margin-ON_OFF_CONFIG
+readreg TPS536C7-telemetry_word-READ_VOUT
+readreg TPS536C7-fault_warning_status_word-STATUS_WORD
+readreg TPS536C7-fault_warning_status-STATUS_CML

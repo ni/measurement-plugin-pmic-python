@@ -1,0 +1,1938 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <file>
+    <name>tps536c7_regmap.solireg</name>
+    <source />
+    <version />
+    <description />
+  </file>
+  <registerMap>
+    <name>tps536c7_regmap</name>
+    <displayName>tps536c7_regmap</displayName>
+    <developer />
+    <contact />
+    <ipBlockList>
+      <ipBlock>
+        <deviceName>TPS536C7</deviceName>
+        <ipBlockOffsetAddress>0x00</ipBlockOffsetAddress>
+        <description />
+        <deviceType />
+        <revision Value="" />
+        <releaseDate />
+        <regGroupList>
+          <groupName>addressing_write_protect</groupName>
+          <groupName>current_input_word</groupName>
+          <groupName>current_output_word</groupName>
+          <groupName>fault_response</groupName>
+          <groupName>fault_warning_status</groupName>
+          <groupName>fault_warning_status_cmd</groupName>
+          <groupName>fault_warning_status_word</groupName>
+          <groupName>id</groupName>
+          <groupName>id_string</groupName>
+          <groupName>mfr_config</groupName>
+          <groupName>nvm_cmd</groupName>
+          <groupName>nvm_word</groupName>
+          <groupName>on_off_margin</groupName>
+          <groupName>phase_config_block</groupName>
+          <groupName>pwm_config</groupName>
+          <groupName>pwm_config_word</groupName>
+          <groupName>telemetry_word</groupName>
+          <groupName>temp_limit_word</groupName>
+          <groupName>timing_start_word</groupName>
+          <groupName>timing_stop_word</groupName>
+          <groupName>voltage_input_limits_word</groupName>
+          <groupName>voltage_output_limits</groupName>
+          <groupName>voltage_output_limits_word</groupName>
+        </regGroupList>
+      </ipBlock>
+    </ipBlockList>
+    <registerGroupList>
+      <registerGroup>
+        <groupName>addressing_write_protect</groupName>
+        <groupOffsetAddress>0x00</groupOffsetAddress>
+        <description />
+        <registerList>
+          <register>
+            <regName>PAGE</regName>
+            <address>0x00</address>
+            <description />
+            <default>0x0</default>
+            <length>8</length>
+            <private>FALSE</private>
+          </register>
+          <register>
+            <regName>PHASE</regName>
+            <address>0x04</address>
+            <description />
+            <default>0x0</default>
+            <length>8</length>
+            <private>FALSE</private>
+          </register>
+          <register>
+            <regName>WRITE_PROTECT</regName>
+            <address>0x10</address>
+            <description />
+            <default>0x0</default>
+            <length>8</length>
+            <private>FALSE</private>
+          </register>
+        </registerList>
+        <fieldList>
+          <field>
+            <fieldName>page</fieldName>
+            <description />
+            <length>8</length>
+            <access>RW</access>
+            <parentRegisterList>
+              <parentRegister>
+                <regName>PAGE</regName>
+                <regStartBit>0</regStartBit>
+                <bitFieldOffset>0</bitFieldOffset>
+                <cropLength>8</cropLength>
+              </parentRegister>
+            </parentRegisterList>
+            <valueDefinition Type="OneOnOne" />
+          </field>
+          <field>
+            <fieldName>phase</fieldName>
+            <description />
+            <length>8</length>
+            <access>RW</access>
+            <parentRegisterList>
+              <parentRegister>
+                <regName>PHASE</regName>
+                <regStartBit>0</regStartBit>
+                <bitFieldOffset>0</bitFieldOffset>
+                <cropLength>8</cropLength>
+              </parentRegister>
+            </parentRegisterList>
+            <valueDefinition Type="OneOnOne" />
+          </field>
+          <field>
+            <fieldName>write_protect</fieldName>
+            <description />
+            <length>8</length>
+            <access>RW</access>
+            <parentRegisterList>
+              <parentRegister>
+                <regName>WRITE_PROTECT</regName>
+                <regStartBit>0</regStartBit>
+                <bitFieldOffset>0</bitFieldOffset>
+                <cropLength>8</cropLength>
+              </parentRegister>
+            </parentRegisterList>
+            <valueDefinition Type="OneOnOne" />
+          </field>
+        </fieldList>
+      </registerGroup>
+      <registerGroup>
+        <groupName>current_input_word</groupName>
+        <groupOffsetAddress>0x00</groupOffsetAddress>
+        <description />
+        <registerList>
+          <register>
+            <regName>IIN_OC_WARN_LIMIT</regName>
+            <address>0x5D</address>
+            <description />
+            <default>0x0</default>
+            <length>16</length>
+            <private>FALSE</private>
+          </register>
+        </registerList>
+        <fieldList>
+          <field>
+            <fieldName>iin_oc_warn_limit</fieldName>
+            <description />
+            <length>16</length>
+            <access>RW</access>
+            <parentRegisterList>
+              <parentRegister>
+                <regName>IIN_OC_WARN_LIMIT</regName>
+                <regStartBit>0</regStartBit>
+                <bitFieldOffset>0</bitFieldOffset>
+                <cropLength>16</cropLength>
+              </parentRegister>
+            </parentRegisterList>
+            <valueDefinition Type="OneOnOne" />
+          </field>
+        </fieldList>
+      </registerGroup>
+      <registerGroup>
+        <groupName>current_output_word</groupName>
+        <groupOffsetAddress>0x00</groupOffsetAddress>
+        <description />
+        <registerList>
+          <register>
+            <regName>IOUT_CAL_GAIN</regName>
+            <address>0x38</address>
+            <description />
+            <default>0x0</default>
+            <length>16</length>
+            <private>FALSE</private>
+          </register>
+          <register>
+            <regName>IOUT_OC_FAULT_LIMIT</regName>
+            <address>0x46</address>
+            <description />
+            <default>0x0</default>
+            <length>16</length>
+            <private>FALSE</private>
+          </register>
+          <register>
+            <regName>IOUT_OC_WARN_LIMIT</regName>
+            <address>0x4A</address>
+            <description />
+            <default>0x0</default>
+            <length>16</length>
+            <private>FALSE</private>
+          </register>
+        </registerList>
+        <fieldList>
+          <field>
+            <fieldName>iout_cal_gain</fieldName>
+            <description />
+            <length>16</length>
+            <access>RW</access>
+            <parentRegisterList>
+              <parentRegister>
+                <regName>IOUT_CAL_GAIN</regName>
+                <regStartBit>0</regStartBit>
+                <bitFieldOffset>0</bitFieldOffset>
+                <cropLength>16</cropLength>
+              </parentRegister>
+            </parentRegisterList>
+            <valueDefinition Type="OneOnOne" />
+          </field>
+          <field>
+            <fieldName>iout_oc_fault_limit</fieldName>
+            <description />
+            <length>16</length>
+            <access>RW</access>
+            <parentRegisterList>
+              <parentRegister>
+                <regName>IOUT_OC_FAULT_LIMIT</regName>
+                <regStartBit>0</regStartBit>
+                <bitFieldOffset>0</bitFieldOffset>
+                <cropLength>16</cropLength>
+              </parentRegister>
+            </parentRegisterList>
+            <valueDefinition Type="OneOnOne" />
+          </field>
+          <field>
+            <fieldName>iout_oc_warn_limit</fieldName>
+            <description />
+            <length>16</length>
+            <access>RW</access>
+            <parentRegisterList>
+              <parentRegister>
+                <regName>IOUT_OC_WARN_LIMIT</regName>
+                <regStartBit>0</regStartBit>
+                <bitFieldOffset>0</bitFieldOffset>
+                <cropLength>16</cropLength>
+              </parentRegister>
+            </parentRegisterList>
+            <valueDefinition Type="OneOnOne" />
+          </field>
+        </fieldList>
+      </registerGroup>
+      <registerGroup>
+        <groupName>fault_response</groupName>
+        <groupOffsetAddress>0x00</groupOffsetAddress>
+        <description />
+        <registerList>
+          <register>
+            <regName>VOUT_OV_FAULT_RESPONSE</regName>
+            <address>0x41</address>
+            <description />
+            <default>0x0</default>
+            <length>8</length>
+            <private>FALSE</private>
+          </register>
+          <register>
+            <regName>VOUT_UV_FAULT_RESPONSE</regName>
+            <address>0x45</address>
+            <description />
+            <default>0x0</default>
+            <length>8</length>
+            <private>FALSE</private>
+          </register>
+          <register>
+            <regName>IOUT_OC_FAULT_RESPONSE</regName>
+            <address>0x47</address>
+            <description />
+            <default>0x0</default>
+            <length>8</length>
+            <private>FALSE</private>
+          </register>
+          <register>
+            <regName>OT_FAULT_RESPONSE</regName>
+            <address>0x50</address>
+            <description />
+            <default>0x0</default>
+            <length>8</length>
+            <private>FALSE</private>
+          </register>
+          <register>
+            <regName>VIN_OV_FAULT_RESPONSE</regName>
+            <address>0x56</address>
+            <description />
+            <default>0x0</default>
+            <length>8</length>
+            <private>FALSE</private>
+          </register>
+          <register>
+            <regName>TON_MAX_FAULT_RESPONSE</regName>
+            <address>0x63</address>
+            <description />
+            <default>0x0</default>
+            <length>8</length>
+            <private>FALSE</private>
+          </register>
+        </registerList>
+        <fieldList>
+          <field>
+            <fieldName>vout_ov_fault_response</fieldName>
+            <description />
+            <length>8</length>
+            <access>RW</access>
+            <parentRegisterList>
+              <parentRegister>
+                <regName>VOUT_OV_FAULT_RESPONSE</regName>
+                <regStartBit>0</regStartBit>
+                <bitFieldOffset>0</bitFieldOffset>
+                <cropLength>8</cropLength>
+              </parentRegister>
+            </parentRegisterList>
+            <valueDefinition Type="OneOnOne" />
+          </field>
+          <field>
+            <fieldName>vout_uv_fault_response</fieldName>
+            <description />
+            <length>8</length>
+            <access>RW</access>
+            <parentRegisterList>
+              <parentRegister>
+                <regName>VOUT_UV_FAULT_RESPONSE</regName>
+                <regStartBit>0</regStartBit>
+                <bitFieldOffset>0</bitFieldOffset>
+                <cropLength>8</cropLength>
+              </parentRegister>
+            </parentRegisterList>
+            <valueDefinition Type="OneOnOne" />
+          </field>
+          <field>
+            <fieldName>iout_oc_fault_response</fieldName>
+            <description />
+            <length>8</length>
+            <access>RW</access>
+            <parentRegisterList>
+              <parentRegister>
+                <regName>IOUT_OC_FAULT_RESPONSE</regName>
+                <regStartBit>0</regStartBit>
+                <bitFieldOffset>0</bitFieldOffset>
+                <cropLength>8</cropLength>
+              </parentRegister>
+            </parentRegisterList>
+            <valueDefinition Type="OneOnOne" />
+          </field>
+          <field>
+            <fieldName>ot_fault_response</fieldName>
+            <description />
+            <length>8</length>
+            <access>RW</access>
+            <parentRegisterList>
+              <parentRegister>
+                <regName>OT_FAULT_RESPONSE</regName>
+                <regStartBit>0</regStartBit>
+                <bitFieldOffset>0</bitFieldOffset>
+                <cropLength>8</cropLength>
+              </parentRegister>
+            </parentRegisterList>
+            <valueDefinition Type="OneOnOne" />
+          </field>
+          <field>
+            <fieldName>vin_ov_fault_response</fieldName>
+            <description />
+            <length>8</length>
+            <access>RW</access>
+            <parentRegisterList>
+              <parentRegister>
+                <regName>VIN_OV_FAULT_RESPONSE</regName>
+                <regStartBit>0</regStartBit>
+                <bitFieldOffset>0</bitFieldOffset>
+                <cropLength>8</cropLength>
+              </parentRegister>
+            </parentRegisterList>
+            <valueDefinition Type="OneOnOne" />
+          </field>
+          <field>
+            <fieldName>ton_max_fault_response</fieldName>
+            <description />
+            <length>8</length>
+            <access>RW</access>
+            <parentRegisterList>
+              <parentRegister>
+                <regName>TON_MAX_FAULT_RESPONSE</regName>
+                <regStartBit>0</regStartBit>
+                <bitFieldOffset>0</bitFieldOffset>
+                <cropLength>8</cropLength>
+              </parentRegister>
+            </parentRegisterList>
+            <valueDefinition Type="OneOnOne" />
+          </field>
+        </fieldList>
+      </registerGroup>
+      <registerGroup>
+        <groupName>fault_warning_status</groupName>
+        <groupOffsetAddress>0x00</groupOffsetAddress>
+        <description />
+        <registerList>
+          <register>
+            <regName>STATUS_BYTE</regName>
+            <address>0x78</address>
+            <description />
+            <default>0x0</default>
+            <length>8</length>
+            <private>FALSE</private>
+          </register>
+          <register>
+            <regName>STATUS_VOUT</regName>
+            <address>0x7A</address>
+            <description />
+            <default>0x0</default>
+            <length>8</length>
+            <private>FALSE</private>
+          </register>
+          <register>
+            <regName>STATUS_IOUT</regName>
+            <address>0x7B</address>
+            <description />
+            <default>0x0</default>
+            <length>8</length>
+            <private>FALSE</private>
+          </register>
+          <register>
+            <regName>STATUS_INPUT</regName>
+            <address>0x7C</address>
+            <description />
+            <default>0x0</default>
+            <length>8</length>
+            <private>FALSE</private>
+          </register>
+          <register>
+            <regName>STATUS_TEMPERATURE</regName>
+            <address>0x7D</address>
+            <description />
+            <default>0x0</default>
+            <length>8</length>
+            <private>FALSE</private>
+          </register>
+          <register>
+            <regName>STATUS_CML</regName>
+            <address>0x7E</address>
+            <description />
+            <default>0x0</default>
+            <length>8</length>
+            <private>FALSE</private>
+          </register>
+          <register>
+            <regName>STATUS_MFR_SPECIFIC</regName>
+            <address>0x80</address>
+            <description />
+            <default>0x0</default>
+            <length>8</length>
+            <private>FALSE</private>
+          </register>
+        </registerList>
+        <fieldList>
+          <field>
+            <fieldName>status_byte</fieldName>
+            <description />
+            <length>8</length>
+            <access>R</access>
+            <parentRegisterList>
+              <parentRegister>
+                <regName>STATUS_BYTE</regName>
+                <regStartBit>0</regStartBit>
+                <bitFieldOffset>0</bitFieldOffset>
+                <cropLength>8</cropLength>
+              </parentRegister>
+            </parentRegisterList>
+            <valueDefinition Type="OneOnOne" />
+          </field>
+          <field>
+            <fieldName>status_vout</fieldName>
+            <description />
+            <length>8</length>
+            <access>R</access>
+            <parentRegisterList>
+              <parentRegister>
+                <regName>STATUS_VOUT</regName>
+                <regStartBit>0</regStartBit>
+                <bitFieldOffset>0</bitFieldOffset>
+                <cropLength>8</cropLength>
+              </parentRegister>
+            </parentRegisterList>
+            <valueDefinition Type="OneOnOne" />
+          </field>
+          <field>
+            <fieldName>status_iout</fieldName>
+            <description />
+            <length>8</length>
+            <access>R</access>
+            <parentRegisterList>
+              <parentRegister>
+                <regName>STATUS_IOUT</regName>
+                <regStartBit>0</regStartBit>
+                <bitFieldOffset>0</bitFieldOffset>
+                <cropLength>8</cropLength>
+              </parentRegister>
+            </parentRegisterList>
+            <valueDefinition Type="OneOnOne" />
+          </field>
+          <field>
+            <fieldName>status_input</fieldName>
+            <description />
+            <length>8</length>
+            <access>R</access>
+            <parentRegisterList>
+              <parentRegister>
+                <regName>STATUS_INPUT</regName>
+                <regStartBit>0</regStartBit>
+                <bitFieldOffset>0</bitFieldOffset>
+                <cropLength>8</cropLength>
+              </parentRegister>
+            </parentRegisterList>
+            <valueDefinition Type="OneOnOne" />
+          </field>
+          <field>
+            <fieldName>status_temperature</fieldName>
+            <description />
+            <length>8</length>
+            <access>R</access>
+            <parentRegisterList>
+              <parentRegister>
+                <regName>STATUS_TEMPERATURE</regName>
+                <regStartBit>0</regStartBit>
+                <bitFieldOffset>0</bitFieldOffset>
+                <cropLength>8</cropLength>
+              </parentRegister>
+            </parentRegisterList>
+            <valueDefinition Type="OneOnOne" />
+          </field>
+          <field>
+            <fieldName>status_cml</fieldName>
+            <description />
+            <length>8</length>
+            <access>R</access>
+            <parentRegisterList>
+              <parentRegister>
+                <regName>STATUS_CML</regName>
+                <regStartBit>0</regStartBit>
+                <bitFieldOffset>0</bitFieldOffset>
+                <cropLength>8</cropLength>
+              </parentRegister>
+            </parentRegisterList>
+            <valueDefinition Type="OneOnOne" />
+          </field>
+          <field>
+            <fieldName>status_mfr_specific</fieldName>
+            <description />
+            <length>8</length>
+            <access>R</access>
+            <parentRegisterList>
+              <parentRegister>
+                <regName>STATUS_MFR_SPECIFIC</regName>
+                <regStartBit>0</regStartBit>
+                <bitFieldOffset>0</bitFieldOffset>
+                <cropLength>8</cropLength>
+              </parentRegister>
+            </parentRegisterList>
+            <valueDefinition Type="OneOnOne" />
+          </field>
+        </fieldList>
+      </registerGroup>
+      <registerGroup>
+        <groupName>fault_warning_status_cmd</groupName>
+        <groupOffsetAddress>0x00</groupOffsetAddress>
+        <description />
+        <registerList>
+          <register>
+            <regName>CLEAR_FAULTS</regName>
+            <address>0x03</address>
+            <description />
+            <default>0x0</default>
+            <length>8</length>
+            <private>FALSE</private>
+          </register>
+        </registerList>
+        <fieldList>
+          <field>
+            <fieldName>clear_faults</fieldName>
+            <description />
+            <length>8</length>
+            <access>W</access>
+            <parentRegisterList>
+              <parentRegister>
+                <regName>CLEAR_FAULTS</regName>
+                <regStartBit>0</regStartBit>
+                <bitFieldOffset>0</bitFieldOffset>
+                <cropLength>8</cropLength>
+              </parentRegister>
+            </parentRegisterList>
+            <valueDefinition Type="OneOnOne" />
+          </field>
+        </fieldList>
+      </registerGroup>
+      <registerGroup>
+        <groupName>fault_warning_status_word</groupName>
+        <groupOffsetAddress>0x00</groupOffsetAddress>
+        <description />
+        <registerList>
+          <register>
+            <regName>STATUS_WORD</regName>
+            <address>0x79</address>
+            <description />
+            <default>0x0</default>
+            <length>16</length>
+            <private>FALSE</private>
+          </register>
+          <register>
+            <regName>STATUS_PHASES</regName>
+            <address>0xDC</address>
+            <description />
+            <default>0x0</default>
+            <length>16</length>
+            <private>FALSE</private>
+          </register>
+        </registerList>
+        <fieldList>
+          <field>
+            <fieldName>status_word</fieldName>
+            <description />
+            <length>16</length>
+            <access>R</access>
+            <parentRegisterList>
+              <parentRegister>
+                <regName>STATUS_WORD</regName>
+                <regStartBit>0</regStartBit>
+                <bitFieldOffset>0</bitFieldOffset>
+                <cropLength>16</cropLength>
+              </parentRegister>
+            </parentRegisterList>
+            <valueDefinition Type="OneOnOne" />
+          </field>
+          <field>
+            <fieldName>status_phases</fieldName>
+            <description />
+            <length>16</length>
+            <access>R</access>
+            <parentRegisterList>
+              <parentRegister>
+                <regName>STATUS_PHASES</regName>
+                <regStartBit>0</regStartBit>
+                <bitFieldOffset>0</bitFieldOffset>
+                <cropLength>16</cropLength>
+              </parentRegister>
+            </parentRegisterList>
+            <valueDefinition Type="OneOnOne" />
+          </field>
+        </fieldList>
+      </registerGroup>
+      <registerGroup>
+        <groupName>id</groupName>
+        <groupOffsetAddress>0x00</groupOffsetAddress>
+        <description />
+        <registerList>
+          <register>
+            <regName>CAPABILITY</regName>
+            <address>0x19</address>
+            <description />
+            <default>0x0</default>
+            <length>8</length>
+            <private>FALSE</private>
+          </register>
+          <register>
+            <regName>PMBUS_REVISION</regName>
+            <address>0x98</address>
+            <description />
+            <default>0x0</default>
+            <length>8</length>
+            <private>FALSE</private>
+          </register>
+        </registerList>
+        <fieldList>
+          <field>
+            <fieldName>capability</fieldName>
+            <description />
+            <length>8</length>
+            <access>R</access>
+            <parentRegisterList>
+              <parentRegister>
+                <regName>CAPABILITY</regName>
+                <regStartBit>0</regStartBit>
+                <bitFieldOffset>0</bitFieldOffset>
+                <cropLength>8</cropLength>
+              </parentRegister>
+            </parentRegisterList>
+            <valueDefinition Type="OneOnOne" />
+          </field>
+          <field>
+            <fieldName>pmbus_revision</fieldName>
+            <description />
+            <length>8</length>
+            <access>R</access>
+            <parentRegisterList>
+              <parentRegister>
+                <regName>PMBUS_REVISION</regName>
+                <regStartBit>0</regStartBit>
+                <bitFieldOffset>0</bitFieldOffset>
+                <cropLength>8</cropLength>
+              </parentRegister>
+            </parentRegisterList>
+            <valueDefinition Type="OneOnOne" />
+          </field>
+        </fieldList>
+      </registerGroup>
+      <registerGroup>
+        <groupName>id_string</groupName>
+        <groupOffsetAddress>0x00</groupOffsetAddress>
+        <description />
+        <registerList>
+          <register>
+            <regName>MFR_ID</regName>
+            <address>0x99</address>
+            <description />
+            <default>0x0</default>
+            <length>8</length>
+            <private>FALSE</private>
+          </register>
+          <register>
+            <regName>MFR_MODEL</regName>
+            <address>0x9A</address>
+            <description />
+            <default>0x0</default>
+            <length>8</length>
+            <private>FALSE</private>
+          </register>
+          <register>
+            <regName>MFR_REVISION</regName>
+            <address>0x9B</address>
+            <description />
+            <default>0x0</default>
+            <length>8</length>
+            <private>FALSE</private>
+          </register>
+          <register>
+            <regName>IC_DEVICE_ID</regName>
+            <address>0xAD</address>
+            <description />
+            <default>0x0</default>
+            <length>8</length>
+            <private>FALSE</private>
+          </register>
+          <register>
+            <regName>IC_DEVICE_REV</regName>
+            <address>0xAE</address>
+            <description />
+            <default>0x0</default>
+            <length>8</length>
+            <private>FALSE</private>
+          </register>
+        </registerList>
+        <fieldList>
+          <field>
+            <fieldName>mfr_id</fieldName>
+            <description />
+            <length>8</length>
+            <access>R</access>
+            <parentRegisterList>
+              <parentRegister>
+                <regName>MFR_ID</regName>
+                <regStartBit>0</regStartBit>
+                <bitFieldOffset>0</bitFieldOffset>
+                <cropLength>8</cropLength>
+              </parentRegister>
+            </parentRegisterList>
+            <valueDefinition Type="OneOnOne" />
+          </field>
+          <field>
+            <fieldName>mfr_model</fieldName>
+            <description />
+            <length>8</length>
+            <access>R</access>
+            <parentRegisterList>
+              <parentRegister>
+                <regName>MFR_MODEL</regName>
+                <regStartBit>0</regStartBit>
+                <bitFieldOffset>0</bitFieldOffset>
+                <cropLength>8</cropLength>
+              </parentRegister>
+            </parentRegisterList>
+            <valueDefinition Type="OneOnOne" />
+          </field>
+          <field>
+            <fieldName>mfr_revision</fieldName>
+            <description />
+            <length>8</length>
+            <access>R</access>
+            <parentRegisterList>
+              <parentRegister>
+                <regName>MFR_REVISION</regName>
+                <regStartBit>0</regStartBit>
+                <bitFieldOffset>0</bitFieldOffset>
+                <cropLength>8</cropLength>
+              </parentRegister>
+            </parentRegisterList>
+            <valueDefinition Type="OneOnOne" />
+          </field>
+          <field>
+            <fieldName>ic_device_id</fieldName>
+            <description />
+            <length>8</length>
+            <access>R</access>
+            <parentRegisterList>
+              <parentRegister>
+                <regName>IC_DEVICE_ID</regName>
+                <regStartBit>0</regStartBit>
+                <bitFieldOffset>0</bitFieldOffset>
+                <cropLength>8</cropLength>
+              </parentRegister>
+            </parentRegisterList>
+            <valueDefinition Type="OneOnOne" />
+          </field>
+          <field>
+            <fieldName>ic_device_rev</fieldName>
+            <description />
+            <length>8</length>
+            <access>R</access>
+            <parentRegisterList>
+              <parentRegister>
+                <regName>IC_DEVICE_REV</regName>
+                <regStartBit>0</regStartBit>
+                <bitFieldOffset>0</bitFieldOffset>
+                <cropLength>8</cropLength>
+              </parentRegister>
+            </parentRegisterList>
+            <valueDefinition Type="OneOnOne" />
+          </field>
+        </fieldList>
+      </registerGroup>
+      <registerGroup>
+        <groupName>mfr_config</groupName>
+        <groupOffsetAddress>0x00</groupOffsetAddress>
+        <description />
+        <registerList>
+          <register>
+            <regName>PIN_DETECT_OVERRIDE</regName>
+            <address>0xEE</address>
+            <description />
+            <default>0x0</default>
+            <length>8</length>
+            <private>FALSE</private>
+          </register>
+          <register>
+            <regName>SLAVE_ADDRESS</regName>
+            <address>0xEF</address>
+            <description />
+            <default>0x0</default>
+            <length>8</length>
+            <private>FALSE</private>
+          </register>
+        </registerList>
+        <fieldList>
+          <field>
+            <fieldName>pin_detect_override</fieldName>
+            <description />
+            <length>8</length>
+            <access>RW</access>
+            <parentRegisterList>
+              <parentRegister>
+                <regName>PIN_DETECT_OVERRIDE</regName>
+                <regStartBit>0</regStartBit>
+                <bitFieldOffset>0</bitFieldOffset>
+                <cropLength>8</cropLength>
+              </parentRegister>
+            </parentRegisterList>
+            <valueDefinition Type="OneOnOne" />
+          </field>
+          <field>
+            <fieldName>slave_address</fieldName>
+            <description />
+            <length>8</length>
+            <access>RW</access>
+            <parentRegisterList>
+              <parentRegister>
+                <regName>SLAVE_ADDRESS</regName>
+                <regStartBit>0</regStartBit>
+                <bitFieldOffset>0</bitFieldOffset>
+                <cropLength>8</cropLength>
+              </parentRegister>
+            </parentRegisterList>
+            <valueDefinition Type="OneOnOne" />
+          </field>
+        </fieldList>
+      </registerGroup>
+      <registerGroup>
+        <groupName>nvm_cmd</groupName>
+        <groupOffsetAddress>0x00</groupOffsetAddress>
+        <description />
+        <registerList>
+          <register>
+            <regName>STORE_USER_ALL</regName>
+            <address>0x15</address>
+            <description />
+            <default>0x0</default>
+            <length>8</length>
+            <private>FALSE</private>
+          </register>
+          <register>
+            <regName>RESTORE_USER_ALL</regName>
+            <address>0x16</address>
+            <description />
+            <default>0x0</default>
+            <length>8</length>
+            <private>FALSE</private>
+          </register>
+        </registerList>
+        <fieldList>
+          <field>
+            <fieldName>store_user_all</fieldName>
+            <description />
+            <length>8</length>
+            <access>W</access>
+            <parentRegisterList>
+              <parentRegister>
+                <regName>STORE_USER_ALL</regName>
+                <regStartBit>0</regStartBit>
+                <bitFieldOffset>0</bitFieldOffset>
+                <cropLength>8</cropLength>
+              </parentRegister>
+            </parentRegisterList>
+            <valueDefinition Type="OneOnOne" />
+          </field>
+          <field>
+            <fieldName>restore_user_all</fieldName>
+            <description />
+            <length>8</length>
+            <access>W</access>
+            <parentRegisterList>
+              <parentRegister>
+                <regName>RESTORE_USER_ALL</regName>
+                <regStartBit>0</regStartBit>
+                <bitFieldOffset>0</bitFieldOffset>
+                <cropLength>8</cropLength>
+              </parentRegister>
+            </parentRegisterList>
+            <valueDefinition Type="OneOnOne" />
+          </field>
+        </fieldList>
+      </registerGroup>
+      <registerGroup>
+        <groupName>nvm_word</groupName>
+        <groupOffsetAddress>0x00</groupOffsetAddress>
+        <description />
+        <registerList>
+          <register>
+            <regName>NVM_CHECKSUM</regName>
+            <address>0xF0</address>
+            <description />
+            <default>0x0</default>
+            <length>16</length>
+            <private>FALSE</private>
+          </register>
+        </registerList>
+        <fieldList>
+          <field>
+            <fieldName>nvm_checksum</fieldName>
+            <description />
+            <length>16</length>
+            <access>R</access>
+            <parentRegisterList>
+              <parentRegister>
+                <regName>NVM_CHECKSUM</regName>
+                <regStartBit>0</regStartBit>
+                <bitFieldOffset>0</bitFieldOffset>
+                <cropLength>16</cropLength>
+              </parentRegister>
+            </parentRegisterList>
+            <valueDefinition Type="OneOnOne" />
+          </field>
+        </fieldList>
+      </registerGroup>
+      <registerGroup>
+        <groupName>on_off_margin</groupName>
+        <groupOffsetAddress>0x00</groupOffsetAddress>
+        <description />
+        <registerList>
+          <register>
+            <regName>OPERATION</regName>
+            <address>0x01</address>
+            <description />
+            <default>0x0</default>
+            <length>8</length>
+            <private>FALSE</private>
+          </register>
+          <register>
+            <regName>ON_OFF_CONFIG</regName>
+            <address>0x02</address>
+            <description />
+            <default>0x0</default>
+            <length>8</length>
+            <private>FALSE</private>
+          </register>
+        </registerList>
+        <fieldList>
+          <field>
+            <fieldName>operation</fieldName>
+            <description />
+            <length>8</length>
+            <access>RW</access>
+            <parentRegisterList>
+              <parentRegister>
+                <regName>OPERATION</regName>
+                <regStartBit>0</regStartBit>
+                <bitFieldOffset>0</bitFieldOffset>
+                <cropLength>8</cropLength>
+              </parentRegister>
+            </parentRegisterList>
+            <valueDefinition Type="OneOnOne" />
+          </field>
+          <field>
+            <fieldName>on_off_config</fieldName>
+            <description />
+            <length>8</length>
+            <access>RW</access>
+            <parentRegisterList>
+              <parentRegister>
+                <regName>ON_OFF_CONFIG</regName>
+                <regStartBit>0</regStartBit>
+                <bitFieldOffset>0</bitFieldOffset>
+                <cropLength>8</cropLength>
+              </parentRegister>
+            </parentRegisterList>
+            <valueDefinition Type="OneOnOne" />
+          </field>
+        </fieldList>
+      </registerGroup>
+      <registerGroup>
+        <groupName>phase_config_block</groupName>
+        <groupOffsetAddress>0x00</groupOffsetAddress>
+        <description />
+        <registerList>
+          <register>
+            <regName>PHASE_CONFIG</regName>
+            <address>0xB3</address>
+            <description />
+            <default>0x0</default>
+            <length>8</length>
+            <private>FALSE</private>
+          </register>
+          <register>
+            <regName>PHASE_SHED_CONFIG</regName>
+            <address>0xB7</address>
+            <description />
+            <default>0x0</default>
+            <length>8</length>
+            <private>FALSE</private>
+          </register>
+          <register>
+            <regName>STATUS_EXTENDED</regName>
+            <address>0xDD</address>
+            <description />
+            <default>0x0</default>
+            <length>8</length>
+            <private>FALSE</private>
+          </register>
+        </registerList>
+        <fieldList>
+          <field>
+            <fieldName>phase_config</fieldName>
+            <description />
+            <length>8</length>
+            <access>R</access>
+            <parentRegisterList>
+              <parentRegister>
+                <regName>PHASE_CONFIG</regName>
+                <regStartBit>0</regStartBit>
+                <bitFieldOffset>0</bitFieldOffset>
+                <cropLength>8</cropLength>
+              </parentRegister>
+            </parentRegisterList>
+            <valueDefinition Type="OneOnOne" />
+          </field>
+          <field>
+            <fieldName>phase_shed_config</fieldName>
+            <description />
+            <length>8</length>
+            <access>R</access>
+            <parentRegisterList>
+              <parentRegister>
+                <regName>PHASE_SHED_CONFIG</regName>
+                <regStartBit>0</regStartBit>
+                <bitFieldOffset>0</bitFieldOffset>
+                <cropLength>8</cropLength>
+              </parentRegister>
+            </parentRegisterList>
+            <valueDefinition Type="OneOnOne" />
+          </field>
+          <field>
+            <fieldName>status_extended</fieldName>
+            <description />
+            <length>8</length>
+            <access>R</access>
+            <parentRegisterList>
+              <parentRegister>
+                <regName>STATUS_EXTENDED</regName>
+                <regStartBit>0</regStartBit>
+                <bitFieldOffset>0</bitFieldOffset>
+                <cropLength>8</cropLength>
+              </parentRegister>
+            </parentRegisterList>
+            <valueDefinition Type="OneOnOne" />
+          </field>
+        </fieldList>
+      </registerGroup>
+      <registerGroup>
+        <groupName>pwm_config</groupName>
+        <groupOffsetAddress>0x00</groupOffsetAddress>
+        <description />
+        <registerList>
+          <register>
+            <regName>POWER_MODE</regName>
+            <address>0x34</address>
+            <description />
+            <default>0x0</default>
+            <length>8</length>
+            <private>FALSE</private>
+          </register>
+        </registerList>
+        <fieldList>
+          <field>
+            <fieldName>power_mode</fieldName>
+            <description />
+            <length>8</length>
+            <access>RW</access>
+            <parentRegisterList>
+              <parentRegister>
+                <regName>POWER_MODE</regName>
+                <regStartBit>0</regStartBit>
+                <bitFieldOffset>0</bitFieldOffset>
+                <cropLength>8</cropLength>
+              </parentRegister>
+            </parentRegisterList>
+            <valueDefinition Type="OneOnOne" />
+          </field>
+        </fieldList>
+      </registerGroup>
+      <registerGroup>
+        <groupName>pwm_config_word</groupName>
+        <groupOffsetAddress>0x00</groupOffsetAddress>
+        <description />
+        <registerList>
+          <register>
+            <regName>FREQUENCY_SWITCH</regName>
+            <address>0x33</address>
+            <description />
+            <default>0x0</default>
+            <length>16</length>
+            <private>FALSE</private>
+          </register>
+        </registerList>
+        <fieldList>
+          <field>
+            <fieldName>frequency_switch</fieldName>
+            <description />
+            <length>16</length>
+            <access>RW</access>
+            <parentRegisterList>
+              <parentRegister>
+                <regName>FREQUENCY_SWITCH</regName>
+                <regStartBit>0</regStartBit>
+                <bitFieldOffset>0</bitFieldOffset>
+                <cropLength>16</cropLength>
+              </parentRegister>
+            </parentRegisterList>
+            <valueDefinition Type="OneOnOne" />
+          </field>
+        </fieldList>
+      </registerGroup>
+      <registerGroup>
+        <groupName>telemetry_word</groupName>
+        <groupOffsetAddress>0x00</groupOffsetAddress>
+        <description />
+        <registerList>
+          <register>
+            <regName>READ_VIN</regName>
+            <address>0x88</address>
+            <description />
+            <default>0x0</default>
+            <length>16</length>
+            <private>FALSE</private>
+          </register>
+          <register>
+            <regName>READ_IIN</regName>
+            <address>0x89</address>
+            <description />
+            <default>0x0</default>
+            <length>16</length>
+            <private>FALSE</private>
+          </register>
+          <register>
+            <regName>READ_VOUT</regName>
+            <address>0x8B</address>
+            <description />
+            <default>0x0</default>
+            <length>16</length>
+            <private>FALSE</private>
+          </register>
+          <register>
+            <regName>READ_IOUT</regName>
+            <address>0x8C</address>
+            <description />
+            <default>0x0</default>
+            <length>16</length>
+            <private>FALSE</private>
+          </register>
+          <register>
+            <regName>READ_TEMPERATURE_1</regName>
+            <address>0x8D</address>
+            <description />
+            <default>0x0</default>
+            <length>16</length>
+            <private>FALSE</private>
+          </register>
+          <register>
+            <regName>READ_POUT</regName>
+            <address>0x96</address>
+            <description />
+            <default>0x0</default>
+            <length>16</length>
+            <private>FALSE</private>
+          </register>
+          <register>
+            <regName>READ_PIN</regName>
+            <address>0x97</address>
+            <description />
+            <default>0x0</default>
+            <length>16</length>
+            <private>FALSE</private>
+          </register>
+        </registerList>
+        <fieldList>
+          <field>
+            <fieldName>read_vin</fieldName>
+            <description />
+            <length>16</length>
+            <access>R</access>
+            <parentRegisterList>
+              <parentRegister>
+                <regName>READ_VIN</regName>
+                <regStartBit>0</regStartBit>
+                <bitFieldOffset>0</bitFieldOffset>
+                <cropLength>16</cropLength>
+              </parentRegister>
+            </parentRegisterList>
+            <valueDefinition Type="OneOnOne" />
+          </field>
+          <field>
+            <fieldName>read_iin</fieldName>
+            <description />
+            <length>16</length>
+            <access>R</access>
+            <parentRegisterList>
+              <parentRegister>
+                <regName>READ_IIN</regName>
+                <regStartBit>0</regStartBit>
+                <bitFieldOffset>0</bitFieldOffset>
+                <cropLength>16</cropLength>
+              </parentRegister>
+            </parentRegisterList>
+            <valueDefinition Type="OneOnOne" />
+          </field>
+          <field>
+            <fieldName>read_vout</fieldName>
+            <description />
+            <length>16</length>
+            <access>R</access>
+            <parentRegisterList>
+              <parentRegister>
+                <regName>READ_VOUT</regName>
+                <regStartBit>0</regStartBit>
+                <bitFieldOffset>0</bitFieldOffset>
+                <cropLength>16</cropLength>
+              </parentRegister>
+            </parentRegisterList>
+            <valueDefinition Type="OneOnOne" />
+          </field>
+          <field>
+            <fieldName>read_iout</fieldName>
+            <description />
+            <length>16</length>
+            <access>R</access>
+            <parentRegisterList>
+              <parentRegister>
+                <regName>READ_IOUT</regName>
+                <regStartBit>0</regStartBit>
+                <bitFieldOffset>0</bitFieldOffset>
+                <cropLength>16</cropLength>
+              </parentRegister>
+            </parentRegisterList>
+            <valueDefinition Type="OneOnOne" />
+          </field>
+          <field>
+            <fieldName>read_temperature_1</fieldName>
+            <description />
+            <length>16</length>
+            <access>R</access>
+            <parentRegisterList>
+              <parentRegister>
+                <regName>READ_TEMPERATURE_1</regName>
+                <regStartBit>0</regStartBit>
+                <bitFieldOffset>0</bitFieldOffset>
+                <cropLength>16</cropLength>
+              </parentRegister>
+            </parentRegisterList>
+            <valueDefinition Type="OneOnOne" />
+          </field>
+          <field>
+            <fieldName>read_pout</fieldName>
+            <description />
+            <length>16</length>
+            <access>R</access>
+            <parentRegisterList>
+              <parentRegister>
+                <regName>READ_POUT</regName>
+                <regStartBit>0</regStartBit>
+                <bitFieldOffset>0</bitFieldOffset>
+                <cropLength>16</cropLength>
+              </parentRegister>
+            </parentRegisterList>
+            <valueDefinition Type="OneOnOne" />
+          </field>
+          <field>
+            <fieldName>read_pin</fieldName>
+            <description />
+            <length>16</length>
+            <access>R</access>
+            <parentRegisterList>
+              <parentRegister>
+                <regName>READ_PIN</regName>
+                <regStartBit>0</regStartBit>
+                <bitFieldOffset>0</bitFieldOffset>
+                <cropLength>16</cropLength>
+              </parentRegister>
+            </parentRegisterList>
+            <valueDefinition Type="OneOnOne" />
+          </field>
+        </fieldList>
+      </registerGroup>
+      <registerGroup>
+        <groupName>temp_limit_word</groupName>
+        <groupOffsetAddress>0x00</groupOffsetAddress>
+        <description />
+        <registerList>
+          <register>
+            <regName>OT_FAULT_LIMIT</regName>
+            <address>0x4F</address>
+            <description />
+            <default>0x0</default>
+            <length>16</length>
+            <private>FALSE</private>
+          </register>
+          <register>
+            <regName>OT_WARN_LIMIT</regName>
+            <address>0x51</address>
+            <description />
+            <default>0x0</default>
+            <length>16</length>
+            <private>FALSE</private>
+          </register>
+        </registerList>
+        <fieldList>
+          <field>
+            <fieldName>ot_fault_limit</fieldName>
+            <description />
+            <length>16</length>
+            <access>RW</access>
+            <parentRegisterList>
+              <parentRegister>
+                <regName>OT_FAULT_LIMIT</regName>
+                <regStartBit>0</regStartBit>
+                <bitFieldOffset>0</bitFieldOffset>
+                <cropLength>16</cropLength>
+              </parentRegister>
+            </parentRegisterList>
+            <valueDefinition Type="OneOnOne" />
+          </field>
+          <field>
+            <fieldName>ot_warn_limit</fieldName>
+            <description />
+            <length>16</length>
+            <access>RW</access>
+            <parentRegisterList>
+              <parentRegister>
+                <regName>OT_WARN_LIMIT</regName>
+                <regStartBit>0</regStartBit>
+                <bitFieldOffset>0</bitFieldOffset>
+                <cropLength>16</cropLength>
+              </parentRegister>
+            </parentRegisterList>
+            <valueDefinition Type="OneOnOne" />
+          </field>
+        </fieldList>
+      </registerGroup>
+      <registerGroup>
+        <groupName>timing_start_word</groupName>
+        <groupOffsetAddress>0x00</groupOffsetAddress>
+        <description />
+        <registerList>
+          <register>
+            <regName>TON_DELAY</regName>
+            <address>0x60</address>
+            <description />
+            <default>0x0</default>
+            <length>16</length>
+            <private>FALSE</private>
+          </register>
+          <register>
+            <regName>TON_RISE</regName>
+            <address>0x61</address>
+            <description />
+            <default>0x0</default>
+            <length>16</length>
+            <private>FALSE</private>
+          </register>
+          <register>
+            <regName>TON_MAX_FAULT_LIMIT</regName>
+            <address>0x62</address>
+            <description />
+            <default>0x0</default>
+            <length>16</length>
+            <private>FALSE</private>
+          </register>
+        </registerList>
+        <fieldList>
+          <field>
+            <fieldName>ton_delay</fieldName>
+            <description />
+            <length>16</length>
+            <access>RW</access>
+            <parentRegisterList>
+              <parentRegister>
+                <regName>TON_DELAY</regName>
+                <regStartBit>0</regStartBit>
+                <bitFieldOffset>0</bitFieldOffset>
+                <cropLength>16</cropLength>
+              </parentRegister>
+            </parentRegisterList>
+            <valueDefinition Type="OneOnOne" />
+          </field>
+          <field>
+            <fieldName>ton_rise</fieldName>
+            <description />
+            <length>16</length>
+            <access>RW</access>
+            <parentRegisterList>
+              <parentRegister>
+                <regName>TON_RISE</regName>
+                <regStartBit>0</regStartBit>
+                <bitFieldOffset>0</bitFieldOffset>
+                <cropLength>16</cropLength>
+              </parentRegister>
+            </parentRegisterList>
+            <valueDefinition Type="OneOnOne" />
+          </field>
+          <field>
+            <fieldName>ton_max_fault_limit</fieldName>
+            <description />
+            <length>16</length>
+            <access>RW</access>
+            <parentRegisterList>
+              <parentRegister>
+                <regName>TON_MAX_FAULT_LIMIT</regName>
+                <regStartBit>0</regStartBit>
+                <bitFieldOffset>0</bitFieldOffset>
+                <cropLength>16</cropLength>
+              </parentRegister>
+            </parentRegisterList>
+            <valueDefinition Type="OneOnOne" />
+          </field>
+        </fieldList>
+      </registerGroup>
+      <registerGroup>
+        <groupName>timing_stop_word</groupName>
+        <groupOffsetAddress>0x00</groupOffsetAddress>
+        <description />
+        <registerList>
+          <register>
+            <regName>TOFF_DELAY</regName>
+            <address>0x64</address>
+            <description />
+            <default>0x0</default>
+            <length>16</length>
+            <private>FALSE</private>
+          </register>
+          <register>
+            <regName>TOFF_FALL</regName>
+            <address>0x65</address>
+            <description />
+            <default>0x0</default>
+            <length>16</length>
+            <private>FALSE</private>
+          </register>
+        </registerList>
+        <fieldList>
+          <field>
+            <fieldName>toff_delay</fieldName>
+            <description />
+            <length>16</length>
+            <access>RW</access>
+            <parentRegisterList>
+              <parentRegister>
+                <regName>TOFF_DELAY</regName>
+                <regStartBit>0</regStartBit>
+                <bitFieldOffset>0</bitFieldOffset>
+                <cropLength>16</cropLength>
+              </parentRegister>
+            </parentRegisterList>
+            <valueDefinition Type="OneOnOne" />
+          </field>
+          <field>
+            <fieldName>toff_fall</fieldName>
+            <description />
+            <length>16</length>
+            <access>RW</access>
+            <parentRegisterList>
+              <parentRegister>
+                <regName>TOFF_FALL</regName>
+                <regStartBit>0</regStartBit>
+                <bitFieldOffset>0</bitFieldOffset>
+                <cropLength>16</cropLength>
+              </parentRegister>
+            </parentRegisterList>
+            <valueDefinition Type="OneOnOne" />
+          </field>
+        </fieldList>
+      </registerGroup>
+      <registerGroup>
+        <groupName>voltage_input_limits_word</groupName>
+        <groupOffsetAddress>0x00</groupOffsetAddress>
+        <description />
+        <registerList>
+          <register>
+            <regName>VIN_ON</regName>
+            <address>0x35</address>
+            <description />
+            <default>0x0</default>
+            <length>16</length>
+            <private>FALSE</private>
+          </register>
+          <register>
+            <regName>VIN_OV_FAULT_LIMIT</regName>
+            <address>0x55</address>
+            <description />
+            <default>0x0</default>
+            <length>16</length>
+            <private>FALSE</private>
+          </register>
+          <register>
+            <regName>VIN_UV_WARN_LIMIT</regName>
+            <address>0x58</address>
+            <description />
+            <default>0x0</default>
+            <length>16</length>
+            <private>FALSE</private>
+          </register>
+        </registerList>
+        <fieldList>
+          <field>
+            <fieldName>vin_on</fieldName>
+            <description />
+            <length>16</length>
+            <access>RW</access>
+            <parentRegisterList>
+              <parentRegister>
+                <regName>VIN_ON</regName>
+                <regStartBit>0</regStartBit>
+                <bitFieldOffset>0</bitFieldOffset>
+                <cropLength>16</cropLength>
+              </parentRegister>
+            </parentRegisterList>
+            <valueDefinition Type="OneOnOne" />
+          </field>
+          <field>
+            <fieldName>vin_ov_fault_limit</fieldName>
+            <description />
+            <length>16</length>
+            <access>RW</access>
+            <parentRegisterList>
+              <parentRegister>
+                <regName>VIN_OV_FAULT_LIMIT</regName>
+                <regStartBit>0</regStartBit>
+                <bitFieldOffset>0</bitFieldOffset>
+                <cropLength>16</cropLength>
+              </parentRegister>
+            </parentRegisterList>
+            <valueDefinition Type="OneOnOne" />
+          </field>
+          <field>
+            <fieldName>vin_uv_warn_limit</fieldName>
+            <description />
+            <length>16</length>
+            <access>RW</access>
+            <parentRegisterList>
+              <parentRegister>
+                <regName>VIN_UV_WARN_LIMIT</regName>
+                <regStartBit>0</regStartBit>
+                <bitFieldOffset>0</bitFieldOffset>
+                <cropLength>16</cropLength>
+              </parentRegister>
+            </parentRegisterList>
+            <valueDefinition Type="OneOnOne" />
+          </field>
+        </fieldList>
+      </registerGroup>
+      <registerGroup>
+        <groupName>voltage_output_limits</groupName>
+        <groupOffsetAddress>0x00</groupOffsetAddress>
+        <description />
+        <registerList>
+          <register>
+            <regName>VOUT_MODE</regName>
+            <address>0x20</address>
+            <description />
+            <default>0x0</default>
+            <length>8</length>
+            <private>FALSE</private>
+          </register>
+        </registerList>
+        <fieldList>
+          <field>
+            <fieldName>vout_mode</fieldName>
+            <description />
+            <length>8</length>
+            <access>R</access>
+            <parentRegisterList>
+              <parentRegister>
+                <regName>VOUT_MODE</regName>
+                <regStartBit>0</regStartBit>
+                <bitFieldOffset>0</bitFieldOffset>
+                <cropLength>8</cropLength>
+              </parentRegister>
+            </parentRegisterList>
+            <valueDefinition Type="OneOnOne" />
+          </field>
+        </fieldList>
+      </registerGroup>
+      <registerGroup>
+        <groupName>voltage_output_limits_word</groupName>
+        <groupOffsetAddress>0x00</groupOffsetAddress>
+        <description />
+        <registerList>
+          <register>
+            <regName>VOUT_COMMAND</regName>
+            <address>0x21</address>
+            <description />
+            <default>0x0</default>
+            <length>16</length>
+            <private>FALSE</private>
+          </register>
+          <register>
+            <regName>VOUT_TRIM</regName>
+            <address>0x22</address>
+            <description />
+            <default>0x0</default>
+            <length>16</length>
+            <private>FALSE</private>
+          </register>
+          <register>
+            <regName>VOUT_MAX</regName>
+            <address>0x24</address>
+            <description />
+            <default>0x0</default>
+            <length>16</length>
+            <private>FALSE</private>
+          </register>
+          <register>
+            <regName>VOUT_MARGIN_HIGH</regName>
+            <address>0x25</address>
+            <description />
+            <default>0x0</default>
+            <length>16</length>
+            <private>FALSE</private>
+          </register>
+          <register>
+            <regName>VOUT_MARGIN_LOW</regName>
+            <address>0x26</address>
+            <description />
+            <default>0x0</default>
+            <length>16</length>
+            <private>FALSE</private>
+          </register>
+          <register>
+            <regName>VOUT_TRANSITION_RATE</regName>
+            <address>0x27</address>
+            <description />
+            <default>0x0</default>
+            <length>16</length>
+            <private>FALSE</private>
+          </register>
+          <register>
+            <regName>VOUT_DROOP</regName>
+            <address>0x28</address>
+            <description />
+            <default>0x0</default>
+            <length>16</length>
+            <private>FALSE</private>
+          </register>
+          <register>
+            <regName>VOUT_SCALE_LOOP</regName>
+            <address>0x29</address>
+            <description />
+            <default>0x0</default>
+            <length>16</length>
+            <private>FALSE</private>
+          </register>
+          <register>
+            <regName>VOUT_MIN</regName>
+            <address>0x2B</address>
+            <description />
+            <default>0x0</default>
+            <length>16</length>
+            <private>FALSE</private>
+          </register>
+          <register>
+            <regName>VOUT_OV_FAULT_LIMIT</regName>
+            <address>0x40</address>
+            <description />
+            <default>0x0</default>
+            <length>16</length>
+            <private>FALSE</private>
+          </register>
+          <register>
+            <regName>VOUT_OV_WARN_LIMIT</regName>
+            <address>0x42</address>
+            <description />
+            <default>0x0</default>
+            <length>16</length>
+            <private>FALSE</private>
+          </register>
+          <register>
+            <regName>VOUT_UV_WARN_LIMIT</regName>
+            <address>0x43</address>
+            <description />
+            <default>0x0</default>
+            <length>16</length>
+            <private>FALSE</private>
+          </register>
+          <register>
+            <regName>VOUT_UV_FAULT_LIMIT</regName>
+            <address>0x44</address>
+            <description />
+            <default>0x0</default>
+            <length>16</length>
+            <private>FALSE</private>
+          </register>
+        </registerList>
+        <fieldList>
+          <field>
+            <fieldName>vout_command</fieldName>
+            <description />
+            <length>16</length>
+            <access>RW</access>
+            <parentRegisterList>
+              <parentRegister>
+                <regName>VOUT_COMMAND</regName>
+                <regStartBit>0</regStartBit>
+                <bitFieldOffset>0</bitFieldOffset>
+                <cropLength>16</cropLength>
+              </parentRegister>
+            </parentRegisterList>
+            <valueDefinition Type="OneOnOne" />
+          </field>
+          <field>
+            <fieldName>vout_trim</fieldName>
+            <description />
+            <length>16</length>
+            <access>RW</access>
+            <parentRegisterList>
+              <parentRegister>
+                <regName>VOUT_TRIM</regName>
+                <regStartBit>0</regStartBit>
+                <bitFieldOffset>0</bitFieldOffset>
+                <cropLength>16</cropLength>
+              </parentRegister>
+            </parentRegisterList>
+            <valueDefinition Type="OneOnOne" />
+          </field>
+          <field>
+            <fieldName>vout_max</fieldName>
+            <description />
+            <length>16</length>
+            <access>RW</access>
+            <parentRegisterList>
+              <parentRegister>
+                <regName>VOUT_MAX</regName>
+                <regStartBit>0</regStartBit>
+                <bitFieldOffset>0</bitFieldOffset>
+                <cropLength>16</cropLength>
+              </parentRegister>
+            </parentRegisterList>
+            <valueDefinition Type="OneOnOne" />
+          </field>
+          <field>
+            <fieldName>vout_margin_high</fieldName>
+            <description />
+            <length>16</length>
+            <access>RW</access>
+            <parentRegisterList>
+              <parentRegister>
+                <regName>VOUT_MARGIN_HIGH</regName>
+                <regStartBit>0</regStartBit>
+                <bitFieldOffset>0</bitFieldOffset>
+                <cropLength>16</cropLength>
+              </parentRegister>
+            </parentRegisterList>
+            <valueDefinition Type="OneOnOne" />
+          </field>
+          <field>
+            <fieldName>vout_margin_low</fieldName>
+            <description />
+            <length>16</length>
+            <access>RW</access>
+            <parentRegisterList>
+              <parentRegister>
+                <regName>VOUT_MARGIN_LOW</regName>
+                <regStartBit>0</regStartBit>
+                <bitFieldOffset>0</bitFieldOffset>
+                <cropLength>16</cropLength>
+              </parentRegister>
+            </parentRegisterList>
+            <valueDefinition Type="OneOnOne" />
+          </field>
+          <field>
+            <fieldName>vout_transition_rate</fieldName>
+            <description />
+            <length>16</length>
+            <access>RW</access>
+            <parentRegisterList>
+              <parentRegister>
+                <regName>VOUT_TRANSITION_RATE</regName>
+                <regStartBit>0</regStartBit>
+                <bitFieldOffset>0</bitFieldOffset>
+                <cropLength>16</cropLength>
+              </parentRegister>
+            </parentRegisterList>
+            <valueDefinition Type="OneOnOne" />
+          </field>
+          <field>
+            <fieldName>vout_droop</fieldName>
+            <description />
+            <length>16</length>
+            <access>RW</access>
+            <parentRegisterList>
+              <parentRegister>
+                <regName>VOUT_DROOP</regName>
+                <regStartBit>0</regStartBit>
+                <bitFieldOffset>0</bitFieldOffset>
+                <cropLength>16</cropLength>
+              </parentRegister>
+            </parentRegisterList>
+            <valueDefinition Type="OneOnOne" />
+          </field>
+          <field>
+            <fieldName>vout_scale_loop</fieldName>
+            <description />
+            <length>16</length>
+            <access>RW</access>
+            <parentRegisterList>
+              <parentRegister>
+                <regName>VOUT_SCALE_LOOP</regName>
+                <regStartBit>0</regStartBit>
+                <bitFieldOffset>0</bitFieldOffset>
+                <cropLength>16</cropLength>
+              </parentRegister>
+            </parentRegisterList>
+            <valueDefinition Type="OneOnOne" />
+          </field>
+          <field>
+            <fieldName>vout_min</fieldName>
+            <description />
+            <length>16</length>
+            <access>RW</access>
+            <parentRegisterList>
+              <parentRegister>
+                <regName>VOUT_MIN</regName>
+                <regStartBit>0</regStartBit>
+                <bitFieldOffset>0</bitFieldOffset>
+                <cropLength>16</cropLength>
+              </parentRegister>
+            </parentRegisterList>
+            <valueDefinition Type="OneOnOne" />
+          </field>
+          <field>
+            <fieldName>vout_ov_fault_limit</fieldName>
+            <description />
+            <length>16</length>
+            <access>RW</access>
+            <parentRegisterList>
+              <parentRegister>
+                <regName>VOUT_OV_FAULT_LIMIT</regName>
+                <regStartBit>0</regStartBit>
+                <bitFieldOffset>0</bitFieldOffset>
+                <cropLength>16</cropLength>
+              </parentRegister>
+            </parentRegisterList>
+            <valueDefinition Type="OneOnOne" />
+          </field>
+          <field>
+            <fieldName>vout_ov_warn_limit</fieldName>
+            <description />
+            <length>16</length>
+            <access>RW</access>
+            <parentRegisterList>
+              <parentRegister>
+                <regName>VOUT_OV_WARN_LIMIT</regName>
+                <regStartBit>0</regStartBit>
+                <bitFieldOffset>0</bitFieldOffset>
+                <cropLength>16</cropLength>
+              </parentRegister>
+            </parentRegisterList>
+            <valueDefinition Type="OneOnOne" />
+          </field>
+          <field>
+            <fieldName>vout_uv_warn_limit</fieldName>
+            <description />
+            <length>16</length>
+            <access>RW</access>
+            <parentRegisterList>
+              <parentRegister>
+                <regName>VOUT_UV_WARN_LIMIT</regName>
+                <regStartBit>0</regStartBit>
+                <bitFieldOffset>0</bitFieldOffset>
+                <cropLength>16</cropLength>
+              </parentRegister>
+            </parentRegisterList>
+            <valueDefinition Type="OneOnOne" />
+          </field>
+          <field>
+            <fieldName>vout_uv_fault_limit</fieldName>
+            <description />
+            <length>16</length>
+            <access>RW</access>
+            <parentRegisterList>
+              <parentRegister>
+                <regName>VOUT_UV_FAULT_LIMIT</regName>
+                <regStartBit>0</regStartBit>
+                <bitFieldOffset>0</bitFieldOffset>
+                <cropLength>16</cropLength>
+              </parentRegister>
+            </parentRegisterList>
+            <valueDefinition Type="OneOnOne" />
+          </field>
+        </fieldList>
+      </registerGroup>
+    </registerGroupList>
+  </registerMap>
+</root>

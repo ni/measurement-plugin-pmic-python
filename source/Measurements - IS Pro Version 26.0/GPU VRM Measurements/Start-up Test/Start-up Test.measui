@@ -1,0 +1,906 @@
+<?xml version='1.0' encoding='utf-8'?>
+<SourceFile xmlns="http://www.ni.com/PlatformFramework" xmlns:core="http://www.ni.com/ConfigurationBasedSoftware.Core" xmlns:lv="http://www.ni.com/Controls.LabVIEW.Design" xmlns:panel="http://www.ni.com/PanelCommon" xmlns:sd="http://www.ni.com/InstrumentFramework/ScreenDocument" Timestamp="1DD830ACEEA7E6D">
+	<SourceModelFeatureSet>
+		<ParsableNamespace AssemblyFileVersion="9.21.0.2362" FeatureSetName="Configuration Based Software Core" Name="http://www.ni.com/ConfigurationBasedSoftware.Core" OldestCompatibleVersion="6.3.0.49152" Version="9.15.0.49152" />
+		<ParsableNamespace AssemblyFileVersion="9.21.0.2362" FeatureSetName="LabVIEW Controls" Name="http://www.ni.com/Controls.LabVIEW.Design" OldestCompatibleVersion="8.1.0.49152" Version="8.1.0.49152" />
+		<ParsableNamespace AssemblyFileVersion="26.5.0.2361" FeatureSetName="InstrumentStudio Measurement UI" Name="http://www.ni.com/InstrumentFramework/ScreenDocument" OldestCompatibleVersion="22.1.0.1" Version="24.8.0.0" />
+		<ParsableNamespace AssemblyFileVersion="9.21.0.2361" FeatureSetName="Editor" Name="http://www.ni.com/PanelCommon" OldestCompatibleVersion="6.1.0.0" Version="6.1.0.49152" />
+		<ParsableNamespace AssemblyFileVersion="9.21.0.2361" FeatureSetName="Editor" Name="http://www.ni.com/PlatformFramework" OldestCompatibleVersion="8.1.0.49152" Version="8.1.0.49152" />
+		<ApplicationVersionInfo Build="26.5.0.2361" Name="Measurement Plug-In UI Editor" Version="26.5.0.2361" />
+	</SourceModelFeatureSet>
+	<sd:Screen DisplayName="Start-up Test" Id="3656de7c9d6a42cfb27ea41494f0ed46" ServiceClass="StartupTest_Python">
+		<core:ScreenSurface BackgroundColor="[SMSolidColorBrush]#ffffffff" Height="[float]836" Id="e367acc8b8154085931a01653617dddc" Left="[float]0" PanelSizeMode="Scale" Top="[float]0" Width="[float]1582">
+			<Text Height="[float]23.4667" Id="13be56f93e1c41349d95ad8d44bae2a6" Left="[float]16" SizeMode="[TextModelSizeMode]Fixed" Text="[string]Startup Waveforms" TextWrapping="[TextWrapping]Wrap" Top="[float]16" Width="[float]1145.6389">
+				<FontSetting FontFamily="Segoe UI" FontSize="12" Id="2ec8e1b54ead45ffb058ecd37c4896c2" />
+			</Text>
+			<core:ArrayGraph Background="[SMSolidColorBrush]#00000000" BaseName="[string]Array Graph" Height="[float]515.6667" Id="785e95e2aec04ac68cac197e364893fb" IsAntiAliased="[bool]True" Label="[UIModel]fc372681e1bb43528aa72c8d3178d46a" Left="[float]8" MinWidth="[float]230" PlotAreaMargin="[SMThickness]62.6083,27.7333,16.1264,52.2667" PreferIndexData="[bool]False" RenderMode="[RenderMode]Hardware" SuppressScaleLayout="[bool]False" Top="[float]65" Width="[float]965.4028">
+				<core:ArrayGraphAxis Adjuster="[RangeAdjuster]FitExactly" ContentFont="727af1288d8b4eacae42877dc11b9b8b" DisableMappingChanges="[bool]False" Id="f41b7b64a4f544ac9a8d00c492e6c870" Label="[string]Time Relative To Trigger (ms)" LabelFont="5826358dc2214e9d95db8b194da64cf5" LabelVisibility="[SMVisibility]Visible" MajorDivisions="[UIModel]cae4c59ed338452a9e144ae58d188574" MinorTickVisibility="[SMVisibility]Visible" Orientation="[SMOrientation]Horizontal" Range="[IRange]-5, 5, System.Double" ValueType="[Type]Double">
+					<lv:RangeLabeledDivisions Id="cae4c59ed338452a9e144ae58d188574" Mode="[RangeDivisionsMode]Count: 11" TickVisibility="[SMVisibility]Visible">
+						<lv:p.LabelPresenter Format="G6" />
+					</lv:RangeLabeledDivisions>
+					<FontSetting FontFamily="Segoe UI" FontSize="9" Id="727af1288d8b4eacae42877dc11b9b8b" />
+					<FontSetting FontFamily="Segoe UI" FontSize="12" Id="5826358dc2214e9d95db8b194da64cf5" />
+				</core:ArrayGraphAxis>
+				<core:ArrayGraphAxis Adjuster="[RangeAdjuster]FitExactly" DisableMappingChanges="[bool]False" Id="45d1d5811b07492ca4cd15d28b3b03b9" Label="[string]Scope Divisions" LabelFont="704522aedfc4fde8d7e7683473d1b61" LabelVisibility="[SMVisibility]Visible" MajorDivisions="[UIModel]d6369165628b472dac0a328c2fc0feb1" Orientation="[SMOrientation]Vertical" Range="[IRange]-4, 4, System.Double" ValueType="[Type]Double">
+					<lv:RangeLabeledDivisions Id="d6369165628b472dac0a328c2fc0feb1" />
+					<FontSetting FontFamily="Segoe UI" FontSize="12" Id="704522aedfc4fde8d7e7683473d1b61" />
+				</core:ArrayGraphAxis>
+				<lv:PlotRenderer AreaBaseline="[FillBaseline]Zero" BarBaseline="[FillBaseline]Zero" Id="4cd90717a18b4a71b4fba331e015b549" LineStroke="[SMSolidColorBrush]#ff9c2aa0" LineThickness="[double]1" PointFill="[SMSolidColorBrush]#00000000" PointSize="[SMSize]0, 0" />
+				<lv:PlotRenderer AreaBaseline="[FillBaseline]Zero" BarBaseline="[FillBaseline]Zero" Id="43b2ef2c98ee46b3baa901e078a755dc" LineStroke="[SMSolidColorBrush]#ffe07800" LineThickness="[double]1" PointFill="[SMSolidColorBrush]#00000000" PointSize="[SMSize]0, 0" />
+				<lv:PlotRenderer AreaBaseline="[FillBaseline]Zero" BarBaseline="[FillBaseline]Zero" Id="677ef10ceef04a1da8ebc0411f344ebb" LineStroke="[SMSolidColorBrush]#ff007a53" LineThickness="[double]1" PointFill="[SMSolidColorBrush]#00000000" PointSize="[SMSize]0, 0" />
+				<lv:PlotRenderer AreaBaseline="[FillBaseline]Zero" BarBaseline="[FillBaseline]Zero" Id="b84b5f6d00a94b25af60698141c26343" LineStroke="[SMSolidColorBrush]#ff1565c0" LineThickness="[double]1" PointFill="[SMSolidColorBrush]#00000000" PointSize="[SMSize]0, 0" />
+				<lv:PlotRenderer AreaBaseline="[FillBaseline]Zero" BarBaseline="[FillBaseline]Zero" Id="df959f7be77d4266bbf07aeb50ea316e" LineStroke="[SMSolidColorBrush]#ff795548" LineThickness="[double]1" PointFill="[SMSolidColorBrush]#00000000" PointSize="[SMSize]0, 0" />
+				<lv:PlotRenderer AreaBaseline="[FillBaseline]Zero" BarBaseline="[FillBaseline]Zero" Id="688de714d4944503ae5b42ecdf78992c" LineStroke="[SMSolidColorBrush]#ff5e35b1" LineThickness="[double]1" PointFill="[SMSolidColorBrush]#00000000" PointSize="[SMSize]0, 0" />
+				<lv:PlotRenderer AreaBaseline="[FillBaseline]Zero" BarBaseline="[FillBaseline]Zero" Id="c988b704025f439f893fd9f253c2697b" LineStroke="[SMSolidColorBrush]#ff4e555b" LineThickness="[double]1" PointFill="[SMSolidColorBrush]#00000000" PointSize="[SMSize]0, 0" />
+				<lv:PlotRenderer AreaBaseline="[FillBaseline]Zero" BarBaseline="[FillBaseline]Zero" Id="cbc959ffcbba4caf8d846c6f71442f30" LineStroke="[SMSolidColorBrush]#ff00838f" LineThickness="[double]1" PointFill="[SMSolidColorBrush]#00000000" PointSize="[SMSize]0, 0" />
+				<core:HmiGraphPlot Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Output/Enable waveform" HorizontalScale="[UIModel]f41b7b64a4f544ac9a8d00c492e6c870" Id="7ae9a3d238694f3c91a0cef08cc58b88" IsDefaultPlot="[bool]False" IsLabelBoundToChannel="[bool]False" Label="[string]Enable" VerticalScale="[UIModel]45d1d5811b07492ca4cd15d28b3b03b9">
+					<lv:PlotRenderer Id="3457005b05b545088c60f4cb458f479c" LineStroke="[SMSolidColorBrush]#ff9c2aa0" LineThickness="[double]2" PointFill="[SMSolidColorBrush]#00000000" PointSize="[SMSize]0, 0" />
+				</core:HmiGraphPlot>
+				<core:HmiGraphPlot Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Output/Vout waveform" HorizontalScale="[UIModel]f41b7b64a4f544ac9a8d00c492e6c870" Id="5b1353beb40347138cb3b1b00d5c347c" IsDefaultPlot="[bool]False" IsLabelBoundToChannel="[bool]False" Label="[string]Vout" VerticalScale="[UIModel]45d1d5811b07492ca4cd15d28b3b03b9">
+					<lv:PlotRenderer Id="fa4eb51023644f37ab38d31553d11f5e" LineStroke="[SMSolidColorBrush]#ffe07800" LineThickness="[double]2" PointFill="[SMSolidColorBrush]#00000000" PointSize="[SMSize]0, 0" />
+				</core:HmiGraphPlot>
+				<core:HmiGraphPlot Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Output/Vout Ready waveform" HorizontalScale="[UIModel]f41b7b64a4f544ac9a8d00c492e6c870" Id="d75cedc74a614ef4ba1c8aade3c7f701" IsDefaultPlot="[bool]False" IsLabelBoundToChannel="[bool]False" Label="[string]Vout Ready" VerticalScale="[UIModel]45d1d5811b07492ca4cd15d28b3b03b9">
+					<lv:PlotRenderer Id="c92871e9ee9c4974be430943f6af7f93" LineStroke="[SMSolidColorBrush]#ff007a53" LineThickness="[double]2" PointFill="[SMSolidColorBrush]#00000000" PointSize="[SMSize]0, 0" />
+				</core:HmiGraphPlot>
+				<core:HmiGraphPlot Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Output/PWM waveform" HorizontalScale="[UIModel]f41b7b64a4f544ac9a8d00c492e6c870" Id="63ddbea4a225461393f79a3ce0c9e95b" IsDefaultPlot="[bool]False" IsLabelBoundToChannel="[bool]False" Label="[string]PWM" VerticalScale="[UIModel]45d1d5811b07492ca4cd15d28b3b03b9">
+					<lv:PlotRenderer Id="b1893e1686ab414eb99bcc58c5655fe6" LineStroke="[SMSolidColorBrush]#ff1565c0" LineThickness="[double]2" PointFill="[SMSolidColorBrush]#00000000" PointSize="[SMSize]0, 0" />
+				</core:HmiGraphPlot>
+				<core:HmiGraphPlot Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Output/CHANNEL 4 waveform" HorizontalScale="[UIModel]f41b7b64a4f544ac9a8d00c492e6c870" Id="5598b7ebbf2c4dfc83b96963927f1db7" IsDefaultPlot="[bool]False" IsLabelBoundToChannel="[bool]False" Label="[string]CHANNEL 4" VerticalScale="[UIModel]45d1d5811b07492ca4cd15d28b3b03b9">
+					<lv:PlotRenderer Id="10196373d8684032a7d5dcc0bfc7194a" LineStroke="[SMSolidColorBrush]#ff795548" LineThickness="[double]2" PointFill="[SMSolidColorBrush]#00000000" PointSize="[SMSize]0, 0" />
+				</core:HmiGraphPlot>
+				<core:HmiGraphPlot Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Output/CHANNEL 5 waveform" HorizontalScale="[UIModel]f41b7b64a4f544ac9a8d00c492e6c870" Id="66da897019294b60a5bd78976404bcd8" IsDefaultPlot="[bool]False" IsLabelBoundToChannel="[bool]False" Label="[string]CHANNEL 5" VerticalScale="[UIModel]45d1d5811b07492ca4cd15d28b3b03b9">
+					<lv:PlotRenderer Id="cb0e606f7cd8414a927ddc986b56dfd2" LineStroke="[SMSolidColorBrush]#ff5e35b1" LineThickness="[double]2" PointFill="[SMSolidColorBrush]#00000000" PointSize="[SMSize]0, 0" />
+				</core:HmiGraphPlot>
+				<core:HmiGraphPlot Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Output/CHANNEL 6 waveform" HorizontalScale="[UIModel]f41b7b64a4f544ac9a8d00c492e6c870" Id="c046ae0f2e854d2092d663e78d4a9c7f" IsDefaultPlot="[bool]False" IsLabelBoundToChannel="[bool]False" Label="[string]CHANNEL 6" VerticalScale="[UIModel]45d1d5811b07492ca4cd15d28b3b03b9">
+					<lv:PlotRenderer Id="ae7f8eb8a8da4547a8b9562a66e5e813" LineStroke="[SMSolidColorBrush]#ff4e555b" LineThickness="[double]2" PointFill="[SMSolidColorBrush]#00000000" PointSize="[SMSize]0, 0" />
+				</core:HmiGraphPlot>
+				<core:HmiGraphPlot Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Output/CHANNEL 7 waveform" HorizontalScale="[UIModel]f41b7b64a4f544ac9a8d00c492e6c870" Id="29c6c2fd9913489ab1e55ac18d255e49" IsDefaultPlot="[bool]False" IsLabelBoundToChannel="[bool]False" Label="[string]CHANNEL 7" VerticalScale="[UIModel]45d1d5811b07492ca4cd15d28b3b03b9">
+					<lv:PlotRenderer Id="6eb5f5e1958b4953b0885278693b03ee" LineStroke="[SMSolidColorBrush]#ff00838f" LineThickness="[double]2" PointFill="[SMSolidColorBrush]#00000000" PointSize="[SMSize]0, 0" />
+				</core:HmiGraphPlot>
+				<core:HmiGraphPlot Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Output/Cursor C1" HorizontalScale="[UIModel]f41b7b64a4f544ac9a8d00c492e6c870" Id="cfe0787759c84827966a961191da2c27" IsDefaultPlot="[bool]False" IsLabelBoundToChannel="[bool]False" Label="[string]" VerticalScale="[UIModel]45d1d5811b07492ca4cd15d28b3b03b9">
+					<lv:PlotRenderer Id="151ff0c6cb774da0b449e31d2ef94907" LineStroke="[SMSolidColorBrush]#ff880e4f" LineStyle="[LineStyle]Dot" LineThickness="[double]1" PointFill="[SMSolidColorBrush]#00000000" PointSize="[SMSize]0, 0" />
+				</core:HmiGraphPlot>
+				<core:HmiGraphPlot Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Output/Cursor C2" HorizontalScale="[UIModel]f41b7b64a4f544ac9a8d00c492e6c870" Id="3fcd66e55c524ad2b7677969ac954fb6" IsDefaultPlot="[bool]False" IsLabelBoundToChannel="[bool]False" Label="[string]" VerticalScale="[UIModel]45d1d5811b07492ca4cd15d28b3b03b9">
+					<lv:PlotRenderer Id="63226f741a7f40c8b288cc0d99020db8" LineStroke="[SMSolidColorBrush]#ffe53935" LineStyle="[LineStyle]MediumDash" LineThickness="[double]1" PointFill="[SMSolidColorBrush]#00000000" PointSize="[SMSize]0, 0" />
+				</core:HmiGraphPlot>
+				<core:HmiGraphPlot Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Output/Time axis limits" HorizontalScale="[UIModel]f41b7b64a4f544ac9a8d00c492e6c870" Id="8099c3cfda594044a267b097b32f763e" IsDefaultPlot="[bool]False" IsLabelBoundToChannel="[bool]False" Label="[string]" VerticalScale="[UIModel]45d1d5811b07492ca4cd15d28b3b03b9">
+					<lv:PlotRenderer Id="1299c9108c044697b7944c9269142c8a" LineStroke="[SMSolidColorBrush]#00000000" LineThickness="[double]1" PointFill="[SMSolidColorBrush]#00000000" PointSize="[SMSize]0, 0" />
+				</core:HmiGraphPlot>
+			</core:ArrayGraph>
+			<panel:Label Height="[float]0" Id="fc372681e1bb43528aa72c8d3178d46a" LabelOwner="[UIModel]785e95e2aec04ac68cac197e364893fb" Left="[float]8" Text="[string]Startup Waveforms" Top="[float]45" Visible="[bool]False" Width="[float]0" />
+			<core:ArrayGraphTools BackgroundColor="[SMSolidColorBrush]#fff7f7f7" Graph="[UIModel]785e95e2aec04ac68cac197e364893fb" Height="[float]27.7333" Id="86c9d036c35f48c4b252d9a62d45ecf9" Left="[float]839" OffsetX="[float]831" OffsetY="[float]0" Top="[float]65" Width="[float]115.7306">
+				<core:ComposableButton BackingCanDelete="[bool]False" BaseName="[string]Horizontal Zoom" BorderBrush="[SMSolidColorBrush]#00ffffff" Content="[UIModel]afa1a81969d34a7d9013ed3c85bb38c2" Enabled="[bool]True" FalseBackground="[SMSolidColorBrush]#00ffffff" Height="[float]23.4667" Id="2ed4c89389fa4cf599242629600a3cf2" IsMomentary="[bool]False" Label="[UIModel]dd553d51458e4d278b24eb5843365ee5" Left="[float]1.8972" PartName="[string]PART_ZoomHorizontalButton" Top="[float]2.1333" Value="[bool]False" Width="[float]26.5611">
+					<Image BaseName="[string]Image" Id="afa1a81969d34a7d9013ed3c85bb38c2" Left="[float]0" Source="[string]pack://application:,,,/NationalInstruments.Hmi.Core;component/Resources/ZoomHorizontal.png" Stretch="[SMStretch]Uniform" Top="[float]0" />
+				</core:ComposableButton>
+				<core:ComposableButton BackingCanDelete="[bool]False" BaseName="[string]Vertical Zoom" BorderBrush="[SMSolidColorBrush]#00ffffff" Content="[UIModel]1c866bb80a1b48f0b1c85220f260c93f" Enabled="[bool]True" FalseBackground="[SMSolidColorBrush]#00ffffff" Height="[float]23.4667" Id="b336b8c6b9be46099709faa431567666" IsMomentary="[bool]False" Label="[UIModel]3d48d70f62b644748a35a21677568ed9" Left="[float]30.3556" PartName="[string]PART_ZoomVerticalButton" Top="[float]2.1333" Value="[bool]False" Width="[float]26.5611">
+					<Image BaseName="[string]Image" Id="1c866bb80a1b48f0b1c85220f260c93f" Left="[float]0" Source="[string]pack://application:,,,/NationalInstruments.Hmi.Core;component/Resources/ZoomVertical.png" Stretch="[SMStretch]Uniform" Top="[float]0" />
+				</core:ComposableButton>
+				<core:ComposableButton BackingCanDelete="[bool]False" BaseName="[string]Pan" BorderBrush="[SMSolidColorBrush]#00ffffff" Content="[UIModel]31bfe1b7d124af1990528a77d474013" Enabled="[bool]True" FalseBackground="[SMSolidColorBrush]#00ffffff" Height="[float]23.4667" Id="717952b2ff9645be9307de658943994a" IsMomentary="[bool]False" Label="[UIModel]9c7e69cba1be4da3a7e00ac0cc8ab6ba" Left="[float]58.8139" PartName="[string]PART_PanButton" Top="[float]2.1333" Value="[bool]False" Width="[float]26.5611">
+					<Image BaseName="[string]Image" Id="31bfe1b7d124af1990528a77d474013" Left="[float]0" Source="[string]pack://application:,,,/NationalInstruments.Hmi.Core;component/Resources/ZoomPan.png" Stretch="[SMStretch]Uniform" Top="[float]0" />
+				</core:ComposableButton>
+				<core:ComposableButton BackingCanDelete="[bool]False" BaseName="[string]Reset" BorderBrush="[SMSolidColorBrush]#00ffffff" Content="[UIModel]29fe7e5a7a3945ea850bbb90e232bd84" Enabled="[bool]True" FalseBackground="[SMSolidColorBrush]#00ffffff" Height="[float]23.4667" Id="f0863c91cc4546cabd59d5518489e3f1" IsMomentary="[bool]True" Label="[UIModel]e35a683e09d4125bfd2543f7cd529f3" Left="[float]87.2722" PartName="[string]PART_ResetButton" Top="[float]2.1333" Value="[bool]False" Width="[float]26.5611">
+					<Image BaseName="[string]Image" Id="29fe7e5a7a3945ea850bbb90e232bd84" Left="[float]0" Source="[string]pack://application:,,,/NationalInstruments.Hmi.Core;component/Resources/ZoomExtents.png" Stretch="[SMStretch]Uniform" Top="[float]0" />
+				</core:ComposableButton>
+				<panel:Label Id="dd553d51458e4d278b24eb5843365ee5" LabelOwner="[UIModel]2ed4c89389fa4cf599242629600a3cf2" Left="[float]2" Text="[string]Horizontal Zoom" Top="[float]-17" Visible="[bool]False" />
+				<panel:Label Id="3d48d70f62b644748a35a21677568ed9" LabelOwner="[UIModel]b336b8c6b9be46099709faa431567666" Left="[float]31" Text="[string]Vertical Zoom" Top="[float]-17" Visible="[bool]False" />
+				<panel:Label Id="9c7e69cba1be4da3a7e00ac0cc8ab6ba" LabelOwner="[UIModel]717952b2ff9645be9307de658943994a" Left="[float]59" Text="[string]Pan" Top="[float]-17" Visible="[bool]False" />
+				<panel:Label Id="e35a683e09d4125bfd2543f7cd529f3" LabelOwner="[UIModel]f0863c91cc4546cabd59d5518489e3f1" Left="[float]88" Text="[string]Reset" Top="[float]-17" Visible="[bool]False" />
+			</core:ArrayGraphTools>
+			<core:ChannelStringControl AcceptsReturn="[bool]True" BaseName="[string]String" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Output/Status" Height="[float]189.8667" HorizontalScrollBarVisibility="[ScrollBarVisibility]Hidden" Id="d8c778332ad4d8d8d629a90d2eba32d" IsLabelBoundToChannel="[bool]False" IsReadOnly="[bool]True" Label="[UIModel]d5c6dd94834b4b4eaa7dde6ecf47f4a7" Left="[float]678" Text="[string]" Top="[float]630" VerticalScrollBarVisibility="[ScrollBarVisibility]Hidden" Width="[float]482.7014" WordWrap="[bool]True" />
+			<panel:Label Height="[float]16" Id="d5c6dd94834b4b4eaa7dde6ecf47f4a7" LabelOwner="[UIModel]d8c778332ad4d8d8d629a90d2eba32d" Left="[float]678" Text="[string]Status" Top="[float]610" Width="[float]32" />
+			<core:ChannelArrayViewer ArrayElement="[UIModel]d6c8eb5177134f78b3df60429a45f663" BaseName="[string]String Array Output" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Output/Results table" Columns="[int]2" Dimensions="[int]2" FirstIndex="[ArrayElementIndex]1,0" Height="[float]188" Id="f7365e95148e4286b5489024c6b533f2" IndexVisibility="[Visibility]Collapsed" IsFixedSize="[bool]False" IsLabelBoundToChannel="[bool]False" Label="[UIModel]310693bda7a42048681311a040af3e1" LabelLinked="[bool]False" Left="[float]16" Orientation="[SMOrientation]Vertical" Rows="[int]6" Top="[float]630" VerticalScrollBarVisibility="[ScrollBarVisibility]Hidden" Width="[float]510">
+				<core:p.DefaultElementValue>""</core:p.DefaultElementValue>
+				<core:ChannelArrayStringControl AcceptsReturn="[bool]False" BaseName="[string]String" Height="[float]25.6" HorizontalScrollBarVisibility="[ScrollBarVisibility]Hidden" Id="d6c8eb5177134f78b3df60429a45f663" IsReadOnly="[bool]True" VerticalScrollBarVisibility="[ScrollBarVisibility]Hidden" Width="[float]246.6389" />
+			</core:ChannelArrayViewer>
+			<panel:Label Height="[float]16" Id="310693bda7a42048681311a040af3e1" LabelOwner="[UIModel]f7365e95148e4286b5489024c6b533f2" Left="[float]16" Text="[string]Results" Top="[float]610" Width="[float]37" />
+			<Line ArrowLocation="[ArrowLocation]None" Data="[PathGeometry]M 0,0 L 0,704" Height="[float]807.9333" Id="948e733ccf6543729130aee2aed76aff" Left="[float]1181.6862" Stroke="[SMSolidColorBrush]#ffc8c8c8" StrokeThickness="[float]1" Top="[float]19.5333" Width="[float]0" />
+			<lv:TabControl BaseName="[string]Tab" Height="[float]807.9333" Id="d99f27a9dc124d7ba390330dc492b530" Label="[UIModel]2bea9a7988db45ff9676638e7c42ca14" Left="[float]1192" SelectedIndex="[int]1" Top="[float]20" Width="[float]383.2389">
+				<lv:TabItem Header="[string]SMU/POWER SUPPLY" Id="8f6e7cd182bd45178dd3ac1c6c6d45ce" Left="[float]0" Top="[float]0">
+					<Canvas Height="[float]778" Id="457de449de214de3905c85a4acf3d933" Left="[float]5" Top="[float]25" Width="[float]373">
+						<core:ChannelRingSelector AdaptsToType="[bool]False" AllowUndefinedValueEntry="[bool]False" BaseName="[string]Configuration" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Configuration/SMU resource selection" Height="[float]25.6" Id="4cf5826cc1154633bedad5bca2315290" IsLabelBoundToChannel="[bool]False" Label="[UIModel]b6a2c6960b5a4717a5e5f8247bb400e9" Left="[float]13.2806" PopulateEnumWithChannelInfo="[bool]False" Top="[float]21.3333" Value="[int]0" ValueType="[Type]Int32" Width="[float]347.1917">
+							<lv:RingSelectorInfo Id="3971035c673948049f87663993044627" DisplayValue="[string]LCRmeter" Value="[int]0" ValueType="[Type]Int32" IsEnabled="[bool]True" />
+							<lv:RingSelectorInfo Id="7e9b6368c21645e58b8a036b3089bca6" DisplayValue="[string]LED_ELOAD" Value="[int]1" ValueType="[Type]Int32" IsEnabled="[bool]True" />
+							<lv:RingSelectorInfo Id="4e0b8e36f8ce40d2bbace700bd92e4e0" DisplayValue="[string]LED_PPS" Value="[int]2" ValueType="[Type]Int32" IsEnabled="[bool]True" />
+							<lv:RingSelectorInfo Id="d8c78166d66449a493dfbf9b54da0f0a" DisplayValue="[string]PPS" Value="[int]3" ValueType="[Type]Int32" IsEnabled="[bool]True" />
+							<lv:RingSelectorInfo Id="939c9928d9cf48d199185440f3edaec2" DisplayValue="[string]PXI1Slot11" Value="[int]4" ValueType="[Type]Int32" IsEnabled="[bool]True" />
+						</core:ChannelRingSelector>
+						<panel:Label Height="[float]17.0667" Id="b6a2c6960b5a4717a5e5f8247bb400e9" LabelOwner="[UIModel]4cf5826cc1154633bedad5bca2315290" Left="[float]14" Text="[string]NI-DCPower Resource Name" Top="[float]2" Width="[float]347.1917" />
+						<core:ChannelStringControl BaseName="[string]Configuration" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Configuration/SMU channel" Height="[float]25.6" HorizontalScrollBarVisibility="[ScrollBarVisibility]Hidden" Id="7afad8064a5e47e8bafbdc7484e4c375" IsLabelBoundToChannel="[bool]False" Label="[UIModel]e54d4286c6ca47b3a160167e2294b546" Left="[float]13.2806" Text="[string]0" Top="[float]87.4667" VerticalScrollBarVisibility="[ScrollBarVisibility]Hidden" Width="[float]165.0583" />
+						<panel:Label Height="[float]17.0667" Id="e54d4286c6ca47b3a160167e2294b546" LabelOwner="[UIModel]7afad8064a5e47e8bafbdc7484e4c375" Left="[float]14" Text="[string]Channel" Top="[float]68" Width="[float]165.0583" />
+						<core:ChannelNumericText BaseName="[string]Configuration" ButtonsVisibility="[SMVisibility]Collapsed" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Configuration/SMU voltage level (V)" Height="[float]25.6" Id="a8d6d12505914543843df74fe0150808" IsLabelBoundToChannel="[bool]False" Label="[UIModel]f5d5311631364844a16b1f8a5b96525e" Left="[float]13.2806" Top="[float]149.3333" UnitAnnotation="[string]" Value="[double]12" ValueType="[Type]Double" Width="[float]165.0583" />
+						<panel:Label Height="[float]17.0667" Id="f5d5311631364844a16b1f8a5b96525e" LabelOwner="[UIModel]a8d6d12505914543843df74fe0150808" Left="[float]14" Text="[string]Voltage Level (V)" Top="[float]130" Width="[float]165.0583" />
+						<core:ChannelNumericText BaseName="[string]Configuration" ButtonsVisibility="[SMVisibility]Collapsed" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Configuration/SMU current limit (A)" Height="[float]25.6" Id="95db15eb4b81437f9f8c3ef6b5694ed7" IsLabelBoundToChannel="[bool]False" Label="[UIModel]dd75a4ddf2e642cbb37f419379334590" Left="[float]195.4139" Top="[float]149.3333" UnitAnnotation="[string]" Value="[double]10" ValueType="[Type]Double" Width="[float]165.0583" />
+						<panel:Label Height="[float]17.0667" Id="dd75a4ddf2e642cbb37f419379334590" LabelOwner="[UIModel]95db15eb4b81437f9f8c3ef6b5694ed7" Left="[float]196" Text="[string]Current Limit (A)" Top="[float]130" Width="[float]165.0583" />
+					</Canvas>
+				</lv:TabItem>
+				<lv:TabItem Header="[string]OSCILLOSCOPE" Id="26c1b78c8c1f449b9f5d8246ca26aae3" Left="[float]0" Top="[float]0">
+					<Canvas Height="[float]778" Id="d0a24843b8684ea5b426bf9c5987dcc5" Left="[float]5" Top="[float]25" Width="[float]373">
+						<Text Height="[float]19.2" Id="38232aa80813465e8f826f71d6c9e5fc" Left="[float]13.2806" SizeMode="[TextModelSizeMode]Fixed" Text="[string]Horizontal &amp; Acquisition" TextWrapping="[TextWrapping]Wrap" Top="[float]170.6667" Width="[float]265.6111">
+							<FontSetting FontFamily="Segoe UI" FontSize="11" Id="6ff3695f705541c2a61553877387bc79" />
+						</Text>
+						<core:ChannelRingSelector AdaptsToType="[bool]False" AllowUndefinedValueEntry="[bool]False" BaseName="[string]Configuration" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Configuration/Scope resource selection" Height="[float]25.6" Id="2c1d1d49c9ae4e8faf8aaa5e77ea65a2" IsLabelBoundToChannel="[bool]False" Label="[UIModel]63a59855a55f4d7db74b0b1d0504d528" Left="[float]13.2806" PopulateEnumWithChannelInfo="[bool]False" Top="[float]21.3333" Value="[int]0" ValueType="[Type]Int32" Width="[float]347.1917">
+							<lv:RingSelectorInfo Id="25287ed258694d7191011e9193198468" DisplayValue="[string]PXI1Slot18" Value="[int]0" ValueType="[Type]Int32" IsEnabled="[bool]True" />
+							<lv:RingSelectorInfo Id="66601c5313d04060aff0063d87f99c9e" DisplayValue="[string]PXI1Slot8_2" Value="[int]1" ValueType="[Type]Int32" IsEnabled="[bool]True" />
+							<lv:RingSelectorInfo Id="df609e4e8ec54a35b74838af84b54b05" DisplayValue="[string]Scope" Value="[int]2" ValueType="[Type]Int32" IsEnabled="[bool]True" />
+						</core:ChannelRingSelector>
+						<panel:Label Height="[float]16" Id="63a59855a55f4d7db74b0b1d0504d528" LabelOwner="[UIModel]2c1d1d49c9ae4e8faf8aaa5e77ea65a2" Left="[float]14" Text="[string]NI-SCOPE Resource Name" Top="[float]2" Width="[float]139" />
+						<core:ChannelRingSelector AdaptsToType="[bool]False" AllowUndefinedValueEntry="[bool]False" BaseName="[string]Configuration" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Configuration/Time per division (s per div)" Height="[float]25.6" Id="f6eb118cb69e4573a5b924654363452a" IsLabelBoundToChannel="[bool]False" Label="[UIModel]a1336dcb4bd04b38a3312cf4f4db6542" Left="[float]13.2806" PopulateEnumWithChannelInfo="[bool]False" Top="[float]213.3333" Value="[double]0.005" ValueType="[Type]Double" Width="[float]165.0583">
+							<lv:RingSelectorInfo DisplayValue="[string]200 ps" Id="638d1618616f425095f8c2a1fb24d246" IsEnabled="[bool]True" Value="[double]2e-10" ValueType="[Type]Double" />
+							<lv:RingSelectorInfo DisplayValue="[string]500 ps" Id="94f26ee92cca464aab6863ab7b3191dd" IsEnabled="[bool]True" Value="[double]5e-10" ValueType="[Type]Double" />
+							<lv:RingSelectorInfo DisplayValue="[string]1 ns" Id="587a37c1460045ce9ad9b0e5608f4643" IsEnabled="[bool]True" Value="[double]1e-09" ValueType="[Type]Double" />
+							<lv:RingSelectorInfo DisplayValue="[string]2 ns" Id="4de9e5a5313a487a8038370e80cebe8a" IsEnabled="[bool]True" Value="[double]2e-09" ValueType="[Type]Double" />
+							<lv:RingSelectorInfo DisplayValue="[string]5 ns" Id="779658fc00f44956ac1301f6d00571de" IsEnabled="[bool]True" Value="[double]5e-09" ValueType="[Type]Double" />
+							<lv:RingSelectorInfo DisplayValue="[string]10 ns" Id="854fef32786e4bb39bdeddf8caf95f78" IsEnabled="[bool]True" Value="[double]1e-08" ValueType="[Type]Double" />
+							<lv:RingSelectorInfo DisplayValue="[string]20 ns" Id="978a528cc6a44ce885d540dce8757bb" IsEnabled="[bool]True" Value="[double]2e-08" ValueType="[Type]Double" />
+							<lv:RingSelectorInfo DisplayValue="[string]50 ns" Id="8c4dd31d663244948d1f598229471e80" IsEnabled="[bool]True" Value="[double]5e-08" ValueType="[Type]Double" />
+							<lv:RingSelectorInfo DisplayValue="[string]100 ns" Id="2ee817f17bee42eda3bbff062caf4621" IsEnabled="[bool]True" Value="[double]1e-07" ValueType="[Type]Double" />
+							<lv:RingSelectorInfo DisplayValue="[string]200 ns" Id="f007aa2e25be4cb49be4cbdea50bb3d9" IsEnabled="[bool]True" Value="[double]2e-07" ValueType="[Type]Double" />
+							<lv:RingSelectorInfo DisplayValue="[string]500 ns" Id="e3a884ba05c14d6bb91b5fe39a5e0b60" IsEnabled="[bool]True" Value="[double]5e-07" ValueType="[Type]Double" />
+							<lv:RingSelectorInfo DisplayValue="[string]1 us" Id="5c81ea932a504985ba60397468abb1d5" IsEnabled="[bool]True" Value="[double]1e-06" ValueType="[Type]Double" />
+							<lv:RingSelectorInfo DisplayValue="[string]2 us" Id="f2a42c6e023f4625b3804c57c0b25f86" IsEnabled="[bool]True" Value="[double]2e-06" ValueType="[Type]Double" />
+							<lv:RingSelectorInfo DisplayValue="[string]5 us" Id="d6ff23ae56184918b44666fb41942452" IsEnabled="[bool]True" Value="[double]4.9999999999999996e-06" ValueType="[Type]Double" />
+							<lv:RingSelectorInfo DisplayValue="[string]10 us" Id="a3f8b17399304b78b99f51fff631ee91" IsEnabled="[bool]True" Value="[double]1e-05" ValueType="[Type]Double" />
+							<lv:RingSelectorInfo DisplayValue="[string]20 us" Id="fa48aededa8c490f9ddf369d631a1f0b" IsEnabled="[bool]True" Value="[double]2e-05" ValueType="[Type]Double" />
+							<lv:RingSelectorInfo DisplayValue="[string]50 us" Id="1ab4f62431944eea8117fed2d1c30c79" IsEnabled="[bool]True" Value="[double]5e-05" ValueType="[Type]Double" />
+							<lv:RingSelectorInfo DisplayValue="[string]100 us" Id="feec44796e674121a89f1a6226fb8e56" IsEnabled="[bool]True" Value="[double]0.0001" ValueType="[Type]Double" />
+							<lv:RingSelectorInfo DisplayValue="[string]200 us" Id="3d7f3595ff1d486799b3c072e66e377e" IsEnabled="[bool]True" Value="[double]0.0002" ValueType="[Type]Double" />
+							<lv:RingSelectorInfo DisplayValue="[string]500 us" Id="8030d26f4bb44918985a6038312db1a5" IsEnabled="[bool]True" Value="[double]0.0005" ValueType="[Type]Double" />
+							<lv:RingSelectorInfo DisplayValue="[string]1 ms" Id="141d19315ec4445f820da5d2dbb386b0" IsEnabled="[bool]True" Value="[double]0.001" ValueType="[Type]Double" />
+							<lv:RingSelectorInfo DisplayValue="[string]2 ms" Id="d1ce0cdd2ff34081b5dc7bb7e499b3f2" IsEnabled="[bool]True" Value="[double]0.002" ValueType="[Type]Double" />
+							<lv:RingSelectorInfo DisplayValue="[string]5 ms" Id="5f7406caccfc4d97bba5f12515363634" IsEnabled="[bool]True" Value="[double]0.005" ValueType="[Type]Double" />
+							<lv:RingSelectorInfo DisplayValue="[string]10 ms" Id="b86dc3402dbf4750b4497b7fb4871855" IsEnabled="[bool]True" Value="[double]0.01" ValueType="[Type]Double" />
+							<lv:RingSelectorInfo DisplayValue="[string]20 ms" Id="f55d7c3ffc2843868065227e2a343a52" IsEnabled="[bool]True" Value="[double]0.02" ValueType="[Type]Double" />
+							<lv:RingSelectorInfo DisplayValue="[string]50 ms" Id="db155fff684e4abfa156f1477d7e92e0" IsEnabled="[bool]True" Value="[double]0.05" ValueType="[Type]Double" />
+							<lv:RingSelectorInfo DisplayValue="[string]100 ms" Id="dc0bf906c5a94adfa4a4557548cd03fe" IsEnabled="[bool]True" Value="[double]0.1" ValueType="[Type]Double" />
+							<lv:RingSelectorInfo DisplayValue="[string]200 ms" Id="f3aee6db20894b59bc8055664bcb57ca" IsEnabled="[bool]True" Value="[double]0.2" ValueType="[Type]Double" />
+							<lv:RingSelectorInfo DisplayValue="[string]500 ms" Id="7bd86738200141198fee4625b2af2bec" IsEnabled="[bool]True" Value="[double]0.5" ValueType="[Type]Double" />
+							<lv:RingSelectorInfo DisplayValue="[string]1 s" Id="8c8b306d49f24fe49ae0a4ac38609393" IsEnabled="[bool]True" Value="[double]1" ValueType="[Type]Double" />
+							<lv:RingSelectorInfo DisplayValue="[string]2 s" Id="6cb530e884c0405988fede95c16eee35" IsEnabled="[bool]True" Value="[double]2" ValueType="[Type]Double" />
+							<lv:RingSelectorInfo DisplayValue="[string]5 s" Id="e1a956dd8adf488da22e6a61aafe5dc8" IsEnabled="[bool]True" Value="[double]5" ValueType="[Type]Double" />
+						</core:ChannelRingSelector>
+						<panel:Label Height="[float]16" Id="a1336dcb4bd04b38a3312cf4f4db6542" LabelOwner="[UIModel]f6eb118cb69e4573a5b924654363452a" Left="[float]14" Text="[string]Time / Division (s)" Top="[float]194" Width="[float]95" />
+						<core:ChannelNumericText BaseName="[string]Configuration" ButtonsVisibility="[SMVisibility]Collapsed" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Configuration/Sample rate (S per s)" Height="[float]25.6" Id="15b0661870b640fb8a8cbfd048755544" IsLabelBoundToChannel="[bool]False" Label="[UIModel]e6877a09c7af4bdf8f7085726adc0610" Left="[float]195.4139" Top="[float]213.3333" UnitAnnotation="[string]" Value="[double]10000000" ValueType="[Type]Double" Width="[float]165.0583" />
+						<panel:Label Height="[float]16" Id="e6877a09c7af4bdf8f7085726adc0610" LabelOwner="[UIModel]15b0661870b640fb8a8cbfd048755544" Left="[float]196" Text="[string]Sample Rate (S/s)" Top="[float]194" Width="[float]93" />
+						<core:ChannelRingSelector AdaptsToType="[bool]True" AllowUndefinedValueEntry="[bool]False" BaseName="[string]Configuration" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Configuration/Trigger source" Height="[float]25.6" Id="2dc443e4613a4039beaef06bb4399ce1" IsLabelBoundToChannel="[bool]False" Label="[UIModel]ca6972565e0e4f45bfa6aa5d2cca1695" Left="[float]13.2806" PopulateEnumWithChannelInfo="[bool]True" Top="[float]288" Value="[int]1" ValueType="[Type]Int32" Width="[float]165.0583">
+							<lv:RingSelectorInfo DisplayValue="[string]ENABLE" IsEnabled="[bool]True" Value="[int]0" />
+							<lv:RingSelectorInfo DisplayValue="[string]VOUT" IsEnabled="[bool]True" Value="[int]1" />
+							<lv:RingSelectorInfo DisplayValue="[string]VOUT_READY" IsEnabled="[bool]True" Value="[int]2" />
+							<lv:RingSelectorInfo DisplayValue="[string]PWM" IsEnabled="[bool]True" Value="[int]3" />
+							<lv:RingSelectorInfo DisplayValue="[string]CHANNEL4" IsEnabled="[bool]True" Value="[int]4" />
+							<lv:RingSelectorInfo DisplayValue="[string]CHANNEL5" IsEnabled="[bool]True" Value="[int]5" />
+							<lv:RingSelectorInfo DisplayValue="[string]CHANNEL6" IsEnabled="[bool]True" Value="[int]6" />
+							<lv:RingSelectorInfo DisplayValue="[string]CHANNEL7" IsEnabled="[bool]True" Value="[int]7" />
+						</core:ChannelRingSelector>
+						<panel:Label Height="[float]16" Id="ca6972565e0e4f45bfa6aa5d2cca1695" LabelOwner="[UIModel]2dc443e4613a4039beaef06bb4399ce1" Left="[float]14" Text="[string]Trigger Source" Top="[float]268" Width="[float]77" />
+						<core:ChannelNumericText BaseName="[string]Configuration" ButtonsVisibility="[SMVisibility]Collapsed" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Configuration/Trigger level (V)" Height="[float]25.6" Id="1bb20ce3dab147ca9efa2542f685250f" IsLabelBoundToChannel="[bool]False" Label="[UIModel]4b2b43856c114763bcf0fb58548fd16c" Left="[float]195.4139" Top="[float]288" UnitAnnotation="[string]" Value="[double]0.5" ValueType="[Type]Double" Width="[float]165.0583" />
+						<panel:Label Height="[float]16" Id="4b2b43856c114763bcf0fb58548fd16c" LabelOwner="[UIModel]1bb20ce3dab147ca9efa2542f685250f" Left="[float]196" Text="[string]Trigger Level (V)" Top="[float]268" Width="[float]86" />
+						<Text Height="[float]19.2" Id="8fe3370c84ef48c394b162017e51ccff" Left="[float]13.2806" SizeMode="[TextModelSizeMode]Fixed" Text="[string]Channels" TextWrapping="[TextWrapping]Wrap" Top="[float]332.8" Width="[float]265.6111">
+							<FontSetting FontFamily="Segoe UI" FontSize="11" Id="75bb40b73ed24b96a89b98045840ad94" />
+						</Text>
+						<core:ChannelRingSelector AdaptsToType="[bool]False" AllowUndefinedValueEntry="[bool]False" BaseName="[string]Configuration" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Configuration/Number of channels" Height="[float]25.6" Id="f512c511a58444ed908e26e002678e3a" IsLabelBoundToChannel="[bool]False" Label="[UIModel]8a79881d05b54b908d3071eb42b5d3c6" Left="[float]13.2806" PopulateEnumWithChannelInfo="[bool]False" Top="[float]379.7333" Value="[int]4" ValueType="[Type]Int32" Width="[float]347.1917">
+							<lv:RingSelectorInfo DisplayValue="[string]1" Id="5aa502c747b7476e8de42f818f48c856" IsEnabled="[bool]True" Value="[int]1" ValueType="[Type]Int32" />
+							<lv:RingSelectorInfo DisplayValue="[string]2" Id="692574050bc14a7dbf5b86872d9ec371" IsEnabled="[bool]True" Value="[int]2" ValueType="[Type]Int32" />
+							<lv:RingSelectorInfo DisplayValue="[string]3" Id="73242f61bbd64057b48f0628e738f764" IsEnabled="[bool]True" Value="[int]3" ValueType="[Type]Int32" />
+							<lv:RingSelectorInfo DisplayValue="[string]4" Id="93e13cde34c048be8b998ebde16e2385" IsEnabled="[bool]True" Value="[int]4" ValueType="[Type]Int32" />
+							<lv:RingSelectorInfo DisplayValue="[string]5" Id="37d0522098884b9aa4690de8bf088b56" IsEnabled="[bool]True" Value="[int]5" ValueType="[Type]Int32" />
+							<lv:RingSelectorInfo DisplayValue="[string]6" Id="111247e1c2654623ad953d9b83e290ed" IsEnabled="[bool]True" Value="[int]6" ValueType="[Type]Int32" />
+							<lv:RingSelectorInfo DisplayValue="[string]7" Id="9fd53ec89e764d12a30b6941de2584ce" IsEnabled="[bool]True" Value="[int]7" ValueType="[Type]Int32" />
+							<lv:RingSelectorInfo DisplayValue="[string]8" Id="b6cf5cae03f54d97ba05c4931e87ff52" IsEnabled="[bool]True" Value="[int]8" ValueType="[Type]Int32" />
+						</core:ChannelRingSelector>
+						<panel:Label Height="[float]16" Id="8a79881d05b54b908d3071eb42b5d3c6" LabelOwner="[UIModel]f512c511a58444ed908e26e002678e3a" Left="[float]14" Text="[string]Select Number Of Channels" Top="[float]360" Width="[float]146" />
+						<lv:TabControl BaseName="[string]Channel settings" Height="[float]262" Id="83723938d7894ef0b9f5830d3612168b" Label="[UIModel]e07d55b459774cdea0dc5cf49f2ad756" Left="[float]14" SelectedIndex="[int]0" TabStripPlacement="[Dock]Left" Top="[float]427" Width="[float]347">
+							<lv:TabItem Header="[string]Channel 0" Id="f333f55004f54b489d65753b0a4950ad" Left="[float]0" Top="[float]0">
+								<Canvas Height="[float]252" Id="75c93677e57b429f9633c993dc1943d4" Left="[float]65" Top="[float]5" Width="[float]278">
+									<core:ChannelStringControl BaseName="[string]Configuration" BorderBrush="[SMSolidColorBrush]#00ffffff" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Configuration/Vout label" Height="[float]38.4" HorizontalScrollBarVisibility="[ScrollBarVisibility]Hidden" Id="5e60135279cf4731b0752659b7e40418" IsLabelBoundToChannel="[bool]False" Label="[UIModel]66c0283faa0c4349860eb7c6c131d9d5" Left="[float]12" Text="[string]VOUT" Top="[float]3" VerticalScrollBarVisibility="[ScrollBarVisibility]Hidden" Width="[float]235.2556">
+										<FontSetting FontFamily="Segoe UI Semibold" FontSize="14" Id="46ddb3eb0eea4bafb1401e233c81687e" />
+									</core:ChannelStringControl>
+									<panel:Label Height="[float]17.0667" Id="66c0283faa0c4349860eb7c6c131d9d5" LabelOwner="[UIModel]5e60135279cf4731b0752659b7e40418" Left="[float]12" Top="[float]-1" Visible="[bool]False" Width="[float]235.2556" />
+									<core:ChannelStringControl BaseName="[string]Configuration" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Configuration/Vout scope channel" Enabled="[bool]True" Height="[float]25.6" HorizontalScrollBarVisibility="[ScrollBarVisibility]Hidden" Id="644917ec9e7c4b0b9ec283dfcafd6d84" IsLabelBoundToChannel="[bool]False" Label="[UIModel]d154e5c4f7a74566be25881e87d9edc6" Left="[float]12" Text="[string]0" Top="[float]69" VerticalScrollBarVisibility="[ScrollBarVisibility]Hidden" Width="[float]104.3472" />
+									<panel:Label Enabled="[bool]True" Height="[float]17.0667" Id="d154e5c4f7a74566be25881e87d9edc6" LabelOwner="[UIModel]644917ec9e7c4b0b9ec283dfcafd6d84" Left="[float]12" Text="[string]Channel Reference" Top="[float]49" Visible="[bool]False" Width="[float]104.3472" />
+									<Text Height="[float]17.0667" Id="1c80c01272b54ce3b53403db4c528dc4" Left="[float]12" SizeMode="[TextModelSizeMode]Fixed" Text="[string]Channel Reference" TextWrapping="[TextWrapping]Wrap" Top="[float]50" Width="[float]104.3472">
+										<FontSetting FontFamily="Segoe UI" FontSize="9" Id="c46244cc4c1844ba8bbd48a0456835e5" />
+									</Text>
+									<core:ChannelRingSelector AdaptsToType="[bool]False" AllowUndefinedValueEntry="[bool]False" BaseName="[string]Configuration" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Configuration/Vout volts per division (V per div)" Enabled="[bool]True" Height="[float]25.6" Id="1ab0358c4e544b1db04245217e6b802e" IsLabelBoundToChannel="[bool]False" Label="[UIModel]11913b9e6b3a4d13966c7caa2c272218" Left="[float]133" PopulateEnumWithChannelInfo="[bool]False" Top="[float]69" Value="[double]0.625" ValueType="[Type]Double" Width="[float]113.8333">
+										<lv:RingSelectorInfo DisplayValue="[string]10 mV" Id="32702bb2d07646c68917c6ad2adc003d" IsEnabled="[bool]True" Value="[double]0.01" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]20 mV" Id="1f1f4cb521cd43cf9cbb74eda061828a" IsEnabled="[bool]True" Value="[double]0.02" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]50 mV" Id="6ec681a621e648dbb4ce8411d75501b7" IsEnabled="[bool]True" Value="[double]0.05" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]62.5 mV" Id="123561807b40ee9231e1412ff92d26" IsEnabled="[bool]True" Value="[double]0.0625" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]100 mV" Id="2ba64e4d877e49ad901df3ad14a35df0" IsEnabled="[bool]True" Value="[double]0.1" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]125 mV" Id="883d4f2fc72e46699356388ee26e0dd1" IsEnabled="[bool]True" Value="[double]0.125" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]200 mV" Id="57e41a39c977406c8b15f9659a0e3615" IsEnabled="[bool]True" Value="[double]0.2" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]250 mV" Id="df8f4065ba404d8f91a0cad85f96df19" IsEnabled="[bool]True" Value="[double]0.25" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]500 mV" Id="6642845345e64a49be88371773ef57a4" IsEnabled="[bool]True" Value="[double]0.5" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]625 mV" Id="dc314771f19d4113aa81708ca54f4ddd" IsEnabled="[bool]True" Value="[double]0.625" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]1 V" Id="43d324fc8dfb4a2d8d83cb360933ccb5" IsEnabled="[bool]True" Value="[double]1" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]1.25 V" Id="b5c7b43094ba4f2783e34b04afd2ab39" IsEnabled="[bool]True" Value="[double]1.25" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]2 V" Id="fca00044e16b4a02a5bc1af4281864ee" IsEnabled="[bool]True" Value="[double]2" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]2.5 V" Id="363eaa2e75794724b5d6faec83c7e868" IsEnabled="[bool]True" Value="[double]2.5" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]5 V" Id="de4af93422e54177a34df3a11d6fb607" IsEnabled="[bool]True" Value="[double]5" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]6.25 V" Id="81787eb451104dea96af542ce918a25c" IsEnabled="[bool]True" Value="[double]6.25" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]10 V" Id="e10c3d36f94e4359ac0be967235465af" IsEnabled="[bool]True" Value="[double]10" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]12.5 V" Id="af06372dc66c4384ad704142003c63b9" IsEnabled="[bool]True" Value="[double]12.5" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]20 V" Id="949498250fc440e8b27e5523e432b72b" IsEnabled="[bool]True" Value="[double]20" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]25 V" Id="544a474fb78a42caa0754c1026d62eae" IsEnabled="[bool]True" Value="[double]25" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]50 V" Id="164794dd5e4c95bd52cb4121b6d6f8" IsEnabled="[bool]True" Value="[double]50" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]62.5 V" Id="f692d52f03d04945b65de201bfd35446" IsEnabled="[bool]True" Value="[double]62.5" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]100 V" Id="944bea0c06254d7a90b9a27facda645d" IsEnabled="[bool]True" Value="[double]100" ValueType="[Type]Double" />
+									</core:ChannelRingSelector>
+									<panel:Label Enabled="[bool]True" Height="[float]17.0667" Id="11913b9e6b3a4d13966c7caa2c272218" LabelOwner="[UIModel]1ab0358c4e544b1db04245217e6b802e" Left="[float]133" Text="[string]Volts/Division (V)" Top="[float]49" Visible="[bool]False" Width="[float]113.8333" />
+									<Text Height="[float]17.0667" Id="855676e6b70e46b8b68f4f3911e014ef" Left="[float]133" SizeMode="[TextModelSizeMode]Fixed" Text="[string]Volts/Division (V)" TextWrapping="[TextWrapping]Wrap" Top="[float]50" Width="[float]113.8333">
+										<FontSetting FontFamily="Segoe UI" FontSize="9" Id="ffebf02b9e6340cb9f930bb1a19cf28f" />
+									</Text>
+									<core:ChannelRingSelector AdaptsToType="[bool]False" AllowUndefinedValueEntry="[bool]False" BaseName="[string]Configuration" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Configuration/Vout display lane" Enabled="[bool]True" Height="[float]25.6" Id="a9b8ad92aaf6448fa955a8cdc1468210" IsLabelBoundToChannel="[bool]False" Label="[UIModel]bf6664112ef243b291577a275cc74a33" Left="[float]12" PopulateEnumWithChannelInfo="[bool]False" Top="[float]133" Value="[int]0" ValueType="[Type]Int32" Width="[float]104.3472">
+										<lv:RingSelectorInfo DisplayValue="[string]Automatic" Id="80ddb7a577ee4d5fa2a9fb661061b87d" IsEnabled="[bool]True" Value="[int]0" ValueType="[Type]Int32" />
+										<lv:RingSelectorInfo DisplayValue="[string]1" Id="df5e92a37203427faf8657386c7d37e4" IsEnabled="[bool]True" Value="[int]1" ValueType="[Type]Int32" />
+										<lv:RingSelectorInfo DisplayValue="[string]2" Id="a6110fe1dea742bcbafcfbdfa2b39ce5" IsEnabled="[bool]True" Value="[int]2" ValueType="[Type]Int32" />
+										<lv:RingSelectorInfo DisplayValue="[string]3" Id="1ae2973440ea417d91f5b77411dba13b" IsEnabled="[bool]True" Value="[int]3" ValueType="[Type]Int32" />
+										<lv:RingSelectorInfo DisplayValue="[string]4" Id="ccb130c846f042798995719ce8c676af" IsEnabled="[bool]True" Value="[int]4" ValueType="[Type]Int32" />
+										<lv:RingSelectorInfo DisplayValue="[string]5" Id="d9ba4b71843f433aad8d7b8a79ac8c09" IsEnabled="[bool]True" Value="[int]5" ValueType="[Type]Int32" />
+										<lv:RingSelectorInfo DisplayValue="[string]6" Id="5741cc563bf34fe6915c990ba38d9efa" IsEnabled="[bool]True" Value="[int]6" ValueType="[Type]Int32" />
+										<lv:RingSelectorInfo DisplayValue="[string]7" Id="b4ba31844a73475aa0731173e32d807c" IsEnabled="[bool]True" Value="[int]7" ValueType="[Type]Int32" />
+										<lv:RingSelectorInfo DisplayValue="[string]8" Id="3669f1dfd14b4fa9b7193c6ec5140467" IsEnabled="[bool]True" Value="[int]8" ValueType="[Type]Int32" />
+									</core:ChannelRingSelector>
+									<panel:Label Enabled="[bool]True" Height="[float]17.0667" Id="bf6664112ef243b291577a275cc74a33" LabelOwner="[UIModel]a9b8ad92aaf6448fa955a8cdc1468210" Left="[float]12" Text="[string]Display Lane" Top="[float]113" Visible="[bool]False" Width="[float]104.3472" />
+									<Text Height="[float]17.0667" Id="4abe014f2c9f4c51b6a1140097561c69" Left="[float]12" SizeMode="[TextModelSizeMode]Fixed" Text="[string]Display Lane" TextWrapping="[TextWrapping]Wrap" Top="[float]114" Width="[float]104.3472">
+										<FontSetting FontFamily="Segoe UI" FontSize="9" Id="b9c6a4bab9bd4aec893d62dc1e26e4fa" />
+									</Text>
+									<core:ChannelRingSelector AdaptsToType="[bool]False" AllowUndefinedValueEntry="[bool]False" BaseName="[string]Configuration" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Configuration/Vout probe attenuation" Enabled="[bool]True" Height="[float]25.6" Id="26b4ab4563b44c0fb1bc82f22d84b3b3" IsLabelBoundToChannel="[bool]False" Label="[UIModel]f6bffeeab67942d6847d78afc114c3cd" Left="[float]133" PopulateEnumWithChannelInfo="[bool]False" Top="[float]133" Value="[double]10" ValueType="[Type]Double" Width="[float]113.8333">
+										<lv:RingSelectorInfo DisplayValue="[string]1 X" Id="b87d8cc05db34d4c89aaf933703f09db" IsEnabled="[bool]True" Value="[double]1" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]10 X" Id="5dda6855bbe04ae8aa86455e526ca325" IsEnabled="[bool]True" Value="[double]10" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]25 X" Id="d7ceb2163cee42cd9c5850450bfc30af" IsEnabled="[bool]True" Value="[double]25" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]100 X" Id="87dee824d43b4a269698047c38aa3416" IsEnabled="[bool]True" Value="[double]100" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]1,000 X" Id="d120c06baff44f42992337788f93c61d" IsEnabled="[bool]True" Value="[double]1000" ValueType="[Type]Double" />
+									</core:ChannelRingSelector>
+									<panel:Label Enabled="[bool]True" Height="[float]17.0667" Id="f6bffeeab67942d6847d78afc114c3cd" LabelOwner="[UIModel]26b4ab4563b44c0fb1bc82f22d84b3b3" Left="[float]133" Text="[string]Probe Attenuation" Top="[float]113" Visible="[bool]False" Width="[float]113.8333" />
+									<Text Height="[float]17.0667" Id="a209454e24bd486e90e42e3245cdffe5" Left="[float]133" SizeMode="[TextModelSizeMode]Fixed" Text="[string]Probe Attenuation" TextWrapping="[TextWrapping]Wrap" Top="[float]114" Width="[float]113.8333">
+										<FontSetting FontFamily="Segoe UI" FontSize="9" Id="7d4ce2d00afa4e76813d9918e04e64bc" />
+									</Text>
+									<core:ChannelRingSelector AdaptsToType="[bool]False" AllowUndefinedValueEntry="[bool]False" BaseName="[string]Configuration" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Configuration/Vout coupling" Enabled="[bool]True" Height="[float]25.6" Id="7e9d34dd195d49fe81f111cb0c6cc185" IsLabelBoundToChannel="[bool]False" Label="[UIModel]7fca500afda24ce9bfc97ac4fe26605d" Left="[float]12" PopulateEnumWithChannelInfo="[bool]False" Top="[float]192" Value="[int]0" ValueType="[Type]Int32" Width="[float]104.3472">
+										<lv:RingSelectorInfo DisplayValue="[string]DC" Id="5a39548a780c47db8e66bb3f2c6cec43" IsEnabled="[bool]True" Value="[int]0" ValueType="[Type]Int32" />
+										<lv:RingSelectorInfo DisplayValue="[string]AC" Id="608be78c4da14a33ac1e39761a2818b7" IsEnabled="[bool]True" Value="[int]1" ValueType="[Type]Int32" />
+									</core:ChannelRingSelector>
+									<panel:Label Enabled="[bool]True" Height="[float]17.0667" Id="7fca500afda24ce9bfc97ac4fe26605d" LabelOwner="[UIModel]7e9d34dd195d49fe81f111cb0c6cc185" Left="[float]12" Text="[string]Coupling" Top="[float]172" Visible="[bool]False" Width="[float]104.3472" />
+									<Text Height="[float]17.0667" Id="24b87ca0f49d4f5eab94bde5ed622b7d" Left="[float]12" SizeMode="[TextModelSizeMode]Fixed" Text="[string]Coupling" TextWrapping="[TextWrapping]Wrap" Top="[float]173" Width="[float]104.3472">
+										<FontSetting FontFamily="Segoe UI" FontSize="9" Id="4d4d6fd27cb84055a0711691fc10f432" />
+									</Text>
+									<core:ChannelRingSelector AdaptsToType="[bool]False" AllowUndefinedValueEntry="[bool]False" BaseName="[string]Configuration" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Configuration/Vout input impedance (ohm)" Height="[float]25.6" Id="aa79546bf23d4da19e5ec95ec912b8e8" IsLabelBoundToChannel="[bool]False" Label="[UIModel]86c0e79298b54cea9fb816187d3579f6" Left="[float]133" PopulateEnumWithChannelInfo="[bool]False" Top="[float]192" Value="[double]1000000" ValueType="[Type]Double" Width="[float]113.8333">
+										<lv:RingSelectorInfo DisplayValue="[string]50 Ω" Id="89ced393453c42bfbaec7707b95cbe77" IsEnabled="[bool]True" Value="[double]50" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]1 MΩ" Id="bafc105e7671406c96180eb79b6514e0" IsEnabled="[bool]True" Value="[double]1000000" ValueType="[Type]Double" />
+									</core:ChannelRingSelector>
+									<panel:Label Height="[float]17.0667" Id="86c0e79298b54cea9fb816187d3579f6" LabelOwner="[UIModel]aa79546bf23d4da19e5ec95ec912b8e8" Left="[float]133" Text="[string]Input Impedance" Top="[float]172" Visible="[bool]False" Width="[float]113.8333" />
+									<Text Height="[float]17.0667" Id="7649d291321d463c83236e7f0db3f8d1" Left="[float]133" SizeMode="[TextModelSizeMode]Fixed" Text="[string]Input Impedance" TextWrapping="[TextWrapping]Wrap" Top="[float]173" Width="[float]113.8333">
+										<FontSetting FontFamily="Segoe UI" FontSize="9" Id="4694c81fb80c4145b2ce3820945c4170" />
+									</Text>
+								</Canvas>
+							</lv:TabItem>
+							<lv:TabItem Header="[string]Channel 1" Id="d92ad36dec3b45fa9e23a5325b9dd229" Left="[float]0" Top="[float]0">
+								<Canvas Height="[float]252" Id="1466eec96ac04563b13badd1bb8cf747" Left="[float]65" Top="[float]5" Width="[float]278">
+									<core:ChannelStringControl BaseName="[string]Configuration" BorderBrush="[SMSolidColorBrush]#00ffffff" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Configuration/PWM label" Height="[float]38.4" HorizontalScrollBarVisibility="[ScrollBarVisibility]Hidden" Id="86df395943c64034953154ca1d9dcf7c" IsLabelBoundToChannel="[bool]False" Label="[UIModel]7143c9a86b0347f09c452431dcbad7e9" Left="[float]12" Text="[string]PWM" Top="[float]3" VerticalScrollBarVisibility="[ScrollBarVisibility]Hidden" Width="[float]235.2556">
+										<FontSetting FontFamily="Segoe UI Semibold" FontSize="14" Id="7ea2b947824c4d33a6a6c2fb8a1ab0d5" />
+									</core:ChannelStringControl>
+									<panel:Label Height="[float]17.0667" Id="7143c9a86b0347f09c452431dcbad7e9" LabelOwner="[UIModel]86df395943c64034953154ca1d9dcf7c" Left="[float]12" Top="[float]-1" Visible="[bool]False" Width="[float]235.2556" />
+									<core:ChannelStringControl BaseName="[string]Configuration" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Configuration/PWM scope channel" Enabled="[bool]True" Height="[float]25.6" HorizontalScrollBarVisibility="[ScrollBarVisibility]Hidden" Id="757fcaa710694a398a8289efb499e55a" IsLabelBoundToChannel="[bool]False" Label="[UIModel]cfbc90ef8faa4704ac87fcd2be7a2d90" Left="[float]12" Text="[string]1" Top="[float]69" VerticalScrollBarVisibility="[ScrollBarVisibility]Hidden" Width="[float]104.3472" />
+									<panel:Label Enabled="[bool]True" Height="[float]17.0667" Id="cfbc90ef8faa4704ac87fcd2be7a2d90" LabelOwner="[UIModel]757fcaa710694a398a8289efb499e55a" Left="[float]12" Text="[string]Channel Reference" Top="[float]49" Visible="[bool]False" Width="[float]104.3472" />
+									<Text Height="[float]17.0667" Id="b491f5c8bebb4b6282f4c528bca68857" Left="[float]12" SizeMode="[TextModelSizeMode]Fixed" Text="[string]Channel Reference" TextWrapping="[TextWrapping]Wrap" Top="[float]50" Width="[float]104.3472">
+										<FontSetting FontFamily="Segoe UI" FontSize="9" Id="6da75879d2d84c32a87b033fc86479f0" />
+									</Text>
+									<core:ChannelRingSelector AdaptsToType="[bool]False" AllowUndefinedValueEntry="[bool]False" BaseName="[string]Configuration" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Configuration/PWM volts per division (V per div)" Enabled="[bool]True" Height="[float]25.6" Id="cc29272142b84c47a852d558f7e6c3b1" IsLabelBoundToChannel="[bool]False" Label="[UIModel]7a94698ccaef463d9ebfa1338f58188c" Left="[float]133" PopulateEnumWithChannelInfo="[bool]False" Top="[float]69" Value="[double]2.5" ValueType="[Type]Double" Width="[float]113.8333">
+										<lv:RingSelectorInfo DisplayValue="[string]10 mV" Id="6c898d8b9c94caeb728aef315ce3263" IsEnabled="[bool]True" Value="[double]0.01" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]20 mV" Id="aa339c07a03c4cf3bb691e040c9892a1" IsEnabled="[bool]True" Value="[double]0.02" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]50 mV" Id="abfcd8719f7c4c5285ed8c7bdd10ad52" IsEnabled="[bool]True" Value="[double]0.05" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]62.5 mV" Id="637578f1d1cd4e718b10d19398d98df9" IsEnabled="[bool]True" Value="[double]0.0625" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]100 mV" Id="1f8769fd8fd94c85997bbcd7d56c1a3f" IsEnabled="[bool]True" Value="[double]0.1" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]125 mV" Id="75b08f97c6434f9ca1862ddf74946148" IsEnabled="[bool]True" Value="[double]0.125" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]200 mV" Id="2f3a0ffb78bd40f5821121ddf505264b" IsEnabled="[bool]True" Value="[double]0.2" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]250 mV" Id="58931565a0d446b5888b5f2fb4508954" IsEnabled="[bool]True" Value="[double]0.25" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]500 mV" Id="73ecefa9f88249749ff42ea72ccd6e7a" IsEnabled="[bool]True" Value="[double]0.5" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]625 mV" Id="1500bcc9815c4986936bf4c49fbe228a" IsEnabled="[bool]True" Value="[double]0.625" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]1 V" Id="d60074cb850545df9fcf2cbf61cbc1f9" IsEnabled="[bool]True" Value="[double]1" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]1.25 V" Id="4d5b18a5da406ea3e2028d910c762a" IsEnabled="[bool]True" Value="[double]1.25" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]2 V" Id="7e3382a1c3704aaab65a2b06a8d00374" IsEnabled="[bool]True" Value="[double]2" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]2.5 V" Id="fbaece75380943aa8d7ac617ae315604" IsEnabled="[bool]True" Value="[double]2.5" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]5 V" Id="86d8ebd7f2d64f72a583a3a061dd4be1" IsEnabled="[bool]True" Value="[double]5" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]6.25 V" Id="329a66909bb947ed80cb5ad0935d6534" IsEnabled="[bool]True" Value="[double]6.25" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]10 V" Id="f765d7febb4d4a15b5df368bd07f0fc6" IsEnabled="[bool]True" Value="[double]10" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]12.5 V" Id="624da83ac1e24a6b802933f3ba486f22" IsEnabled="[bool]True" Value="[double]12.5" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]20 V" Id="c7857d14000a4fe2973ec2383b7a85d1" IsEnabled="[bool]True" Value="[double]20" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]25 V" Id="de8b5671857d453684a6a798a267ffd0" IsEnabled="[bool]True" Value="[double]25" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]50 V" Id="e44b647492d148eeafd1576ceea34840" IsEnabled="[bool]True" Value="[double]50" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]62.5 V" Id="fb3f59ba0b95454bab11002a73b4c3c8" IsEnabled="[bool]True" Value="[double]62.5" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]100 V" Id="19e0fb64426041acac0783e9d34c9bcd" IsEnabled="[bool]True" Value="[double]100" ValueType="[Type]Double" />
+									</core:ChannelRingSelector>
+									<panel:Label Enabled="[bool]True" Height="[float]17.0667" Id="7a94698ccaef463d9ebfa1338f58188c" LabelOwner="[UIModel]cc29272142b84c47a852d558f7e6c3b1" Left="[float]133" Text="[string]Volts/Division (V)" Top="[float]49" Visible="[bool]False" Width="[float]113.8333" />
+									<Text Height="[float]17.0667" Id="2d9d9eb4997647f59315d63688a0d596" Left="[float]133" SizeMode="[TextModelSizeMode]Fixed" Text="[string]Volts/Division (V)" TextWrapping="[TextWrapping]Wrap" Top="[float]50" Width="[float]113.8333">
+										<FontSetting FontFamily="Segoe UI" FontSize="9" Id="9e7f0a32deb845fa9b327d9825cffda8" />
+									</Text>
+									<core:ChannelRingSelector AdaptsToType="[bool]False" AllowUndefinedValueEntry="[bool]False" BaseName="[string]Configuration" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Configuration/PWM display lane" Enabled="[bool]True" Height="[float]25.6" Id="d2cde6e426ae4adcbb53e9757bc78c84" IsLabelBoundToChannel="[bool]False" Label="[UIModel]235bf36688c54c82a62da725789776ba" Left="[float]12" PopulateEnumWithChannelInfo="[bool]False" Top="[float]133" Value="[int]0" ValueType="[Type]Int32" Width="[float]104.3472">
+										<lv:RingSelectorInfo DisplayValue="[string]Automatic" Id="61facb62034e47f3bad55861706337fc" IsEnabled="[bool]True" Value="[int]0" ValueType="[Type]Int32" />
+										<lv:RingSelectorInfo DisplayValue="[string]1" Id="ac6e1366a1014254bedefcc009a4f228" IsEnabled="[bool]True" Value="[int]1" ValueType="[Type]Int32" />
+										<lv:RingSelectorInfo DisplayValue="[string]2" Id="98cebd1dcfce488596108c741ddfea64" IsEnabled="[bool]True" Value="[int]2" ValueType="[Type]Int32" />
+										<lv:RingSelectorInfo DisplayValue="[string]3" Id="355f624e80d84d71944c1aec9580d10a" IsEnabled="[bool]True" Value="[int]3" ValueType="[Type]Int32" />
+										<lv:RingSelectorInfo DisplayValue="[string]4" Id="1d846029bc8a44daa822faf18c38bb06" IsEnabled="[bool]True" Value="[int]4" ValueType="[Type]Int32" />
+										<lv:RingSelectorInfo DisplayValue="[string]5" Id="1d1ba64bfcfc48ceb66780b6202a6506" IsEnabled="[bool]True" Value="[int]5" ValueType="[Type]Int32" />
+										<lv:RingSelectorInfo DisplayValue="[string]6" Id="a6fc2f33c48f465e9d8a310e332f8409" IsEnabled="[bool]True" Value="[int]6" ValueType="[Type]Int32" />
+										<lv:RingSelectorInfo DisplayValue="[string]7" Id="c1d087cc87744387b3b2ae1f2f7dd58b" IsEnabled="[bool]True" Value="[int]7" ValueType="[Type]Int32" />
+										<lv:RingSelectorInfo DisplayValue="[string]8" Id="ae586000b8c341d49f7a0fdfad6a6a39" IsEnabled="[bool]True" Value="[int]8" ValueType="[Type]Int32" />
+									</core:ChannelRingSelector>
+									<panel:Label Enabled="[bool]True" Height="[float]17.0667" Id="235bf36688c54c82a62da725789776ba" LabelOwner="[UIModel]d2cde6e426ae4adcbb53e9757bc78c84" Left="[float]12" Text="[string]Display Lane" Top="[float]113" Visible="[bool]False" Width="[float]104.3472" />
+									<Text Height="[float]17.0667" Id="fe7807b0075e4235a5741897eed0013b" Left="[float]12" SizeMode="[TextModelSizeMode]Fixed" Text="[string]Display Lane" TextWrapping="[TextWrapping]Wrap" Top="[float]114" Width="[float]104.3472">
+										<FontSetting FontFamily="Segoe UI" FontSize="9" Id="5497582f26649f69eed30cfe96a0f54" />
+									</Text>
+									<core:ChannelRingSelector AdaptsToType="[bool]False" AllowUndefinedValueEntry="[bool]False" BaseName="[string]Configuration" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Configuration/PWM probe attenuation" Enabled="[bool]True" Height="[float]25.6" Id="b082c70d848943f98d7bb1bca379213b" IsLabelBoundToChannel="[bool]False" Label="[UIModel]5775a878bd4248c3b2d23f67a9cf6f44" Left="[float]133" PopulateEnumWithChannelInfo="[bool]False" Top="[float]133" Value="[double]10" ValueType="[Type]Double" Width="[float]113.8333">
+										<lv:RingSelectorInfo DisplayValue="[string]1 X" Id="2435f344a5bf4dbfac340810d6277bbb" IsEnabled="[bool]True" Value="[double]1" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]10 X" Id="d1982a1bf83e4b7da5171921795cb266" IsEnabled="[bool]True" Value="[double]10" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]25 X" Id="cc6f1c9dc3bf44b4b5326609198edbfa" IsEnabled="[bool]True" Value="[double]25" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]100 X" Id="c675715505994fc081ca2872a8cd29a2" IsEnabled="[bool]True" Value="[double]100" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]1,000 X" Id="bc43138d8d464481854379a633449665" IsEnabled="[bool]True" Value="[double]1000" ValueType="[Type]Double" />
+									</core:ChannelRingSelector>
+									<panel:Label Enabled="[bool]True" Height="[float]17.0667" Id="5775a878bd4248c3b2d23f67a9cf6f44" LabelOwner="[UIModel]b082c70d848943f98d7bb1bca379213b" Left="[float]133" Text="[string]Probe Attenuation" Top="[float]113" Visible="[bool]False" Width="[float]113.8333" />
+									<Text Height="[float]17.0667" Id="91cbc1c2cf3c4f2ba2c7e71c18610f5e" Left="[float]133" SizeMode="[TextModelSizeMode]Fixed" Text="[string]Probe Attenuation" TextWrapping="[TextWrapping]Wrap" Top="[float]114" Width="[float]113.8333">
+										<FontSetting FontFamily="Segoe UI" FontSize="9" Id="3b722c9a4cda4d9591c7d3df5505fe53" />
+									</Text>
+									<core:ChannelRingSelector AdaptsToType="[bool]False" AllowUndefinedValueEntry="[bool]False" BaseName="[string]Configuration" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Configuration/PWM coupling" Enabled="[bool]True" Height="[float]25.6" Id="5dab8474372d40e08ca185e92ce32a4a" IsLabelBoundToChannel="[bool]False" Label="[UIModel]773751e82340f496f6bdf5e7555bde" Left="[float]12" PopulateEnumWithChannelInfo="[bool]False" Top="[float]192" Value="[int]0" ValueType="[Type]Int32" Width="[float]104.3472">
+										<lv:RingSelectorInfo DisplayValue="[string]DC" Id="d6f5e6dc248f4336b45b653ba4631c12" IsEnabled="[bool]True" Value="[int]0" ValueType="[Type]Int32" />
+										<lv:RingSelectorInfo DisplayValue="[string]AC" Id="cca88d1b97e9491181212de6ea7abbbe" IsEnabled="[bool]True" Value="[int]1" ValueType="[Type]Int32" />
+									</core:ChannelRingSelector>
+									<panel:Label Enabled="[bool]True" Height="[float]17.0667" Id="773751e82340f496f6bdf5e7555bde" LabelOwner="[UIModel]5dab8474372d40e08ca185e92ce32a4a" Left="[float]12" Text="[string]Coupling" Top="[float]172" Visible="[bool]False" Width="[float]104.3472" />
+									<Text Height="[float]17.0667" Id="f0dd3b075f2744ddbe2fd67e2deb8fb9" Left="[float]12" SizeMode="[TextModelSizeMode]Fixed" Text="[string]Coupling" TextWrapping="[TextWrapping]Wrap" Top="[float]173" Width="[float]104.3472">
+										<FontSetting FontFamily="Segoe UI" FontSize="9" Id="8d4477e9d15943899ad28bc2ae80f4e9" />
+									</Text>
+									<core:ChannelRingSelector AdaptsToType="[bool]False" AllowUndefinedValueEntry="[bool]False" BaseName="[string]Configuration" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Configuration/PWM input impedance (ohm)" Height="[float]25.6" Id="cac1e6d5fda345c89e50e74d29c83017" IsLabelBoundToChannel="[bool]False" Label="[UIModel]ab535d9d9314477e89260219a0847316" Left="[float]133" PopulateEnumWithChannelInfo="[bool]False" Top="[float]192" Value="[double]1000000" ValueType="[Type]Double" Width="[float]113.8333">
+										<lv:RingSelectorInfo DisplayValue="[string]50 Ω" Id="9fc879808fe24d09b236fcea7ca27356" IsEnabled="[bool]True" Value="[double]50" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]1 MΩ" Id="b1e5c3db8ed2497ba20a08d1c27e397d" IsEnabled="[bool]True" Value="[double]1000000" ValueType="[Type]Double" />
+									</core:ChannelRingSelector>
+									<panel:Label Height="[float]17.0667" Id="ab535d9d9314477e89260219a0847316" LabelOwner="[UIModel]cac1e6d5fda345c89e50e74d29c83017" Left="[float]133" Text="[string]Input Impedance" Top="[float]172" Visible="[bool]False" Width="[float]113.8333" />
+									<Text Height="[float]17.0667" Id="e4c3010a7b7e4a98950ca9d5aa1b3257" Left="[float]133" SizeMode="[TextModelSizeMode]Fixed" Text="[string]Input Impedance" TextWrapping="[TextWrapping]Wrap" Top="[float]173" Width="[float]113.8333">
+										<FontSetting FontFamily="Segoe UI" FontSize="9" Id="c803b5ed78fa41a58f4ecd41a18df27b" />
+									</Text>
+								</Canvas>
+							</lv:TabItem>
+							<lv:TabItem Header="[string]Channel 2" Id="691ebfabea604094a9c67e138a3bf357" Left="[float]0" Top="[float]0">
+								<Canvas Height="[float]252" Id="ecd71e126e1411d913421c95b1467f5" Left="[float]65" Top="[float]5" Width="[float]278">
+									<core:ChannelStringControl BaseName="[string]Configuration" BorderBrush="[SMSolidColorBrush]#00ffffff" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Configuration/Enable label" Height="[float]38.4" HorizontalScrollBarVisibility="[ScrollBarVisibility]Hidden" Id="7f2098f76eea493a8d2fba6688da0b07" IsLabelBoundToChannel="[bool]False" Label="[UIModel]6f239c188f884d699e88341bf433ed13" Left="[float]12" Text="[string]ENABLE" Top="[float]3" VerticalScrollBarVisibility="[ScrollBarVisibility]Hidden" Width="[float]235.2556">
+										<FontSetting FontFamily="Segoe UI Semibold" FontSize="14" Id="ffc0db8ade354a38af149f08578fadce" />
+									</core:ChannelStringControl>
+									<panel:Label Height="[float]17.0667" Id="6f239c188f884d699e88341bf433ed13" LabelOwner="[UIModel]7f2098f76eea493a8d2fba6688da0b07" Left="[float]12" Top="[float]-1" Visible="[bool]False" Width="[float]235.2556" />
+									<core:ChannelStringControl BaseName="[string]Configuration" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Configuration/Enable scope channel" Enabled="[bool]True" Height="[float]25.6" HorizontalScrollBarVisibility="[ScrollBarVisibility]Hidden" Id="85906ba3d2df4730bb02b91032c76d93" IsLabelBoundToChannel="[bool]False" Label="[UIModel]bc573f7d46354e7e889f7ef1740c7d6b" Left="[float]12" Text="[string]2" Top="[float]69" VerticalScrollBarVisibility="[ScrollBarVisibility]Hidden" Width="[float]104.3472" />
+									<panel:Label Enabled="[bool]True" Height="[float]17.0667" Id="bc573f7d46354e7e889f7ef1740c7d6b" LabelOwner="[UIModel]85906ba3d2df4730bb02b91032c76d93" Left="[float]12" Text="[string]Channel Reference" Top="[float]49" Visible="[bool]False" Width="[float]104.3472" />
+									<Text Height="[float]17.0667" Id="ef78200bc0054ccc975174e6c965bf54" Left="[float]12" SizeMode="[TextModelSizeMode]Fixed" Text="[string]Channel Reference" TextWrapping="[TextWrapping]Wrap" Top="[float]50" Width="[float]104.3472">
+										<FontSetting FontFamily="Segoe UI" FontSize="9" Id="9e830b8339a446ca81aeabd084c568a6" />
+									</Text>
+									<core:ChannelRingSelector AdaptsToType="[bool]False" AllowUndefinedValueEntry="[bool]False" BaseName="[string]Configuration" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Configuration/Enable volts per division (V per div)" Enabled="[bool]True" Height="[float]25.6" Id="b5d0a55ae6e64521ad0934fcdcdd1e20" IsLabelBoundToChannel="[bool]False" Label="[UIModel]391cd8071c16483381dfc55f9fdf9e6e" Left="[float]133" PopulateEnumWithChannelInfo="[bool]False" Top="[float]69" Value="[double]2.5" ValueType="[Type]Double" Width="[float]113.8333">
+										<lv:RingSelectorInfo DisplayValue="[string]10 mV" Id="47f441f685594583ae63eea05a909427" IsEnabled="[bool]True" Value="[double]0.01" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]20 mV" Id="f85db5fd0d2e4e7c95d482c957f884bc" IsEnabled="[bool]True" Value="[double]0.02" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]50 mV" Id="a40816fa5e1c417e96f73c8222f6fc1f" IsEnabled="[bool]True" Value="[double]0.05" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]62.5 mV" Id="4ff1d46788904aba96fab5d46384b727" IsEnabled="[bool]True" Value="[double]0.0625" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]100 mV" Id="c1c2b0d5ad704e239f9ca62bf18163dc" IsEnabled="[bool]True" Value="[double]0.1" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]125 mV" Id="69aa89a07e9043fe8f9b1b7eb61d3531" IsEnabled="[bool]True" Value="[double]0.125" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]200 mV" Id="365b3c73323741f5aabda0cc2dc0271a" IsEnabled="[bool]True" Value="[double]0.2" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]250 mV" Id="4e90f9e493fc4accb7a0bbc1fff78f69" IsEnabled="[bool]True" Value="[double]0.25" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]500 mV" Id="a754c48472c041a5b6311ed226ac72f2" IsEnabled="[bool]True" Value="[double]0.5" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]625 mV" Id="ffa5841306d34cb1b31e64e370b3dfdc" IsEnabled="[bool]True" Value="[double]0.625" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]1 V" Id="78e0333dd0e8459ea58a96104dc595f7" IsEnabled="[bool]True" Value="[double]1" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]1.25 V" Id="f8228f2594ac4f43be57576102dcc2cc" IsEnabled="[bool]True" Value="[double]1.25" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]2 V" Id="13a72256702a40008406f088a4b7130b" IsEnabled="[bool]True" Value="[double]2" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]2.5 V" Id="f11e38fc4ad24d4987e6f099046aa0eb" IsEnabled="[bool]True" Value="[double]2.5" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]5 V" Id="be97f059662247beb6d0cd7890b368b5" IsEnabled="[bool]True" Value="[double]5" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]6.25 V" Id="aa9e088301e845e28ef8de526bdc5150" IsEnabled="[bool]True" Value="[double]6.25" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]10 V" Id="c580e06e066b406ba1971688973e9c14" IsEnabled="[bool]True" Value="[double]10" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]12.5 V" Id="142e2c161eff4b3fb0fcb69ca0d2a28d" IsEnabled="[bool]True" Value="[double]12.5" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]20 V" Id="568ab616daa3444bab2ffb4589116b10" IsEnabled="[bool]True" Value="[double]20" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]25 V" Id="91ac96a562741e5a0fdb5cdbccc7e84" IsEnabled="[bool]True" Value="[double]25" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]50 V" Id="920da5b999e44a2da66d13e48f1df13b" IsEnabled="[bool]True" Value="[double]50" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]62.5 V" Id="f6555d77eccc486b89a4592c7d5eaff3" IsEnabled="[bool]True" Value="[double]62.5" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]100 V" Id="9865c6777f234b75ba1e73d31f09f1f3" IsEnabled="[bool]True" Value="[double]100" ValueType="[Type]Double" />
+									</core:ChannelRingSelector>
+									<panel:Label Enabled="[bool]True" Height="[float]17.0667" Id="391cd8071c16483381dfc55f9fdf9e6e" LabelOwner="[UIModel]b5d0a55ae6e64521ad0934fcdcdd1e20" Left="[float]133" Text="[string]Volts/Division (V)" Top="[float]49" Visible="[bool]False" Width="[float]113.8333" />
+									<Text Height="[float]17.0667" Id="1d8be871fa6f41fbafb43b8b49c0e31a" Left="[float]133" SizeMode="[TextModelSizeMode]Fixed" Text="[string]Volts/Division (V)" TextWrapping="[TextWrapping]Wrap" Top="[float]50" Width="[float]113.8333">
+										<FontSetting FontFamily="Segoe UI" FontSize="9" Id="229f81d3429b42a5b4da112c30be370b" />
+									</Text>
+									<core:ChannelRingSelector AdaptsToType="[bool]False" AllowUndefinedValueEntry="[bool]False" BaseName="[string]Configuration" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Configuration/Enable display lane" Enabled="[bool]True" Height="[float]25.6" Id="a5bed135e3d24cc8943b9dd03c1bf85a" IsLabelBoundToChannel="[bool]False" Label="[UIModel]d1f6128e377541c29527553925a1e3ed" Left="[float]12" PopulateEnumWithChannelInfo="[bool]False" Top="[float]133" Value="[int]0" ValueType="[Type]Int32" Width="[float]104.3472">
+										<lv:RingSelectorInfo DisplayValue="[string]Automatic" Id="1d6268cfdf74eb7a4d214e229e9b85b" IsEnabled="[bool]True" Value="[int]0" ValueType="[Type]Int32" />
+										<lv:RingSelectorInfo DisplayValue="[string]1" Id="c4ebd20c387b4ed399e20bd045f2e01c" IsEnabled="[bool]True" Value="[int]1" ValueType="[Type]Int32" />
+										<lv:RingSelectorInfo DisplayValue="[string]2" Id="121177d6bc3d427dbe0fe451fe7c256c" IsEnabled="[bool]True" Value="[int]2" ValueType="[Type]Int32" />
+										<lv:RingSelectorInfo DisplayValue="[string]3" Id="2a891a3da1bb43f6984900ec679c10f1" IsEnabled="[bool]True" Value="[int]3" ValueType="[Type]Int32" />
+										<lv:RingSelectorInfo DisplayValue="[string]4" Id="e4e290c3742a4b4cb6f0c9e3ef9f62ef" IsEnabled="[bool]True" Value="[int]4" ValueType="[Type]Int32" />
+										<lv:RingSelectorInfo DisplayValue="[string]5" Id="f49bf430728b41598549cb6c1a0c1f3e" IsEnabled="[bool]True" Value="[int]5" ValueType="[Type]Int32" />
+										<lv:RingSelectorInfo DisplayValue="[string]6" Id="336c94ab31fc4db1b7934fa2b5cba934" IsEnabled="[bool]True" Value="[int]6" ValueType="[Type]Int32" />
+										<lv:RingSelectorInfo DisplayValue="[string]7" Id="67edd0fc78804253870f88e44cc8c2dc" IsEnabled="[bool]True" Value="[int]7" ValueType="[Type]Int32" />
+										<lv:RingSelectorInfo DisplayValue="[string]8" Id="9d9a3a7b954e4361a75ec2f5421f616c" IsEnabled="[bool]True" Value="[int]8" ValueType="[Type]Int32" />
+									</core:ChannelRingSelector>
+									<panel:Label Enabled="[bool]True" Height="[float]17.0667" Id="d1f6128e377541c29527553925a1e3ed" LabelOwner="[UIModel]a5bed135e3d24cc8943b9dd03c1bf85a" Left="[float]12" Text="[string]Display Lane" Top="[float]113" Visible="[bool]False" Width="[float]104.3472" />
+									<Text Height="[float]17.0667" Id="e0a4b28117e477b9c1cef285cf6f31a" Left="[float]12" SizeMode="[TextModelSizeMode]Fixed" Text="[string]Display Lane" TextWrapping="[TextWrapping]Wrap" Top="[float]114" Width="[float]104.3472">
+										<FontSetting FontFamily="Segoe UI" FontSize="9" Id="92e1967b3e02436aba19c798d7e51d67" />
+									</Text>
+									<core:ChannelRingSelector AdaptsToType="[bool]False" AllowUndefinedValueEntry="[bool]False" BaseName="[string]Configuration" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Configuration/Enable probe attenuation" Enabled="[bool]True" Height="[float]25.6" Id="be3c0163a0184b1aad5f5386ba9f8974" IsLabelBoundToChannel="[bool]False" Label="[UIModel]43955652d6234112b0137d02fa002d15" Left="[float]133" PopulateEnumWithChannelInfo="[bool]False" Top="[float]133" Value="[double]10" ValueType="[Type]Double" Width="[float]113.8333">
+										<lv:RingSelectorInfo DisplayValue="[string]1 X" Id="513076337ddf40fe91e053905776812c" IsEnabled="[bool]True" Value="[double]1" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]10 X" Id="f9fd2ddf56d44deeaf1a00df5db6823b" IsEnabled="[bool]True" Value="[double]10" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]25 X" Id="c1f78deef2e44a2997a21437c02e0fb5" IsEnabled="[bool]True" Value="[double]25" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]100 X" Id="9f555a52e3c34265a9d7f5be8154ae45" IsEnabled="[bool]True" Value="[double]100" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]1,000 X" Id="ab770f2ecf7c4ba7bda9ab1c121d11b6" IsEnabled="[bool]True" Value="[double]1000" ValueType="[Type]Double" />
+									</core:ChannelRingSelector>
+									<panel:Label Enabled="[bool]True" Height="[float]17.0667" Id="43955652d6234112b0137d02fa002d15" LabelOwner="[UIModel]be3c0163a0184b1aad5f5386ba9f8974" Left="[float]133" Text="[string]Probe Attenuation" Top="[float]113" Visible="[bool]False" Width="[float]113.8333" />
+									<Text Height="[float]17.0667" Id="9b0098d56cf84b50b5f2a28b118bc3b4" Left="[float]133" SizeMode="[TextModelSizeMode]Fixed" Text="[string]Probe Attenuation" TextWrapping="[TextWrapping]Wrap" Top="[float]114" Width="[float]113.8333">
+										<FontSetting FontFamily="Segoe UI" FontSize="9" Id="2996f78c5f28408db090d3a5faa23671" />
+									</Text>
+									<core:ChannelRingSelector AdaptsToType="[bool]False" AllowUndefinedValueEntry="[bool]False" BaseName="[string]Configuration" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Configuration/Enable coupling" Enabled="[bool]True" Height="[float]25.6" Id="1313194ef8ec48b2a60cff7cfa7894c5" IsLabelBoundToChannel="[bool]False" Label="[UIModel]9db471b15e784fe88e3b6ce3ecdf580d" Left="[float]12" PopulateEnumWithChannelInfo="[bool]False" Top="[float]192" Value="[int]0" ValueType="[Type]Int32" Width="[float]104.3472">
+										<lv:RingSelectorInfo DisplayValue="[string]DC" Id="e3f7e5e02ed5464bb1fbba961555e31f" IsEnabled="[bool]True" Value="[int]0" ValueType="[Type]Int32" />
+										<lv:RingSelectorInfo DisplayValue="[string]AC" Id="5ec2204c85974bcf998e9d0306434731" IsEnabled="[bool]True" Value="[int]1" ValueType="[Type]Int32" />
+									</core:ChannelRingSelector>
+									<panel:Label Enabled="[bool]True" Height="[float]17.0667" Id="9db471b15e784fe88e3b6ce3ecdf580d" LabelOwner="[UIModel]1313194ef8ec48b2a60cff7cfa7894c5" Left="[float]12" Text="[string]Coupling" Top="[float]172" Visible="[bool]False" Width="[float]104.3472" />
+									<Text Height="[float]17.0667" Id="222b3609bab24ca0945c1c3bae3c546d" Left="[float]12" SizeMode="[TextModelSizeMode]Fixed" Text="[string]Coupling" TextWrapping="[TextWrapping]Wrap" Top="[float]173" Width="[float]104.3472">
+										<FontSetting FontFamily="Segoe UI" FontSize="9" Id="fabc35fe14ed4d53bd33a4252a40e3e8" />
+									</Text>
+									<core:ChannelRingSelector AdaptsToType="[bool]False" AllowUndefinedValueEntry="[bool]False" BaseName="[string]Configuration" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Configuration/Enable input impedance (ohm)" Height="[float]25.6" Id="78ec36b58ad94ab6bd639ba335368176" IsLabelBoundToChannel="[bool]False" Label="[UIModel]42e9f2cfabbc416fa88f15293bacb7a4" Left="[float]133" PopulateEnumWithChannelInfo="[bool]False" Top="[float]192" Value="[double]1000000" ValueType="[Type]Double" Width="[float]113.8333">
+										<lv:RingSelectorInfo DisplayValue="[string]50 Ω" Id="5d3c8b63e8f44fddbc283946e9fd3b96" IsEnabled="[bool]True" Value="[double]50" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]1 MΩ" Id="c40d7a40e847464485efadfd3942356d" IsEnabled="[bool]True" Value="[double]1000000" ValueType="[Type]Double" />
+									</core:ChannelRingSelector>
+									<panel:Label Height="[float]17.0667" Id="42e9f2cfabbc416fa88f15293bacb7a4" LabelOwner="[UIModel]78ec36b58ad94ab6bd639ba335368176" Left="[float]133" Text="[string]Input Impedance" Top="[float]172" Visible="[bool]False" Width="[float]113.8333" />
+									<Text Height="[float]17.0667" Id="aab5b3411144582a28a0b53df02f5dc" Left="[float]133" SizeMode="[TextModelSizeMode]Fixed" Text="[string]Input Impedance" TextWrapping="[TextWrapping]Wrap" Top="[float]173" Width="[float]113.8333">
+										<FontSetting FontFamily="Segoe UI" FontSize="9" Id="e5e2ad2e627f4b25a842c3c32b4a0c98" />
+									</Text>
+								</Canvas>
+							</lv:TabItem>
+							<lv:TabItem Header="[string]Channel 3" Id="a1b7473da7f440939992b975a7474b78" Left="[float]0" Top="[float]0">
+								<Canvas Height="[float]252" Id="5f4b98ee01b46ca8fd7d96149f174f6" Left="[float]65" Top="[float]5" Width="[float]278">
+									<core:ChannelStringControl BaseName="[string]Configuration" BorderBrush="[SMSolidColorBrush]#00ffffff" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Configuration/Vout Ready label" Height="[float]38.4" HorizontalScrollBarVisibility="[ScrollBarVisibility]Hidden" Id="4781ad7c4ff04764b7419f66631b1f88" IsLabelBoundToChannel="[bool]False" Label="[UIModel]9a4e3a448f6846088882d74666772d17" Left="[float]12" Text="[string]VOUT READY" Top="[float]3" VerticalScrollBarVisibility="[ScrollBarVisibility]Hidden" Width="[float]235.2556">
+										<FontSetting FontFamily="Segoe UI Semibold" FontSize="14" Id="73a00ad5041c465f94f6cd36b464af41" />
+									</core:ChannelStringControl>
+									<panel:Label Height="[float]17.0667" Id="9a4e3a448f6846088882d74666772d17" LabelOwner="[UIModel]4781ad7c4ff04764b7419f66631b1f88" Left="[float]12" Top="[float]-1" Visible="[bool]False" Width="[float]235.2556" />
+									<core:ChannelStringControl BaseName="[string]Configuration" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Configuration/Vout Ready scope channel" Enabled="[bool]True" Height="[float]25.6" HorizontalScrollBarVisibility="[ScrollBarVisibility]Hidden" Id="cdd507a27c994cc4adf621d0d2e1726e" IsLabelBoundToChannel="[bool]False" Label="[UIModel]37b10ea64bfb4895a5b81129d7168b0b" Left="[float]12" Text="[string]3" Top="[float]69" VerticalScrollBarVisibility="[ScrollBarVisibility]Hidden" Width="[float]104.3472" />
+									<panel:Label Enabled="[bool]True" Height="[float]17.0667" Id="37b10ea64bfb4895a5b81129d7168b0b" LabelOwner="[UIModel]cdd507a27c994cc4adf621d0d2e1726e" Left="[float]12" Text="[string]Channel Reference" Top="[float]49" Visible="[bool]False" Width="[float]104.3472" />
+									<Text Height="[float]17.0667" Id="4e60c86ca77c4772858b5a478a772b53" Left="[float]12" SizeMode="[TextModelSizeMode]Fixed" Text="[string]Channel Reference" TextWrapping="[TextWrapping]Wrap" Top="[float]50" Width="[float]104.3472">
+										<FontSetting FontFamily="Segoe UI" FontSize="9" Id="fa5d9e51cbfa415a9fcb05cc33b6d5e8" />
+									</Text>
+									<core:ChannelRingSelector AdaptsToType="[bool]False" AllowUndefinedValueEntry="[bool]False" BaseName="[string]Configuration" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Configuration/Vout Ready volts per division (V per div)" Enabled="[bool]True" Height="[float]25.6" Id="1fd3bc0debd04042b08b5b77d991ffcb" IsLabelBoundToChannel="[bool]False" Label="[UIModel]cb55e50f5f546cd910a546f229e9c56" Left="[float]133" PopulateEnumWithChannelInfo="[bool]False" Top="[float]69" Value="[double]2.5" ValueType="[Type]Double" Width="[float]113.8333">
+										<lv:RingSelectorInfo DisplayValue="[string]10 mV" Id="610ae23a4afd427bb37699075793b9f0" IsEnabled="[bool]True" Value="[double]0.01" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]20 mV" Id="71ada01f0b4c44ae87c8e58c1332bb64" IsEnabled="[bool]True" Value="[double]0.02" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]50 mV" Id="83283467b923401a9241f15eca510968" IsEnabled="[bool]True" Value="[double]0.05" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]62.5 mV" Id="5efa85d6377e453b93046470618000f8" IsEnabled="[bool]True" Value="[double]0.0625" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]100 mV" Id="a7988c360fcd48c899652853820fa6a1" IsEnabled="[bool]True" Value="[double]0.1" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]125 mV" Id="b5a30896e7074feab5d552437ef4c7f0" IsEnabled="[bool]True" Value="[double]0.125" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]200 mV" Id="8d48cb6e71f641fc84911853c153653c" IsEnabled="[bool]True" Value="[double]0.2" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]250 mV" Id="2f9042635c874112a0150e8ea6c475ee" IsEnabled="[bool]True" Value="[double]0.25" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]500 mV" Id="eb4ede4f50874350b995ec9ab2a2e5ea" IsEnabled="[bool]True" Value="[double]0.5" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]625 mV" Id="72151afaf2ce45a68df7fa92dea23d33" IsEnabled="[bool]True" Value="[double]0.625" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]1 V" Id="76167c8ce9ea4bcbb580dbbdba497e16" IsEnabled="[bool]True" Value="[double]1" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]1.25 V" Id="3cbcc3f262c64e05ba1f315faaca8aaf" IsEnabled="[bool]True" Value="[double]1.25" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]2 V" Id="5bc2505228224375be80dedf529e943c" IsEnabled="[bool]True" Value="[double]2" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]2.5 V" Id="1f8ab266dfb34908b94c4bf6230d7a4b" IsEnabled="[bool]True" Value="[double]2.5" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]5 V" Id="bf7686ae32354f418bc5229b4b412147" IsEnabled="[bool]True" Value="[double]5" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]6.25 V" Id="1001b529ac8f4c69b711238c55c245b1" IsEnabled="[bool]True" Value="[double]6.25" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]10 V" Id="a28e37e267364952914809762b827e74" IsEnabled="[bool]True" Value="[double]10" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]12.5 V" Id="1c8e114a2e914ccc8a8c70f36dcbc926" IsEnabled="[bool]True" Value="[double]12.5" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]20 V" Id="31726765618b4b9289fac542c6073a4e" IsEnabled="[bool]True" Value="[double]20" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]25 V" Id="95fea316a294476e99f30d829075f710" IsEnabled="[bool]True" Value="[double]25" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]50 V" Id="43d8ad3e381046039a3631dd317d402a" IsEnabled="[bool]True" Value="[double]50" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]62.5 V" Id="d894205f12db40b386ae6ef3436acc57" IsEnabled="[bool]True" Value="[double]62.5" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]100 V" Id="919a158b04384c1e9c580168472ed26a" IsEnabled="[bool]True" Value="[double]100" ValueType="[Type]Double" />
+									</core:ChannelRingSelector>
+									<panel:Label Enabled="[bool]True" Height="[float]17.0667" Id="cb55e50f5f546cd910a546f229e9c56" LabelOwner="[UIModel]1fd3bc0debd04042b08b5b77d991ffcb" Left="[float]133" Text="[string]Volts/Division (V)" Top="[float]49" Visible="[bool]False" Width="[float]113.8333" />
+									<Text Height="[float]17.0667" Id="e0613a2de3eb4cf49c619ea20b12cc63" Left="[float]133" SizeMode="[TextModelSizeMode]Fixed" Text="[string]Volts/Division (V)" TextWrapping="[TextWrapping]Wrap" Top="[float]50" Width="[float]113.8333">
+										<FontSetting FontFamily="Segoe UI" FontSize="9" Id="c7eac206b114470daf638b9c2ac66bcd" />
+									</Text>
+									<core:ChannelRingSelector AdaptsToType="[bool]False" AllowUndefinedValueEntry="[bool]False" BaseName="[string]Configuration" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Configuration/Vout Ready display lane" Enabled="[bool]True" Height="[float]25.6" Id="3127b94b85ef422ebe2626462632fb58" IsLabelBoundToChannel="[bool]False" Label="[UIModel]c3bf452cb530470aa7850107587979b9" Left="[float]12" PopulateEnumWithChannelInfo="[bool]False" Top="[float]133" Value="[int]0" ValueType="[Type]Int32" Width="[float]104.3472">
+										<lv:RingSelectorInfo DisplayValue="[string]Automatic" Id="993a502f3c24647b492fa4da7c14bfa" IsEnabled="[bool]True" Value="[int]0" ValueType="[Type]Int32" />
+										<lv:RingSelectorInfo DisplayValue="[string]1" Id="f590a65eca744d089401b5f1e33bdf6b" IsEnabled="[bool]True" Value="[int]1" ValueType="[Type]Int32" />
+										<lv:RingSelectorInfo DisplayValue="[string]2" Id="94e2542948d84de19e6af62616e90c98" IsEnabled="[bool]True" Value="[int]2" ValueType="[Type]Int32" />
+										<lv:RingSelectorInfo DisplayValue="[string]3" Id="4b34f26d2e3b458a8099754e3034b7e6" IsEnabled="[bool]True" Value="[int]3" ValueType="[Type]Int32" />
+										<lv:RingSelectorInfo DisplayValue="[string]4" Id="b7f5b79257944dc0ab7aa98fd632b2bf" IsEnabled="[bool]True" Value="[int]4" ValueType="[Type]Int32" />
+										<lv:RingSelectorInfo DisplayValue="[string]5" Id="7a561f312bd44af290482a0a7950618c" IsEnabled="[bool]True" Value="[int]5" ValueType="[Type]Int32" />
+										<lv:RingSelectorInfo DisplayValue="[string]6" Id="9437f01d539247cc82d3055ab94b16e1" IsEnabled="[bool]True" Value="[int]6" ValueType="[Type]Int32" />
+										<lv:RingSelectorInfo DisplayValue="[string]7" Id="1d3f10f5d8464b498529a024709f4cbb" IsEnabled="[bool]True" Value="[int]7" ValueType="[Type]Int32" />
+										<lv:RingSelectorInfo DisplayValue="[string]8" Id="6931f692188447b8badff2f9519d1a42" IsEnabled="[bool]True" Value="[int]8" ValueType="[Type]Int32" />
+									</core:ChannelRingSelector>
+									<panel:Label Enabled="[bool]True" Height="[float]17.0667" Id="c3bf452cb530470aa7850107587979b9" LabelOwner="[UIModel]3127b94b85ef422ebe2626462632fb58" Left="[float]12" Text="[string]Display Lane" Top="[float]113" Visible="[bool]False" Width="[float]104.3472" />
+									<Text Height="[float]17.0667" Id="696d228a2ca6454198b6c54149724389" Left="[float]12" SizeMode="[TextModelSizeMode]Fixed" Text="[string]Display Lane" TextWrapping="[TextWrapping]Wrap" Top="[float]114" Width="[float]104.3472">
+										<FontSetting FontFamily="Segoe UI" FontSize="9" Id="b9bb4a6e99b9453eabc0638236ebe27f" />
+									</Text>
+									<core:ChannelRingSelector AdaptsToType="[bool]False" AllowUndefinedValueEntry="[bool]False" BaseName="[string]Configuration" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Configuration/Vout Ready probe attenuation" Enabled="[bool]True" Height="[float]25.6" Id="8c09d3653cf04f648ca2e14024e38fe5" IsLabelBoundToChannel="[bool]False" Label="[UIModel]eea3307f4a06452a915e18ee2e2ab333" Left="[float]133" PopulateEnumWithChannelInfo="[bool]False" Top="[float]133" Value="[double]10" ValueType="[Type]Double" Width="[float]113.8333">
+										<lv:RingSelectorInfo DisplayValue="[string]1 X" Id="b6195b2e3c8e4bdda343327ff1210b53" IsEnabled="[bool]True" Value="[double]1" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]10 X" Id="811e332ba11f4720be9267d51e47c4b4" IsEnabled="[bool]True" Value="[double]10" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]25 X" Id="bc81c00a3176488da3899137059c6919" IsEnabled="[bool]True" Value="[double]25" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]100 X" Id="a3db78023a5349499f6c6419ceee824b" IsEnabled="[bool]True" Value="[double]100" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]1,000 X" Id="20fbad1e96fa4e98b054a108e348e05f" IsEnabled="[bool]True" Value="[double]1000" ValueType="[Type]Double" />
+									</core:ChannelRingSelector>
+									<panel:Label Enabled="[bool]True" Height="[float]17.0667" Id="eea3307f4a06452a915e18ee2e2ab333" LabelOwner="[UIModel]8c09d3653cf04f648ca2e14024e38fe5" Left="[float]133" Text="[string]Probe Attenuation" Top="[float]113" Visible="[bool]False" Width="[float]113.8333" />
+									<Text Height="[float]17.0667" Id="15888719ae794654bdfb07ba0e1f5455" Left="[float]133" SizeMode="[TextModelSizeMode]Fixed" Text="[string]Probe Attenuation" TextWrapping="[TextWrapping]Wrap" Top="[float]114" Width="[float]113.8333">
+										<FontSetting FontFamily="Segoe UI" FontSize="9" Id="8dab7f2807994eebb1099115586909e4" />
+									</Text>
+									<core:ChannelRingSelector AdaptsToType="[bool]False" AllowUndefinedValueEntry="[bool]False" BaseName="[string]Configuration" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Configuration/Vout Ready coupling" Enabled="[bool]True" Height="[float]25.6" Id="7fdcf62f55624223b41ddfdb80e876c4" IsLabelBoundToChannel="[bool]False" Label="[UIModel]9d70d62bc340410487f6eea9ba9dd98e" Left="[float]12" PopulateEnumWithChannelInfo="[bool]False" Top="[float]192" Value="[int]0" ValueType="[Type]Int32" Width="[float]104.3472">
+										<lv:RingSelectorInfo DisplayValue="[string]DC" Id="8cb83052ab794eea96e8b52bebf94653" IsEnabled="[bool]True" Value="[int]0" ValueType="[Type]Int32" />
+										<lv:RingSelectorInfo DisplayValue="[string]AC" Id="9e1c3805253d48a5aa92dbf3bc35c47f" IsEnabled="[bool]True" Value="[int]1" ValueType="[Type]Int32" />
+									</core:ChannelRingSelector>
+									<panel:Label Enabled="[bool]True" Height="[float]17.0667" Id="9d70d62bc340410487f6eea9ba9dd98e" LabelOwner="[UIModel]7fdcf62f55624223b41ddfdb80e876c4" Left="[float]12" Text="[string]Coupling" Top="[float]172" Visible="[bool]False" Width="[float]104.3472" />
+									<Text Height="[float]17.0667" Id="5084dd5133e04d70919c5b0a3f4140b9" Left="[float]12" SizeMode="[TextModelSizeMode]Fixed" Text="[string]Coupling" TextWrapping="[TextWrapping]Wrap" Top="[float]173" Width="[float]104.3472">
+										<FontSetting FontFamily="Segoe UI" FontSize="9" Id="18d61f7b8b5c4f3fa6027c2cce474b4c" />
+									</Text>
+									<core:ChannelRingSelector AdaptsToType="[bool]False" AllowUndefinedValueEntry="[bool]False" BaseName="[string]Configuration" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Configuration/Vout Ready input impedance (ohm)" Height="[float]25.6" Id="f0b8f9d68dc24ca2b9779d41bd189d0c" IsLabelBoundToChannel="[bool]False" Label="[UIModel]6c052f364df344d5b414c968627002c7" Left="[float]133" PopulateEnumWithChannelInfo="[bool]False" Top="[float]192" Value="[double]1000000" ValueType="[Type]Double" Width="[float]113.8333">
+										<lv:RingSelectorInfo DisplayValue="[string]50 Ω" Id="54fe27d164b84ac6a752493d92205665" IsEnabled="[bool]True" Value="[double]50" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]1 MΩ" Id="71c8b8d4a44449b84318be16ce47293" IsEnabled="[bool]True" Value="[double]1000000" ValueType="[Type]Double" />
+									</core:ChannelRingSelector>
+									<panel:Label Height="[float]17.0667" Id="6c052f364df344d5b414c968627002c7" LabelOwner="[UIModel]f0b8f9d68dc24ca2b9779d41bd189d0c" Left="[float]133" Text="[string]Input Impedance" Top="[float]172" Visible="[bool]False" Width="[float]113.8333" />
+									<Text Height="[float]17.0667" Id="44ba4364122d42ec9c2f9718951093d4" Left="[float]133" SizeMode="[TextModelSizeMode]Fixed" Text="[string]Input Impedance" TextWrapping="[TextWrapping]Wrap" Top="[float]173" Width="[float]113.8333">
+										<FontSetting FontFamily="Segoe UI" FontSize="9" Id="74258746858b4efca8d56f06140aadcd" />
+									</Text>
+								</Canvas>
+							</lv:TabItem>
+							<lv:TabItem Header="[string]Channel 4" Id="5e4dbe08ef034cd489d33a7807e728f3" Left="[float]0" Top="[float]0">
+								<Canvas Height="[float]252" Id="725d239fa2e147f99d4af538d7746997" Left="[float]65" Top="[float]5" Width="[float]278">
+									<core:ChannelStringControl BaseName="[string]Configuration" BorderBrush="[SMSolidColorBrush]#00ffffff" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Configuration/CHANNEL 4 label" Height="[float]38.4" HorizontalScrollBarVisibility="[ScrollBarVisibility]Hidden" Id="56172a933a6149f29dfdaae17e268975" IsLabelBoundToChannel="[bool]False" Label="[UIModel]850735a436dd4a6789997b3aa4153b3f" Left="[float]12" Text="[string]CHANNEL 4" Top="[float]3" VerticalScrollBarVisibility="[ScrollBarVisibility]Hidden" Width="[float]235.2556">
+										<FontSetting FontFamily="Segoe UI Semibold" FontSize="14" Id="d0666701bf004708afb6deb704f74c18" />
+									</core:ChannelStringControl>
+									<panel:Label Height="[float]17.0667" Id="850735a436dd4a6789997b3aa4153b3f" LabelOwner="[UIModel]56172a933a6149f29dfdaae17e268975" Left="[float]12" Top="[float]-1" Visible="[bool]False" Width="[float]235.2556" />
+									<core:ChannelStringControl BaseName="[string]Configuration" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Configuration/CHANNEL 4 scope channel" Enabled="[bool]True" Height="[float]25.6" HorizontalScrollBarVisibility="[ScrollBarVisibility]Hidden" Id="925199c2092841a6b41cfb17ab274a9d" IsLabelBoundToChannel="[bool]False" Label="[UIModel]db76d44d14cd4851bc34cdd4ece453cf" Left="[float]12" Text="[string]4" Top="[float]69" VerticalScrollBarVisibility="[ScrollBarVisibility]Hidden" Width="[float]104.3472" />
+									<panel:Label Enabled="[bool]True" Height="[float]17.0667" Id="db76d44d14cd4851bc34cdd4ece453cf" LabelOwner="[UIModel]925199c2092841a6b41cfb17ab274a9d" Left="[float]12" Text="[string]Channel Reference" Top="[float]49" Visible="[bool]False" Width="[float]104.3472" />
+									<Text Height="[float]17.0667" Id="5cb828f758f64aab9fd55d7ad3079f9b" Left="[float]12" SizeMode="[TextModelSizeMode]Fixed" Text="[string]Channel Reference" TextWrapping="[TextWrapping]Wrap" Top="[float]50" Width="[float]104.3472">
+										<FontSetting FontFamily="Segoe UI" FontSize="9" Id="942a07ef6f0a447aad545a35e8edd8d6" />
+									</Text>
+									<core:ChannelRingSelector AdaptsToType="[bool]False" AllowUndefinedValueEntry="[bool]False" BaseName="[string]Configuration" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Configuration/CHANNEL 4 volts per division (V per div)" Enabled="[bool]True" Height="[float]25.6" Id="92c17852306641e3b52a47511bb95233" IsLabelBoundToChannel="[bool]False" Label="[UIModel]9c4ad13611bf490c8572986c46a26e20" Left="[float]133" PopulateEnumWithChannelInfo="[bool]False" Top="[float]69" Value="[double]0.5" ValueType="[Type]Double" Width="[float]113.8333">
+										<lv:RingSelectorInfo DisplayValue="[string]10 mV" Id="87c7ee9a4f4845a5af2070517e790b8e" IsEnabled="[bool]True" Value="[double]0.01" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]20 mV" Id="88f267af32754ac3a992b3a985aaff7c" IsEnabled="[bool]True" Value="[double]0.02" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]50 mV" Id="a2137ebac55c42ca8096c2aeb9e96621" IsEnabled="[bool]True" Value="[double]0.05" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]62.5 mV" Id="649c2371f2944b7c88c135c67fca6755" IsEnabled="[bool]True" Value="[double]0.0625" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]100 mV" Id="72765ee0c9fd4cceb9de87ae6541e1c6" IsEnabled="[bool]True" Value="[double]0.1" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]125 mV" Id="f938cc00a70f44eaafb95e3c794d5877" IsEnabled="[bool]True" Value="[double]0.125" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]200 mV" Id="fc8becadcbaa4bf88269a36980da0b6e" IsEnabled="[bool]True" Value="[double]0.2" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]250 mV" Id="8811ac89e1d54f7f97de671718d8f97e" IsEnabled="[bool]True" Value="[double]0.25" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]500 mV" Id="91204be69033456b9d7c14cc602df914" IsEnabled="[bool]True" Value="[double]0.5" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]625 mV" Id="8a295bf311024595b37f519115eaa9fe" IsEnabled="[bool]True" Value="[double]0.625" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]1 V" Id="9a72983b183041d39059f848aa63afbc" IsEnabled="[bool]True" Value="[double]1" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]1.25 V" Id="e31877e36cdc46b2b4fa593e42d3d117" IsEnabled="[bool]True" Value="[double]1.25" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]2 V" Id="7225a19ff2694e16a192fb9d7ed89f4a" IsEnabled="[bool]True" Value="[double]2" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]2.5 V" Id="601f53324d914a1d82b019982abf54f3" IsEnabled="[bool]True" Value="[double]2.5" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]5 V" Id="5c27ba991cc64a4abc9d60b0855cd1f8" IsEnabled="[bool]True" Value="[double]5" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]6.25 V" Id="df1995de5834937834e6f8b61afc258" IsEnabled="[bool]True" Value="[double]6.25" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]10 V" Id="36f032f490c84330a26ef2879f4f4ac0" IsEnabled="[bool]True" Value="[double]10" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]12.5 V" Id="306c8f4de4c748d8a6c31a16c02e4e33" IsEnabled="[bool]True" Value="[double]12.5" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]20 V" Id="c83c4aac73cc4e3fa749cf4d2d95b11d" IsEnabled="[bool]True" Value="[double]20" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]25 V" Id="2383071e61be4fceb9ba502e57dc92c9" IsEnabled="[bool]True" Value="[double]25" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]50 V" Id="c043d95123ac499caae1bec48b32c0a5" IsEnabled="[bool]True" Value="[double]50" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]62.5 V" Id="730b18b87877418ca7a5aed1142797cf" IsEnabled="[bool]True" Value="[double]62.5" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]100 V" Id="ad250a7b60a64ae4983cd13e1b405c77" IsEnabled="[bool]True" Value="[double]100" ValueType="[Type]Double" />
+									</core:ChannelRingSelector>
+									<panel:Label Enabled="[bool]True" Height="[float]17.0667" Id="9c4ad13611bf490c8572986c46a26e20" LabelOwner="[UIModel]92c17852306641e3b52a47511bb95233" Left="[float]133" Text="[string]Volts/Division (V)" Top="[float]49" Visible="[bool]False" Width="[float]113.8333" />
+									<Text Height="[float]17.0667" Id="893998c6439f476b87744447c465a57a" Left="[float]133" SizeMode="[TextModelSizeMode]Fixed" Text="[string]Volts/Division (V)" TextWrapping="[TextWrapping]Wrap" Top="[float]50" Width="[float]113.8333">
+										<FontSetting FontFamily="Segoe UI" FontSize="9" Id="ba8181d5219f410b8efde4aef51f220d" />
+									</Text>
+									<core:ChannelRingSelector AdaptsToType="[bool]False" AllowUndefinedValueEntry="[bool]False" BaseName="[string]Configuration" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Configuration/CHANNEL 4 display lane" Enabled="[bool]True" Height="[float]25.6" Id="b31ca84030804a77b2fa9be4da7ca8e6" IsLabelBoundToChannel="[bool]False" Label="[UIModel]c2bbfdd4a15a49c39ff8f9f710eb0b7a" Left="[float]12" PopulateEnumWithChannelInfo="[bool]False" Top="[float]133" Value="[int]0" ValueType="[Type]Int32" Width="[float]104.3472">
+										<lv:RingSelectorInfo DisplayValue="[string]Automatic" Id="7ca68f05895e45ba893653f62f237547" IsEnabled="[bool]True" Value="[int]0" ValueType="[Type]Int32" />
+										<lv:RingSelectorInfo DisplayValue="[string]1" Id="79c66b434fad4ed1a6b4a6f551dfcce0" IsEnabled="[bool]True" Value="[int]1" ValueType="[Type]Int32" />
+										<lv:RingSelectorInfo DisplayValue="[string]2" Id="83073b195f4640d28657e7e6ccf13c3a" IsEnabled="[bool]True" Value="[int]2" ValueType="[Type]Int32" />
+										<lv:RingSelectorInfo DisplayValue="[string]3" Id="1e979cb7bde44bde8d42f43be8c351a7" IsEnabled="[bool]True" Value="[int]3" ValueType="[Type]Int32" />
+										<lv:RingSelectorInfo DisplayValue="[string]4" Id="d6485709d0f84151869ef02cc0a9f41a" IsEnabled="[bool]True" Value="[int]4" ValueType="[Type]Int32" />
+										<lv:RingSelectorInfo DisplayValue="[string]5" Id="45cf60aaf3ee447b94287ea67ce65b8d" IsEnabled="[bool]True" Value="[int]5" ValueType="[Type]Int32" />
+										<lv:RingSelectorInfo DisplayValue="[string]6" Id="9d1d512cbfad46eeab99b16a53ef6e73" IsEnabled="[bool]True" Value="[int]6" ValueType="[Type]Int32" />
+										<lv:RingSelectorInfo DisplayValue="[string]7" Id="5926f0334fc4dfd8ab16ce1ca554d7d" IsEnabled="[bool]True" Value="[int]7" ValueType="[Type]Int32" />
+										<lv:RingSelectorInfo DisplayValue="[string]8" Id="aa1ec8e272bd459a8a57d01b0c820646" IsEnabled="[bool]True" Value="[int]8" ValueType="[Type]Int32" />
+									</core:ChannelRingSelector>
+									<panel:Label Enabled="[bool]True" Height="[float]17.0667" Id="c2bbfdd4a15a49c39ff8f9f710eb0b7a" LabelOwner="[UIModel]b31ca84030804a77b2fa9be4da7ca8e6" Left="[float]12" Text="[string]Display Lane" Top="[float]113" Visible="[bool]False" Width="[float]104.3472" />
+									<Text Height="[float]17.0667" Id="85f1a5f2eb6f4d9a9d58fe8e0ecc652f" Left="[float]12" SizeMode="[TextModelSizeMode]Fixed" Text="[string]Display Lane" TextWrapping="[TextWrapping]Wrap" Top="[float]114" Width="[float]104.3472">
+										<FontSetting FontFamily="Segoe UI" FontSize="9" Id="4e50d02ba8b6474fbe3c62a78ffeda67" />
+									</Text>
+									<core:ChannelRingSelector AdaptsToType="[bool]False" AllowUndefinedValueEntry="[bool]False" BaseName="[string]Configuration" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Configuration/CHANNEL 4 probe attenuation" Enabled="[bool]True" Height="[float]25.6" Id="e4b676a45c7f4bdcada550d4937e2186" IsLabelBoundToChannel="[bool]False" Label="[UIModel]b57154532b5f41df9d96e50a3aea9928" Left="[float]133" PopulateEnumWithChannelInfo="[bool]False" Top="[float]133" Value="[double]10" ValueType="[Type]Double" Width="[float]113.8333">
+										<lv:RingSelectorInfo DisplayValue="[string]1 X" Id="689f5d887aad459ba70fa40e741fb2eb" IsEnabled="[bool]True" Value="[double]1" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]10 X" Id="70106bd51a204cdc830d18208bc6aa77" IsEnabled="[bool]True" Value="[double]10" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]25 X" Id="2a9d932e443a4b8b9eea32c03d6bd6cd" IsEnabled="[bool]True" Value="[double]25" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]100 X" Id="65aca548196041c78a671177f5e639d7" IsEnabled="[bool]True" Value="[double]100" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]1,000 X" Id="551d486b82c54b9daf3fc6e51911e24f" IsEnabled="[bool]True" Value="[double]1000" ValueType="[Type]Double" />
+									</core:ChannelRingSelector>
+									<panel:Label Enabled="[bool]True" Height="[float]17.0667" Id="b57154532b5f41df9d96e50a3aea9928" LabelOwner="[UIModel]e4b676a45c7f4bdcada550d4937e2186" Left="[float]133" Text="[string]Probe Attenuation" Top="[float]113" Visible="[bool]False" Width="[float]113.8333" />
+									<Text Height="[float]17.0667" Id="2f33afb0cfc843d6a211b863e64c06a8" Left="[float]133" SizeMode="[TextModelSizeMode]Fixed" Text="[string]Probe Attenuation" TextWrapping="[TextWrapping]Wrap" Top="[float]114" Width="[float]113.8333">
+										<FontSetting FontFamily="Segoe UI" FontSize="9" Id="e54008c3b35b40e88583dd936c06236a" />
+									</Text>
+									<core:ChannelRingSelector AdaptsToType="[bool]False" AllowUndefinedValueEntry="[bool]False" BaseName="[string]Configuration" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Configuration/CHANNEL 4 coupling" Enabled="[bool]True" Height="[float]25.6" Id="49e825d1170f4f6e975f593c98fa3237" IsLabelBoundToChannel="[bool]False" Label="[UIModel]bf89b354afdb4b8cb7e91814d0dbe666" Left="[float]12" PopulateEnumWithChannelInfo="[bool]False" Top="[float]192" Value="[int]0" ValueType="[Type]Int32" Width="[float]104.3472">
+										<lv:RingSelectorInfo DisplayValue="[string]DC" Id="35f1bbff27f34da4a08e47bdef185146" IsEnabled="[bool]True" Value="[int]0" ValueType="[Type]Int32" />
+										<lv:RingSelectorInfo DisplayValue="[string]AC" Id="e486456687a148bcba8bd6781026fce7" IsEnabled="[bool]True" Value="[int]1" ValueType="[Type]Int32" />
+									</core:ChannelRingSelector>
+									<panel:Label Enabled="[bool]True" Height="[float]17.0667" Id="bf89b354afdb4b8cb7e91814d0dbe666" LabelOwner="[UIModel]49e825d1170f4f6e975f593c98fa3237" Left="[float]12" Text="[string]Coupling" Top="[float]172" Visible="[bool]False" Width="[float]104.3472" />
+									<Text Height="[float]17.0667" Id="8ec662a4a7064922be369f35ab95e323" Left="[float]12" SizeMode="[TextModelSizeMode]Fixed" Text="[string]Coupling" TextWrapping="[TextWrapping]Wrap" Top="[float]173" Width="[float]104.3472">
+										<FontSetting FontFamily="Segoe UI" FontSize="9" Id="19addaf997724178a108e3cc3ed7f499" />
+									</Text>
+									<core:ChannelRingSelector AdaptsToType="[bool]False" AllowUndefinedValueEntry="[bool]False" BaseName="[string]Configuration" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Configuration/CHANNEL 4 input impedance (ohm)" Height="[float]25.6" Id="5b43c9a7392c45d8a90a7b7ecc317e85" IsLabelBoundToChannel="[bool]False" Label="[UIModel]bc6c3d198331499aa812a6623085038a" Left="[float]133" PopulateEnumWithChannelInfo="[bool]False" Top="[float]192" Value="[double]1000000" ValueType="[Type]Double" Width="[float]113.8333">
+										<lv:RingSelectorInfo DisplayValue="[string]50 Ω" Id="710981a357cc4b018f8148c37cf4627e" IsEnabled="[bool]True" Value="[double]50" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]1 MΩ" Id="4e75ab67d7054e68ad29ec88b486fe9e" IsEnabled="[bool]True" Value="[double]1000000" ValueType="[Type]Double" />
+									</core:ChannelRingSelector>
+									<panel:Label Height="[float]17.0667" Id="bc6c3d198331499aa812a6623085038a" LabelOwner="[UIModel]5b43c9a7392c45d8a90a7b7ecc317e85" Left="[float]133" Text="[string]Input Impedance" Top="[float]172" Visible="[bool]False" Width="[float]113.8333" />
+									<Text Height="[float]17.0667" Id="b235d57a24b3492f9d2f193232ade9fc" Left="[float]133" SizeMode="[TextModelSizeMode]Fixed" Text="[string]Input Impedance" TextWrapping="[TextWrapping]Wrap" Top="[float]173" Width="[float]113.8333">
+										<FontSetting FontFamily="Segoe UI" FontSize="9" Id="d6acf2c418d47839c7f5b35dcc2a369" />
+									</Text>
+								</Canvas>
+							</lv:TabItem>
+							<lv:TabItem Header="[string]Channel 5" Id="503830e9b994c4fa1ea412c16b63560" Left="[float]0" Top="[float]0">
+								<Canvas Height="[float]252" Id="502a58926fa7493cbbbc11df80201d14" Left="[float]65" Top="[float]5" Width="[float]278">
+									<core:ChannelStringControl BaseName="[string]Configuration" BorderBrush="[SMSolidColorBrush]#00ffffff" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Configuration/CHANNEL 5 label" Height="[float]38.4" HorizontalScrollBarVisibility="[ScrollBarVisibility]Hidden" Id="42a2e92eecf946bc87d1df931e312536" IsLabelBoundToChannel="[bool]False" Label="[UIModel]60f403873dcf44aa8f0e17008993ffbb" Left="[float]12" Text="[string]CHANNEL 5" Top="[float]3" VerticalScrollBarVisibility="[ScrollBarVisibility]Hidden" Width="[float]235.2556">
+										<FontSetting FontFamily="Segoe UI Semibold" FontSize="14" Id="47ec249ea175413691ebb7afcde2de7e" />
+									</core:ChannelStringControl>
+									<panel:Label Height="[float]17.0667" Id="60f403873dcf44aa8f0e17008993ffbb" LabelOwner="[UIModel]42a2e92eecf946bc87d1df931e312536" Left="[float]12" Top="[float]-1" Visible="[bool]False" Width="[float]235.2556" />
+									<core:ChannelStringControl BaseName="[string]Configuration" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Configuration/CHANNEL 5 scope channel" Enabled="[bool]True" Height="[float]25.6" HorizontalScrollBarVisibility="[ScrollBarVisibility]Hidden" Id="41a0ebf6bc07475992313bb742a3c0ef" IsLabelBoundToChannel="[bool]False" Label="[UIModel]8c0b930aa2db43a29bd9adbf86ad606a" Left="[float]12" Text="[string]5" Top="[float]69" VerticalScrollBarVisibility="[ScrollBarVisibility]Hidden" Width="[float]104.3472" />
+									<panel:Label Enabled="[bool]True" Height="[float]17.0667" Id="8c0b930aa2db43a29bd9adbf86ad606a" LabelOwner="[UIModel]41a0ebf6bc07475992313bb742a3c0ef" Left="[float]12" Text="[string]Channel Reference" Top="[float]49" Visible="[bool]False" Width="[float]104.3472" />
+									<Text Height="[float]17.0667" Id="83574f2b40d04ca98f53dce9f008ac4a" Left="[float]12" SizeMode="[TextModelSizeMode]Fixed" Text="[string]Channel Reference" TextWrapping="[TextWrapping]Wrap" Top="[float]50" Width="[float]104.3472">
+										<FontSetting FontFamily="Segoe UI" FontSize="9" Id="35e321d3ffbf447ab665db4cc6c0d59c" />
+									</Text>
+									<core:ChannelRingSelector AdaptsToType="[bool]False" AllowUndefinedValueEntry="[bool]False" BaseName="[string]Configuration" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Configuration/CHANNEL 5 volts per division (V per div)" Enabled="[bool]True" Height="[float]25.6" Id="821d2aa8226347d6ae07f22edfe33b77" IsLabelBoundToChannel="[bool]False" Label="[UIModel]f7172c114da142c9ab7b101c26b1bea7" Left="[float]133" PopulateEnumWithChannelInfo="[bool]False" Top="[float]69" Value="[double]0.5" ValueType="[Type]Double" Width="[float]113.8333">
+										<lv:RingSelectorInfo DisplayValue="[string]10 mV" Id="5fb4b27b38d743cfb6d058c745f4c0a2" IsEnabled="[bool]True" Value="[double]0.01" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]20 mV" Id="443c87ecfb1149f2ab1c71af3363b088" IsEnabled="[bool]True" Value="[double]0.02" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]50 mV" Id="2a4081a04e74406da5d4a2d5fa2501c3" IsEnabled="[bool]True" Value="[double]0.05" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]62.5 mV" Id="2f3312644100430f8b27c8ce88857e6c" IsEnabled="[bool]True" Value="[double]0.0625" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]100 mV" Id="45d3b14f69a546fd934b58c02a5da694" IsEnabled="[bool]True" Value="[double]0.1" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]125 mV" Id="91b97079d84549a2a748b45dad86a0e4" IsEnabled="[bool]True" Value="[double]0.125" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]200 mV" Id="7da7199c1eb74d7fbe13d458ff61323c" IsEnabled="[bool]True" Value="[double]0.2" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]250 mV" Id="5b9fdd582bc24df4ae2c2e659679f8f1" IsEnabled="[bool]True" Value="[double]0.25" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]500 mV" Id="2ab2d870c994a29b29f3bb7dba2371e" IsEnabled="[bool]True" Value="[double]0.5" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]625 mV" Id="4dbac9414c1e4663bd57b090a14adbbf" IsEnabled="[bool]True" Value="[double]0.625" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]1 V" Id="e21fbf98a1a447de9c01bd79c38b3786" IsEnabled="[bool]True" Value="[double]1" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]1.25 V" Id="490d95bc51324992abe956226d5517f4" IsEnabled="[bool]True" Value="[double]1.25" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]2 V" Id="d0460d94e2694555b9ddea33dc3f33e6" IsEnabled="[bool]True" Value="[double]2" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]2.5 V" Id="185ee99849ad4fadb8d5c61c1b7c05c6" IsEnabled="[bool]True" Value="[double]2.5" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]5 V" Id="d1dd557048914712b49a53dd60027e18" IsEnabled="[bool]True" Value="[double]5" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]6.25 V" Id="2d5a0b05a6614c9b9f51b39086ff15dc" IsEnabled="[bool]True" Value="[double]6.25" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]10 V" Id="4052aee88449491484808b47764c7542" IsEnabled="[bool]True" Value="[double]10" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]12.5 V" Id="aa09cc61438446498071ccfd440ed3b8" IsEnabled="[bool]True" Value="[double]12.5" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]20 V" Id="e424bb592ac546569aa15334c5a0ff89" IsEnabled="[bool]True" Value="[double]20" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]25 V" Id="808ef7fa6f8643deb105bfa3890dd0ad" IsEnabled="[bool]True" Value="[double]25" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]50 V" Id="a3acc21a83af4ec5b95750ac2a53b453" IsEnabled="[bool]True" Value="[double]50" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]62.5 V" Id="a1c8a72d79049ae89a7f86b45359ad4" IsEnabled="[bool]True" Value="[double]62.5" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]100 V" Id="8a1f5dc53d4c46d6b31acadc0c42e00b" IsEnabled="[bool]True" Value="[double]100" ValueType="[Type]Double" />
+									</core:ChannelRingSelector>
+									<panel:Label Enabled="[bool]True" Height="[float]17.0667" Id="f7172c114da142c9ab7b101c26b1bea7" LabelOwner="[UIModel]821d2aa8226347d6ae07f22edfe33b77" Left="[float]133" Text="[string]Volts/Division (V)" Top="[float]49" Visible="[bool]False" Width="[float]113.8333" />
+									<Text Height="[float]17.0667" Id="3db7dd2390d64d73b06fb3a6fd8be150" Left="[float]133" SizeMode="[TextModelSizeMode]Fixed" Text="[string]Volts/Division (V)" TextWrapping="[TextWrapping]Wrap" Top="[float]50" Width="[float]113.8333">
+										<FontSetting FontFamily="Segoe UI" FontSize="9" Id="bb7f63f8e97f414dad1c9170c61b6789" />
+									</Text>
+									<core:ChannelRingSelector AdaptsToType="[bool]False" AllowUndefinedValueEntry="[bool]False" BaseName="[string]Configuration" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Configuration/CHANNEL 5 display lane" Enabled="[bool]True" Height="[float]25.6" Id="b83b1e6eecd04d6d834c7ac9dee9d8ba" IsLabelBoundToChannel="[bool]False" Label="[UIModel]50758773905d4ff58b52e22d9d030730" Left="[float]12" PopulateEnumWithChannelInfo="[bool]False" Top="[float]133" Value="[int]0" ValueType="[Type]Int32" Width="[float]104.3472">
+										<lv:RingSelectorInfo DisplayValue="[string]Automatic" Id="88e20442949b41dc9bcebac10bfd037f" IsEnabled="[bool]True" Value="[int]0" ValueType="[Type]Int32" />
+										<lv:RingSelectorInfo DisplayValue="[string]1" Id="72807003b28a477caa99acf5eecb5618" IsEnabled="[bool]True" Value="[int]1" ValueType="[Type]Int32" />
+										<lv:RingSelectorInfo DisplayValue="[string]2" Id="8c886e65aad94661a69e7943a029bcb2" IsEnabled="[bool]True" Value="[int]2" ValueType="[Type]Int32" />
+										<lv:RingSelectorInfo DisplayValue="[string]3" Id="3a7089a4c197431ca44137b17a8b8842" IsEnabled="[bool]True" Value="[int]3" ValueType="[Type]Int32" />
+										<lv:RingSelectorInfo DisplayValue="[string]4" Id="7d8fd7b1275c40a08e4ff8b3d26a6dd2" IsEnabled="[bool]True" Value="[int]4" ValueType="[Type]Int32" />
+										<lv:RingSelectorInfo DisplayValue="[string]5" Id="7aab13bea5384cd39944cef5cc5453ba" IsEnabled="[bool]True" Value="[int]5" ValueType="[Type]Int32" />
+										<lv:RingSelectorInfo DisplayValue="[string]6" Id="774ea62f3f474685b222773ca3626a10" IsEnabled="[bool]True" Value="[int]6" ValueType="[Type]Int32" />
+										<lv:RingSelectorInfo DisplayValue="[string]7" Id="99e1c711fc014d5db5b0fd836c663885" IsEnabled="[bool]True" Value="[int]7" ValueType="[Type]Int32" />
+										<lv:RingSelectorInfo DisplayValue="[string]8" Id="803ba155d99d48069a600d1f3ecccf0b" IsEnabled="[bool]True" Value="[int]8" ValueType="[Type]Int32" />
+									</core:ChannelRingSelector>
+									<panel:Label Enabled="[bool]True" Height="[float]17.0667" Id="50758773905d4ff58b52e22d9d030730" LabelOwner="[UIModel]b83b1e6eecd04d6d834c7ac9dee9d8ba" Left="[float]12" Text="[string]Display Lane" Top="[float]113" Visible="[bool]False" Width="[float]104.3472" />
+									<Text Height="[float]17.0667" Id="f82cfe328f644caabedd896a9b7ddc24" Left="[float]12" SizeMode="[TextModelSizeMode]Fixed" Text="[string]Display Lane" TextWrapping="[TextWrapping]Wrap" Top="[float]114" Width="[float]104.3472">
+										<FontSetting FontFamily="Segoe UI" FontSize="9" Id="365e99007f5e49fe9dab97ef424e43b2" />
+									</Text>
+									<core:ChannelRingSelector AdaptsToType="[bool]False" AllowUndefinedValueEntry="[bool]False" BaseName="[string]Configuration" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Configuration/CHANNEL 5 probe attenuation" Enabled="[bool]True" Height="[float]25.6" Id="e9ec9593200642fea46c847f2c95f085" IsLabelBoundToChannel="[bool]False" Label="[UIModel]3130bc372f9e4f378e7a12a075410188" Left="[float]133" PopulateEnumWithChannelInfo="[bool]False" Top="[float]133" Value="[double]10" ValueType="[Type]Double" Width="[float]113.8333">
+										<lv:RingSelectorInfo DisplayValue="[string]1 X" Id="76e54017d2464c9f831a53a1b120784b" IsEnabled="[bool]True" Value="[double]1" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]10 X" Id="8b0b5732af3044eca79da00766872ee6" IsEnabled="[bool]True" Value="[double]10" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]25 X" Id="c0e57cfbd2044dbcb0eea39974cdacd5" IsEnabled="[bool]True" Value="[double]25" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]100 X" Id="2d47bfc0e0bb4e719257aa339f9cd065" IsEnabled="[bool]True" Value="[double]100" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]1,000 X" Id="369ed3dc91c34543b4115ae7222a6d8c" IsEnabled="[bool]True" Value="[double]1000" ValueType="[Type]Double" />
+									</core:ChannelRingSelector>
+									<panel:Label Enabled="[bool]True" Height="[float]17.0667" Id="3130bc372f9e4f378e7a12a075410188" LabelOwner="[UIModel]e9ec9593200642fea46c847f2c95f085" Left="[float]133" Text="[string]Probe Attenuation" Top="[float]113" Visible="[bool]False" Width="[float]113.8333" />
+									<Text Height="[float]17.0667" Id="75dc85d37e4b49ecaa689cd572b94d9f" Left="[float]133" SizeMode="[TextModelSizeMode]Fixed" Text="[string]Probe Attenuation" TextWrapping="[TextWrapping]Wrap" Top="[float]114" Width="[float]113.8333">
+										<FontSetting FontFamily="Segoe UI" FontSize="9" Id="32716a550c584e45a15261107fc53c6f" />
+									</Text>
+									<core:ChannelRingSelector AdaptsToType="[bool]False" AllowUndefinedValueEntry="[bool]False" BaseName="[string]Configuration" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Configuration/CHANNEL 5 coupling" Enabled="[bool]True" Height="[float]25.6" Id="64aada47bcd344eebf9225230373d9a8" IsLabelBoundToChannel="[bool]False" Label="[UIModel]aa43f26c0d284329954eac6af9f670a6" Left="[float]12" PopulateEnumWithChannelInfo="[bool]False" Top="[float]192" Value="[int]0" ValueType="[Type]Int32" Width="[float]104.3472">
+										<lv:RingSelectorInfo DisplayValue="[string]DC" Id="8647cad39412465bbb04652a277e82b3" IsEnabled="[bool]True" Value="[int]0" ValueType="[Type]Int32" />
+										<lv:RingSelectorInfo DisplayValue="[string]AC" Id="9dc13a52642f42ecb97f278d1146e434" IsEnabled="[bool]True" Value="[int]1" ValueType="[Type]Int32" />
+									</core:ChannelRingSelector>
+									<panel:Label Enabled="[bool]True" Height="[float]17.0667" Id="aa43f26c0d284329954eac6af9f670a6" LabelOwner="[UIModel]64aada47bcd344eebf9225230373d9a8" Left="[float]12" Text="[string]Coupling" Top="[float]172" Visible="[bool]False" Width="[float]104.3472" />
+									<Text Height="[float]17.0667" Id="aa7f5cdfa9a4854ab35d2175c3efdc5" Left="[float]12" SizeMode="[TextModelSizeMode]Fixed" Text="[string]Coupling" TextWrapping="[TextWrapping]Wrap" Top="[float]173" Width="[float]104.3472">
+										<FontSetting FontFamily="Segoe UI" FontSize="9" Id="36ff9279b0584ff7b2f49e7ca304008e" />
+									</Text>
+									<core:ChannelRingSelector AdaptsToType="[bool]False" AllowUndefinedValueEntry="[bool]False" BaseName="[string]Configuration" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Configuration/CHANNEL 5 input impedance (ohm)" Height="[float]25.6" Id="84411d40dff349f3a32da69ff07e5f81" IsLabelBoundToChannel="[bool]False" Label="[UIModel]c5af04086c9e40a3ba98fb25f39648f6" Left="[float]133" PopulateEnumWithChannelInfo="[bool]False" Top="[float]192" Value="[double]1000000" ValueType="[Type]Double" Width="[float]113.8333">
+										<lv:RingSelectorInfo DisplayValue="[string]50 Ω" Id="bf785e11b1244437be3e16be056009a9" IsEnabled="[bool]True" Value="[double]50" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]1 MΩ" Id="9c98250f701145cbab1fbc5e776b7ba9" IsEnabled="[bool]True" Value="[double]1000000" ValueType="[Type]Double" />
+									</core:ChannelRingSelector>
+									<panel:Label Height="[float]17.0667" Id="c5af04086c9e40a3ba98fb25f39648f6" LabelOwner="[UIModel]84411d40dff349f3a32da69ff07e5f81" Left="[float]133" Text="[string]Input Impedance" Top="[float]172" Visible="[bool]False" Width="[float]113.8333" />
+									<Text Height="[float]17.0667" Id="f3b25057fa3041448caaafe30f70f92e" Left="[float]133" SizeMode="[TextModelSizeMode]Fixed" Text="[string]Input Impedance" TextWrapping="[TextWrapping]Wrap" Top="[float]173" Width="[float]113.8333">
+										<FontSetting FontFamily="Segoe UI" FontSize="9" Id="74bce416cba148929c249e9d46b6157a" />
+									</Text>
+								</Canvas>
+							</lv:TabItem>
+							<lv:TabItem Header="[string]Channel 6" Id="adb694cc36e749528fc1bd8be17c1738" Left="[float]0" Top="[float]0">
+								<Canvas Height="[float]252" Id="c9889b1d638c4d20819e4b2e150b1abb" Left="[float]65" Top="[float]5" Width="[float]278">
+									<core:ChannelStringControl BaseName="[string]Configuration" BorderBrush="[SMSolidColorBrush]#00ffffff" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Configuration/CHANNEL 6 label" Height="[float]38.4" HorizontalScrollBarVisibility="[ScrollBarVisibility]Hidden" Id="ffa2ee6f06774f22b11492c68b161ab1" IsLabelBoundToChannel="[bool]False" Label="[UIModel]ad887a4f7a5048eb9085cd15f8f0ff29" Left="[float]12" Text="[string]CHANNEL 6" Top="[float]3" VerticalScrollBarVisibility="[ScrollBarVisibility]Hidden" Width="[float]235.2556">
+										<FontSetting FontFamily="Segoe UI Semibold" FontSize="14" Id="c60a1b5c3734277964b03a827f26fae" />
+									</core:ChannelStringControl>
+									<panel:Label Height="[float]17.0667" Id="ad887a4f7a5048eb9085cd15f8f0ff29" LabelOwner="[UIModel]ffa2ee6f06774f22b11492c68b161ab1" Left="[float]12" Top="[float]-1" Visible="[bool]False" Width="[float]235.2556" />
+									<core:ChannelStringControl BaseName="[string]Configuration" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Configuration/CHANNEL 6 scope channel" Enabled="[bool]True" Height="[float]25.6" HorizontalScrollBarVisibility="[ScrollBarVisibility]Hidden" Id="ace37d82a19c4205ad464170fe45144b" IsLabelBoundToChannel="[bool]False" Label="[UIModel]f5135f535ef4461eaeda849a81fe2a01" Left="[float]12" Text="[string]6" Top="[float]69" VerticalScrollBarVisibility="[ScrollBarVisibility]Hidden" Width="[float]104.3472" />
+									<panel:Label Enabled="[bool]True" Height="[float]17.0667" Id="f5135f535ef4461eaeda849a81fe2a01" LabelOwner="[UIModel]ace37d82a19c4205ad464170fe45144b" Left="[float]12" Text="[string]Channel Reference" Top="[float]49" Visible="[bool]False" Width="[float]104.3472" />
+									<Text Height="[float]17.0667" Id="88e594c302324f09b7ec277b25f00b2d" Left="[float]12" SizeMode="[TextModelSizeMode]Fixed" Text="[string]Channel Reference" TextWrapping="[TextWrapping]Wrap" Top="[float]50" Width="[float]104.3472">
+										<FontSetting FontFamily="Segoe UI" FontSize="9" Id="508550208c634f85abe4a91311ad33ee" />
+									</Text>
+									<core:ChannelRingSelector AdaptsToType="[bool]False" AllowUndefinedValueEntry="[bool]False" BaseName="[string]Configuration" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Configuration/CHANNEL 6 volts per division (V per div)" Enabled="[bool]True" Height="[float]25.6" Id="1e00d218781047bab9a6ca773a0ecee4" IsLabelBoundToChannel="[bool]False" Label="[UIModel]e06d7a810d9943e28fa5624762af719a" Left="[float]133" PopulateEnumWithChannelInfo="[bool]False" Top="[float]69" Value="[double]0.5" ValueType="[Type]Double" Width="[float]113.8333">
+										<lv:RingSelectorInfo DisplayValue="[string]10 mV" Id="f4a0d691bfdb447bb3034171a87b1d14" IsEnabled="[bool]True" Value="[double]0.01" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]20 mV" Id="73580cb41f7946ba9463fdc559cc81aa" IsEnabled="[bool]True" Value="[double]0.02" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]50 mV" Id="84a1f8f68a6345618bcc20653a326aaa" IsEnabled="[bool]True" Value="[double]0.05" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]62.5 mV" Id="991f95c48764483f8a6be7894bd1d5e8" IsEnabled="[bool]True" Value="[double]0.0625" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]100 mV" Id="9afcc3991fe64cee9809c6b2a9e27fcf" IsEnabled="[bool]True" Value="[double]0.1" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]125 mV" Id="955c5e5cd7254fa19fcc8984f316df92" IsEnabled="[bool]True" Value="[double]0.125" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]200 mV" Id="2e356a1b94f1451c8f05db5fcd8aa90d" IsEnabled="[bool]True" Value="[double]0.2" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]250 mV" Id="769b1168a5e84035ab9162ea1247e76f" IsEnabled="[bool]True" Value="[double]0.25" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]500 mV" Id="873932e0a9674af6817d6fb53cb8c9c7" IsEnabled="[bool]True" Value="[double]0.5" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]625 mV" Id="c8465dcbef2645bf8999fd538f3fcbe6" IsEnabled="[bool]True" Value="[double]0.625" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]1 V" Id="3d0b962b9e3b44a1aac65445343fc072" IsEnabled="[bool]True" Value="[double]1" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]1.25 V" Id="d6e7af2c17e4459ca02711e687d1e91c" IsEnabled="[bool]True" Value="[double]1.25" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]2 V" Id="fdc798be39ab481aaa43173d9e277ab4" IsEnabled="[bool]True" Value="[double]2" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]2.5 V" Id="64bcfe8324a143a88dd9df7c01c86d16" IsEnabled="[bool]True" Value="[double]2.5" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]5 V" Id="5bd5419661114dfbbadff7c26448cc3d" IsEnabled="[bool]True" Value="[double]5" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]6.25 V" Id="f6c64918ba9b406b93fafcddf6df23a2" IsEnabled="[bool]True" Value="[double]6.25" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]10 V" Id="a2f5bf774413465ab885b0ed03561f8e" IsEnabled="[bool]True" Value="[double]10" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]12.5 V" Id="6cf0c5c7a8994f858ca1301c0122500f" IsEnabled="[bool]True" Value="[double]12.5" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]20 V" Id="ba3c4cc9a39441568492b38efbc5a916" IsEnabled="[bool]True" Value="[double]20" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]25 V" Id="943f916b0ffd469dbbb1f1c7ba8dfb1c" IsEnabled="[bool]True" Value="[double]25" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]50 V" Id="4d286829ca44585a5a3c3c4d761b241" IsEnabled="[bool]True" Value="[double]50" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]62.5 V" Id="82a367949f7d4fa485b2fd2f09437c08" IsEnabled="[bool]True" Value="[double]62.5" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]100 V" Id="18cd32ea8c7d400d85d2217f652f5941" IsEnabled="[bool]True" Value="[double]100" ValueType="[Type]Double" />
+									</core:ChannelRingSelector>
+									<panel:Label Enabled="[bool]True" Height="[float]17.0667" Id="e06d7a810d9943e28fa5624762af719a" LabelOwner="[UIModel]1e00d218781047bab9a6ca773a0ecee4" Left="[float]133" Text="[string]Volts/Division (V)" Top="[float]49" Visible="[bool]False" Width="[float]113.8333" />
+									<Text Height="[float]17.0667" Id="5cc1f7cfaee74c51803b04c490e0390e" Left="[float]133" SizeMode="[TextModelSizeMode]Fixed" Text="[string]Volts/Division (V)" TextWrapping="[TextWrapping]Wrap" Top="[float]50" Width="[float]113.8333">
+										<FontSetting FontFamily="Segoe UI" FontSize="9" Id="e5d9355f796445df809edd2050516920" />
+									</Text>
+									<core:ChannelRingSelector AdaptsToType="[bool]False" AllowUndefinedValueEntry="[bool]False" BaseName="[string]Configuration" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Configuration/CHANNEL 6 display lane" Enabled="[bool]True" Height="[float]25.6" Id="a39d4688ddca446dab1e47c840f8d534" IsLabelBoundToChannel="[bool]False" Label="[UIModel]f7855b429240402caa1ec6ba7912f3e9" Left="[float]12" PopulateEnumWithChannelInfo="[bool]False" Top="[float]133" Value="[int]0" ValueType="[Type]Int32" Width="[float]104.3472">
+										<lv:RingSelectorInfo DisplayValue="[string]Automatic" Id="8f2fa07350054304b1bbbb72be733a76" IsEnabled="[bool]True" Value="[int]0" ValueType="[Type]Int32" />
+										<lv:RingSelectorInfo DisplayValue="[string]1" Id="50db5616f16f4c63b617266d5078183f" IsEnabled="[bool]True" Value="[int]1" ValueType="[Type]Int32" />
+										<lv:RingSelectorInfo DisplayValue="[string]2" Id="a5fd394ed2fa4dfbba33025ad566632a" IsEnabled="[bool]True" Value="[int]2" ValueType="[Type]Int32" />
+										<lv:RingSelectorInfo DisplayValue="[string]3" Id="93b818f62e9a43b7a7e3a800590dfcb3" IsEnabled="[bool]True" Value="[int]3" ValueType="[Type]Int32" />
+										<lv:RingSelectorInfo DisplayValue="[string]4" Id="7bb322c8e57a4488a63540289d66bc4f" IsEnabled="[bool]True" Value="[int]4" ValueType="[Type]Int32" />
+										<lv:RingSelectorInfo DisplayValue="[string]5" Id="85b20aab948e4ef4bd5f51ffd10ccb64" IsEnabled="[bool]True" Value="[int]5" ValueType="[Type]Int32" />
+										<lv:RingSelectorInfo DisplayValue="[string]6" Id="caca5633c4ef46b08e860f18d99d1bef" IsEnabled="[bool]True" Value="[int]6" ValueType="[Type]Int32" />
+										<lv:RingSelectorInfo DisplayValue="[string]7" Id="650850b218be4506b1219fa10ef6dc84" IsEnabled="[bool]True" Value="[int]7" ValueType="[Type]Int32" />
+										<lv:RingSelectorInfo DisplayValue="[string]8" Id="abc0c896b0eb4dd7bba17f0d0eb1ba25" IsEnabled="[bool]True" Value="[int]8" ValueType="[Type]Int32" />
+									</core:ChannelRingSelector>
+									<panel:Label Enabled="[bool]True" Height="[float]17.0667" Id="f7855b429240402caa1ec6ba7912f3e9" LabelOwner="[UIModel]a39d4688ddca446dab1e47c840f8d534" Left="[float]12" Text="[string]Display Lane" Top="[float]113" Visible="[bool]False" Width="[float]104.3472" />
+									<Text Height="[float]17.0667" Id="9335e10ff44c438ca841bf81cdf03147" Left="[float]12" SizeMode="[TextModelSizeMode]Fixed" Text="[string]Display Lane" TextWrapping="[TextWrapping]Wrap" Top="[float]114" Width="[float]104.3472">
+										<FontSetting FontFamily="Segoe UI" FontSize="9" Id="8f0ec0b9a60475988f30df599463383" />
+									</Text>
+									<core:ChannelRingSelector AdaptsToType="[bool]False" AllowUndefinedValueEntry="[bool]False" BaseName="[string]Configuration" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Configuration/CHANNEL 6 probe attenuation" Enabled="[bool]True" Height="[float]25.6" Id="86dc796d5b3e423c949a70fd660203fc" IsLabelBoundToChannel="[bool]False" Label="[UIModel]3ffde7c826d04fc38c2d2e1019421861" Left="[float]133" PopulateEnumWithChannelInfo="[bool]False" Top="[float]133" Value="[double]10" ValueType="[Type]Double" Width="[float]113.8333">
+										<lv:RingSelectorInfo DisplayValue="[string]1 X" Id="7e159ddc890d4557b544dbac664e2866" IsEnabled="[bool]True" Value="[double]1" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]10 X" Id="342ba0f0446a4dcfa811e8dd3183985d" IsEnabled="[bool]True" Value="[double]10" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]25 X" Id="13205d9d966346939ef71e3d5d011ddc" IsEnabled="[bool]True" Value="[double]25" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]100 X" Id="7423894e522a49c2ae7b540229717fbf" IsEnabled="[bool]True" Value="[double]100" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]1,000 X" Id="44c5ca7f3ae14cd48264324cad9b3c4d" IsEnabled="[bool]True" Value="[double]1000" ValueType="[Type]Double" />
+									</core:ChannelRingSelector>
+									<panel:Label Enabled="[bool]True" Height="[float]17.0667" Id="3ffde7c826d04fc38c2d2e1019421861" LabelOwner="[UIModel]86dc796d5b3e423c949a70fd660203fc" Left="[float]133" Text="[string]Probe Attenuation" Top="[float]113" Visible="[bool]False" Width="[float]113.8333" />
+									<Text Height="[float]17.0667" Id="38492d05ceb94c28b6e8f1ed21ecdb39" Left="[float]133" SizeMode="[TextModelSizeMode]Fixed" Text="[string]Probe Attenuation" TextWrapping="[TextWrapping]Wrap" Top="[float]114" Width="[float]113.8333">
+										<FontSetting FontFamily="Segoe UI" FontSize="9" Id="afc6db93e61a4baea9f8d08baae20c8b" />
+									</Text>
+									<core:ChannelRingSelector AdaptsToType="[bool]False" AllowUndefinedValueEntry="[bool]False" BaseName="[string]Configuration" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Configuration/CHANNEL 6 coupling" Enabled="[bool]True" Height="[float]25.6" Id="b5109594fd324c2eb7b3a901f45df484" IsLabelBoundToChannel="[bool]False" Label="[UIModel]25c2ded2453746e0ad1192c64fd6cfee" Left="[float]12" PopulateEnumWithChannelInfo="[bool]False" Top="[float]192" Value="[int]0" ValueType="[Type]Int32" Width="[float]104.3472">
+										<lv:RingSelectorInfo DisplayValue="[string]DC" Id="6f67b580e84445a1b32be71aa2c18787" IsEnabled="[bool]True" Value="[int]0" ValueType="[Type]Int32" />
+										<lv:RingSelectorInfo DisplayValue="[string]AC" Id="4a17aa0bb8f641efb10566c27557cd68" IsEnabled="[bool]True" Value="[int]1" ValueType="[Type]Int32" />
+									</core:ChannelRingSelector>
+									<panel:Label Enabled="[bool]True" Height="[float]17.0667" Id="25c2ded2453746e0ad1192c64fd6cfee" LabelOwner="[UIModel]b5109594fd324c2eb7b3a901f45df484" Left="[float]12" Text="[string]Coupling" Top="[float]172" Visible="[bool]False" Width="[float]104.3472" />
+									<Text Height="[float]17.0667" Id="716751c44f1f45f48d881d712f85b02c" Left="[float]12" SizeMode="[TextModelSizeMode]Fixed" Text="[string]Coupling" TextWrapping="[TextWrapping]Wrap" Top="[float]173" Width="[float]104.3472">
+										<FontSetting FontFamily="Segoe UI" FontSize="9" Id="c1d6d1ffa6134cd28fca4f23b27a1ddb" />
+									</Text>
+									<core:ChannelRingSelector AdaptsToType="[bool]False" AllowUndefinedValueEntry="[bool]False" BaseName="[string]Configuration" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Configuration/CHANNEL 6 input impedance (ohm)" Height="[float]25.6" Id="8488fa84bd9446329766c51f4469d435" IsLabelBoundToChannel="[bool]False" Label="[UIModel]526bf5b403ac4a99aa9148ba3de21170" Left="[float]133" PopulateEnumWithChannelInfo="[bool]False" Top="[float]192" Value="[double]1000000" ValueType="[Type]Double" Width="[float]113.8333">
+										<lv:RingSelectorInfo DisplayValue="[string]50 Ω" Id="b20a4768a4dc4bc79d1703efc3fde2ae" IsEnabled="[bool]True" Value="[double]50" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]1 MΩ" Id="9c6b6431df534d0085c87a99ed482a16" IsEnabled="[bool]True" Value="[double]1000000" ValueType="[Type]Double" />
+									</core:ChannelRingSelector>
+									<panel:Label Height="[float]17.0667" Id="526bf5b403ac4a99aa9148ba3de21170" LabelOwner="[UIModel]8488fa84bd9446329766c51f4469d435" Left="[float]133" Text="[string]Input Impedance" Top="[float]172" Visible="[bool]False" Width="[float]113.8333" />
+									<Text Height="[float]17.0667" Id="fc68d763bd504985939ba8e949e8d252" Left="[float]133" SizeMode="[TextModelSizeMode]Fixed" Text="[string]Input Impedance" TextWrapping="[TextWrapping]Wrap" Top="[float]173" Width="[float]113.8333">
+										<FontSetting FontFamily="Segoe UI" FontSize="9" Id="60d988babe95453bb202c9275050977a" />
+									</Text>
+								</Canvas>
+							</lv:TabItem>
+							<lv:TabItem Header="[string]Channel 7" Id="cf845b9d12f141519248d6e617af082c" Left="[float]0" Top="[float]0">
+								<Canvas Height="[float]252" Id="573a9b89f4b647ffbb86da7b989eceea" Left="[float]65" Top="[float]5" Width="[float]278">
+									<core:ChannelStringControl BaseName="[string]Configuration" BorderBrush="[SMSolidColorBrush]#00ffffff" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Configuration/CHANNEL 7 label" Height="[float]38.4" HorizontalScrollBarVisibility="[ScrollBarVisibility]Hidden" Id="27269179135849faacfbe377b0013610" IsLabelBoundToChannel="[bool]False" Label="[UIModel]d006e4ee03ae42c3a25d73f539c5208f" Left="[float]12" Text="[string]CHANNEL 7" Top="[float]3" VerticalScrollBarVisibility="[ScrollBarVisibility]Hidden" Width="[float]235.2556">
+										<FontSetting FontFamily="Segoe UI Semibold" FontSize="14" Id="73356882b4ac402aa0b870674910df9b" />
+									</core:ChannelStringControl>
+									<panel:Label Height="[float]17.0667" Id="d006e4ee03ae42c3a25d73f539c5208f" LabelOwner="[UIModel]27269179135849faacfbe377b0013610" Left="[float]12" Top="[float]-1" Visible="[bool]False" Width="[float]235.2556" />
+									<core:ChannelStringControl BaseName="[string]Configuration" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Configuration/CHANNEL 7 scope channel" Enabled="[bool]True" Height="[float]25.6" HorizontalScrollBarVisibility="[ScrollBarVisibility]Hidden" Id="c67553fc931246d182792b2c094d4861" IsLabelBoundToChannel="[bool]False" Label="[UIModel]e7882d70ccba4632980fa3088028acfd" Left="[float]12" Text="[string]7" Top="[float]69" VerticalScrollBarVisibility="[ScrollBarVisibility]Hidden" Width="[float]104.3472" />
+									<panel:Label Enabled="[bool]True" Height="[float]17.0667" Id="e7882d70ccba4632980fa3088028acfd" LabelOwner="[UIModel]c67553fc931246d182792b2c094d4861" Left="[float]12" Text="[string]Channel Reference" Top="[float]49" Visible="[bool]False" Width="[float]104.3472" />
+									<Text Height="[float]17.0667" Id="25e6c830261a41408a2ae2f816e76adf" Left="[float]12" SizeMode="[TextModelSizeMode]Fixed" Text="[string]Channel Reference" TextWrapping="[TextWrapping]Wrap" Top="[float]50" Width="[float]104.3472">
+										<FontSetting FontFamily="Segoe UI" FontSize="9" Id="459d6f38e2a0483a836fe49c3e879fe7" />
+									</Text>
+									<core:ChannelRingSelector AdaptsToType="[bool]False" AllowUndefinedValueEntry="[bool]False" BaseName="[string]Configuration" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Configuration/CHANNEL 7 volts per division (V per div)" Enabled="[bool]True" Height="[float]25.6" Id="34906ee888c8455fb003ea3784caccc9" IsLabelBoundToChannel="[bool]False" Label="[UIModel]58d47206b763488f8f9c8d07fdd2c46b" Left="[float]133" PopulateEnumWithChannelInfo="[bool]False" Top="[float]69" Value="[double]0.5" ValueType="[Type]Double" Width="[float]113.8333">
+										<lv:RingSelectorInfo DisplayValue="[string]10 mV" Id="ad6faa59e1b34329a41a5dcb97a5becf" IsEnabled="[bool]True" Value="[double]0.01" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]20 mV" Id="8dd1cb3592a34ea2a0682c0e400705f8" IsEnabled="[bool]True" Value="[double]0.02" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]50 mV" Id="7365d78c063e47c18eaacb36fef8c5fa" IsEnabled="[bool]True" Value="[double]0.05" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]62.5 mV" Id="1938808d497a4508ac7e6541708ccaab" IsEnabled="[bool]True" Value="[double]0.0625" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]100 mV" Id="c02fcea1d30249a783086fda51bda699" IsEnabled="[bool]True" Value="[double]0.1" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]125 mV" Id="4e6b4fa5f156465e88852e9e83f5af81" IsEnabled="[bool]True" Value="[double]0.125" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]200 mV" Id="59ed5bffb83e4dad9cb9626179e97e62" IsEnabled="[bool]True" Value="[double]0.2" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]250 mV" Id="d165e1e58da4428b95470fb1c38f63df" IsEnabled="[bool]True" Value="[double]0.25" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]500 mV" Id="b7448eed17cd438d86789ff66a2542d0" IsEnabled="[bool]True" Value="[double]0.5" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]625 mV" Id="827ab98fd5e04d1ab3ce8a3fa8c698bd" IsEnabled="[bool]True" Value="[double]0.625" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]1 V" Id="3ab9bc204bf74dad9bd76fd13c174350" IsEnabled="[bool]True" Value="[double]1" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]1.25 V" Id="a911732f53854699bc61c5b166806508" IsEnabled="[bool]True" Value="[double]1.25" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]2 V" Id="7070e0deebd04aa6ae6257d4bcaef5d0" IsEnabled="[bool]True" Value="[double]2" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]2.5 V" Id="487becfe4edc493385b8347caaa401e3" IsEnabled="[bool]True" Value="[double]2.5" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]5 V" Id="f2c9cfd65624ec7937caa081df7863d" IsEnabled="[bool]True" Value="[double]5" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]6.25 V" Id="1a7f2be8530f46928561c3635c76026f" IsEnabled="[bool]True" Value="[double]6.25" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]10 V" Id="64a2305ef7204c829f8013d5a19799cd" IsEnabled="[bool]True" Value="[double]10" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]12.5 V" Id="790039a7afc8480fb58d27981615fe9e" IsEnabled="[bool]True" Value="[double]12.5" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]20 V" Id="e854cba686704165a90c3e0c501a4e26" IsEnabled="[bool]True" Value="[double]20" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]25 V" Id="c6e0ea6981404fae8d111798117c664c" IsEnabled="[bool]True" Value="[double]25" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]50 V" Id="fbb286da158d4c1498e588e10ec0c827" IsEnabled="[bool]True" Value="[double]50" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]62.5 V" Id="e443f250c61a4cc9af118a7e7ea0af06" IsEnabled="[bool]True" Value="[double]62.5" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]100 V" Id="ac6b297f747349a29cb455b13c753b0e" IsEnabled="[bool]True" Value="[double]100" ValueType="[Type]Double" />
+									</core:ChannelRingSelector>
+									<panel:Label Enabled="[bool]True" Height="[float]17.0667" Id="58d47206b763488f8f9c8d07fdd2c46b" LabelOwner="[UIModel]34906ee888c8455fb003ea3784caccc9" Left="[float]133" Text="[string]Volts/Division (V)" Top="[float]49" Visible="[bool]False" Width="[float]113.8333" />
+									<Text Height="[float]17.0667" Id="23c6db5f9e1642c0b85d25614a66fb98" Left="[float]133" SizeMode="[TextModelSizeMode]Fixed" Text="[string]Volts/Division (V)" TextWrapping="[TextWrapping]Wrap" Top="[float]50" Width="[float]113.8333">
+										<FontSetting FontFamily="Segoe UI" FontSize="9" Id="6aeed6d72f74195af762152a0a255b9" />
+									</Text>
+									<core:ChannelRingSelector AdaptsToType="[bool]False" AllowUndefinedValueEntry="[bool]False" BaseName="[string]Configuration" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Configuration/CHANNEL 7 display lane" Enabled="[bool]True" Height="[float]25.6" Id="a9b6449dfc84b67ac8e4a3b7fc346bd" IsLabelBoundToChannel="[bool]False" Label="[UIModel]26745b52ab047daad847b6490035e26" Left="[float]12" PopulateEnumWithChannelInfo="[bool]False" Top="[float]133" Value="[int]0" ValueType="[Type]Int32" Width="[float]104.3472">
+										<lv:RingSelectorInfo DisplayValue="[string]Automatic" Id="bfff99af38bd4e3da7c0b8b6d0cb9ec1" IsEnabled="[bool]True" Value="[int]0" ValueType="[Type]Int32" />
+										<lv:RingSelectorInfo DisplayValue="[string]1" Id="8aff7361da1247029c5e7f2450dccf2e" IsEnabled="[bool]True" Value="[int]1" ValueType="[Type]Int32" />
+										<lv:RingSelectorInfo DisplayValue="[string]2" Id="2b720ca6ce684d51a9f94ed31167de8b" IsEnabled="[bool]True" Value="[int]2" ValueType="[Type]Int32" />
+										<lv:RingSelectorInfo DisplayValue="[string]3" Id="fbe656c0c4e94d42801c5f88930821a5" IsEnabled="[bool]True" Value="[int]3" ValueType="[Type]Int32" />
+										<lv:RingSelectorInfo DisplayValue="[string]4" Id="c64547c0240b47aca31135556ddbcc45" IsEnabled="[bool]True" Value="[int]4" ValueType="[Type]Int32" />
+										<lv:RingSelectorInfo DisplayValue="[string]5" Id="416407e90da34effb695b93352900a9e" IsEnabled="[bool]True" Value="[int]5" ValueType="[Type]Int32" />
+										<lv:RingSelectorInfo DisplayValue="[string]6" Id="29a974f7c32a405fbb0e2e1d64f6c0fb" IsEnabled="[bool]True" Value="[int]6" ValueType="[Type]Int32" />
+										<lv:RingSelectorInfo DisplayValue="[string]7" Id="dffed9e2414348b0af261400eff7e1d7" IsEnabled="[bool]True" Value="[int]7" ValueType="[Type]Int32" />
+										<lv:RingSelectorInfo DisplayValue="[string]8" Id="45b5e4b6756b41bbaf56ce6976f03227" IsEnabled="[bool]True" Value="[int]8" ValueType="[Type]Int32" />
+									</core:ChannelRingSelector>
+									<panel:Label Enabled="[bool]True" Height="[float]17.0667" Id="26745b52ab047daad847b6490035e26" LabelOwner="[UIModel]a9b6449dfc84b67ac8e4a3b7fc346bd" Left="[float]12" Text="[string]Display Lane" Top="[float]113" Visible="[bool]False" Width="[float]104.3472" />
+									<Text Height="[float]17.0667" Id="f11a56fefed541b49d6b85de630152fa" Left="[float]12" SizeMode="[TextModelSizeMode]Fixed" Text="[string]Display Lane" TextWrapping="[TextWrapping]Wrap" Top="[float]114" Width="[float]104.3472">
+										<FontSetting FontFamily="Segoe UI" FontSize="9" Id="670c9ef09a1946c484003f58f9fc6f77" />
+									</Text>
+									<core:ChannelRingSelector AdaptsToType="[bool]False" AllowUndefinedValueEntry="[bool]False" BaseName="[string]Configuration" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Configuration/CHANNEL 7 probe attenuation" Enabled="[bool]True" Height="[float]25.6" Id="3f91c8d4687c4176ab07b7bb55162ca5" IsLabelBoundToChannel="[bool]False" Label="[UIModel]68d3606e51c346e6945aee2ce64d262e" Left="[float]133" PopulateEnumWithChannelInfo="[bool]False" Top="[float]133" Value="[double]10" ValueType="[Type]Double" Width="[float]113.8333">
+										<lv:RingSelectorInfo DisplayValue="[string]1 X" Id="5628fecd6a624bdb89db185c58f47ff8" IsEnabled="[bool]True" Value="[double]1" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]10 X" Id="a2dd1b729ca541f8847d21f1d0ee45a8" IsEnabled="[bool]True" Value="[double]10" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]25 X" Id="b0f4dad5c1df496ab983b1d7b27246b8" IsEnabled="[bool]True" Value="[double]25" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]100 X" Id="dc7b0669f9b442b7acb7fe850dd4a363" IsEnabled="[bool]True" Value="[double]100" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]1,000 X" Id="2d83dc0fff9742418a895722ad23f42f" IsEnabled="[bool]True" Value="[double]1000" ValueType="[Type]Double" />
+									</core:ChannelRingSelector>
+									<panel:Label Enabled="[bool]True" Height="[float]17.0667" Id="68d3606e51c346e6945aee2ce64d262e" LabelOwner="[UIModel]3f91c8d4687c4176ab07b7bb55162ca5" Left="[float]133" Text="[string]Probe Attenuation" Top="[float]113" Visible="[bool]False" Width="[float]113.8333" />
+									<Text Height="[float]17.0667" Id="867ca126eebd412b8326d3103625ec40" Left="[float]133" SizeMode="[TextModelSizeMode]Fixed" Text="[string]Probe Attenuation" TextWrapping="[TextWrapping]Wrap" Top="[float]114" Width="[float]113.8333">
+										<FontSetting FontFamily="Segoe UI" FontSize="9" Id="2f420fa515d14c60b9cc66e7ed50abfa" />
+									</Text>
+									<core:ChannelRingSelector AdaptsToType="[bool]False" AllowUndefinedValueEntry="[bool]False" BaseName="[string]Configuration" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Configuration/CHANNEL 7 coupling" Enabled="[bool]True" Height="[float]25.6" Id="f255c72396804efeba33fdcfc78b156b" IsLabelBoundToChannel="[bool]False" Label="[UIModel]f4031693716547bcb2de011425660229" Left="[float]12" PopulateEnumWithChannelInfo="[bool]False" Top="[float]192" Value="[int]0" ValueType="[Type]Int32" Width="[float]104.3472">
+										<lv:RingSelectorInfo DisplayValue="[string]DC" Id="e2f21accff744c26b8e6b30ea1abf490" IsEnabled="[bool]True" Value="[int]0" ValueType="[Type]Int32" />
+										<lv:RingSelectorInfo DisplayValue="[string]AC" Id="3e7a3aeb11a7421292cdead3638199c8" IsEnabled="[bool]True" Value="[int]1" ValueType="[Type]Int32" />
+									</core:ChannelRingSelector>
+									<panel:Label Enabled="[bool]True" Height="[float]17.0667" Id="f4031693716547bcb2de011425660229" LabelOwner="[UIModel]f255c72396804efeba33fdcfc78b156b" Left="[float]12" Text="[string]Coupling" Top="[float]172" Visible="[bool]False" Width="[float]104.3472" />
+									<Text Height="[float]17.0667" Id="d428ef638f2241778ccfa641ca79687b" Left="[float]12" SizeMode="[TextModelSizeMode]Fixed" Text="[string]Coupling" TextWrapping="[TextWrapping]Wrap" Top="[float]173" Width="[float]104.3472">
+										<FontSetting FontFamily="Segoe UI" FontSize="9" Id="eeebd4b5f8594e5aa0520b452ce387f4" />
+									</Text>
+									<core:ChannelRingSelector AdaptsToType="[bool]False" AllowUndefinedValueEntry="[bool]False" BaseName="[string]Configuration" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Configuration/CHANNEL 7 input impedance (ohm)" Height="[float]25.6" Id="d617ba976cd947d1ab5e8824343ce636" IsLabelBoundToChannel="[bool]False" Label="[UIModel]8b4bdd113ee54641bc4b946ed7faffb8" Left="[float]133" PopulateEnumWithChannelInfo="[bool]False" Top="[float]192" Value="[double]1000000" ValueType="[Type]Double" Width="[float]113.8333">
+										<lv:RingSelectorInfo DisplayValue="[string]50 Ω" Id="bbcbea17ae144307a90069935e350d0c" IsEnabled="[bool]True" Value="[double]50" ValueType="[Type]Double" />
+										<lv:RingSelectorInfo DisplayValue="[string]1 MΩ" Id="eec8bdbba3394decb307c7bb18631500" IsEnabled="[bool]True" Value="[double]1000000" ValueType="[Type]Double" />
+									</core:ChannelRingSelector>
+									<panel:Label Height="[float]17.0667" Id="8b4bdd113ee54641bc4b946ed7faffb8" LabelOwner="[UIModel]d617ba976cd947d1ab5e8824343ce636" Left="[float]133" Text="[string]Input Impedance" Top="[float]172" Visible="[bool]False" Width="[float]113.8333" />
+									<Text Height="[float]17.0667" Id="f3df5575b34e45d6b656490265dab432" Left="[float]133" SizeMode="[TextModelSizeMode]Fixed" Text="[string]Input Impedance" TextWrapping="[TextWrapping]Wrap" Top="[float]173" Width="[float]113.8333">
+										<FontSetting FontFamily="Segoe UI" FontSize="9" Id="4f88206c632d4cb391f87022fd738e84" />
+									</Text>
+								</Canvas>
+							</lv:TabItem>
+						</lv:TabControl>
+						<panel:Label Height="[float]0" Id="e07d55b459774cdea0dc5cf49f2ad756" LabelOwner="[UIModel]83723938d7894ef0b9f5830d3612168b" Left="[float]14" Text="[string]Channel settings" Top="[float]407" Visible="[bool]False" Width="[float]0" />
+						<Text Height="[float]19.2" Id="8cd479e374bd4fa4af956955d092b809" Left="[float]13.2806" SizeMode="[TextModelSizeMode]Fixed" Text="[string]Trigger" TextWrapping="[TextWrapping]Wrap" Top="[float]247.4667" Width="[float]265.6111">
+							<FontSetting FontFamily="Segoe UI" FontSize="11" Id="557a1b060ffd4029a180b8a8807772aa" />
+						</Text>
+						<core:ChannelNumericText AdaptsToType="[bool]True" BaseName="[string]Numeric" ButtonsVisibility="[SMVisibility]Collapsed" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Configuration/Nominal output voltage (V)" Height="[float]25.6" Id="4e9528ba29df499fba73c8b8034332dc" IsLabelBoundToChannel="[bool]False" Label="[UIModel]24c7b4ce1de14028835c93c8a43d8316" Left="[float]13.2806" TabIndex="[int]19" Top="[float]78.9333" UnitAnnotation="[string]" Value="[double]0.88" ValueFormatter="[string]LV:G5" ValueType="[Type]Double" Width="[float]165.0583" />
+						<panel:Label Height="[float]16" Id="24c7b4ce1de14028835c93c8a43d8316" LabelOwner="[UIModel]4e9528ba29df499fba73c8b8034332dc" Left="[float]14" Text="[string]Nominal Output Voltage (V)" Top="[float]59" Width="[float]148" />
+						<core:ChannelNumericText AdaptsToType="[bool]True" BaseName="[string]Numeric" ButtonsVisibility="[SMVisibility]Collapsed" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Configuration/Vout low threshold (percent)" Height="[float]25.6" Id="ac7e8408807f4393a87ba57ccf249f1d" IsLabelBoundToChannel="[bool]False" Label="[UIModel]847c0920b3274145abd53c72a28af619" Left="[float]13.2806" TabIndex="[int]19" Top="[float]132.2667" UnitAnnotation="[string]" Value="[double]0" ValueFormatter="[string]LV:G5" ValueType="[Type]Double" Width="[float]165.0583" />
+						<panel:Label Height="[float]16" Id="847c0920b3274145abd53c72a28af619" LabelOwner="[UIModel]ac7e8408807f4393a87ba57ccf249f1d" Left="[float]14" Text="[string]Low Threshold (%)" Top="[float]113" Width="[float]98" />
+						<core:ChannelNumericText AdaptsToType="[bool]True" BaseName="[string]Numeric" ButtonsVisibility="[SMVisibility]Collapsed" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Configuration/Vout high threshold (percent)" Height="[float]25.6" Id="63f2ff5a52f421cab7dc18706590688" IsLabelBoundToChannel="[bool]False" Label="[UIModel]38bff11f92704fde98ef9018dc990508" Left="[float]195.4139" TabIndex="[int]20" Top="[float]132.2667" UnitAnnotation="[string]" Value="[double]100" ValueFormatter="[string]LV:G5" ValueType="[Type]Double" Width="[float]165.0583" />
+						<panel:Label Height="[float]16" Id="38bff11f92704fde98ef9018dc990508" LabelOwner="[UIModel]63f2ff5a52f421cab7dc18706590688" Left="[float]196" Text="[string]High Threshold (%)" Top="[float]113" Width="[float]102" />
+					</Canvas>
+				</lv:TabItem>
+			</lv:TabControl>
+			<panel:Label Height="[float]0" Id="2bea9a7988db45ff9676638e7c42ca14" LabelOwner="[UIModel]d99f27a9dc124d7ba390330dc492b530" Left="[float]1192" Text="[string]Tab" Top="[float]0" Visible="[bool]False" Width="[float]0" />
+			<Line ArrowLocation="[ArrowLocation]None" Data="[PathGeometry]M 0,0 L 184,0 L 184,209 L 0,209 Z" Height="[float]222.9333" Id="111c306ee40843d28547b8dfe1d1bf6a" Left="[float]984.375" Stroke="[SMSolidColorBrush]#ffc8c8c8" StrokeThickness="[float]1" Top="[float]92.0667" Width="[float]174.5444" />
+			<Line ArrowLocation="[ArrowLocation]None" Data="[PathGeometry]M 0,0 L 16,0" Height="[float]0" Id="57154a5b10c0476cb7ac6d6769b7859d" Left="[float]990.0667" Stroke="[SMSolidColorBrush]#ffe07800" StrokeThickness="[float]3" Top="[float]107" Width="[float]15.1778" />
+			<core:ChannelStringControl AcceptsReturn="[bool]False" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Output/Channel 0 display name" Height="[float]25.6" HorizontalScrollBarVisibility="[ScrollBarVisibility]Hidden" Id="9bbe4e99b8ff4cc6977f4f0ddbd0add4" IsLabelBoundToChannel="[bool]False" IsReadOnly="[bool]True" Label="[UIModel]2e4c97472d304e5fa8219f410fa10963" Left="[float]1011" Text="[string]VOUT" Top="[float]95" VerticalScrollBarVisibility="[ScrollBarVisibility]Hidden" Width="[float]144.1889" />
+			<panel:Label Height="[float]0" Id="2e4c97472d304e5fa8219f410fa10963" LabelOwner="[UIModel]9bbe4e99b8ff4cc6977f4f0ddbd0add4" Left="[float]1011" Text="[string]Channel 0 display name" Top="[float]75" Visible="[bool]False" Width="[float]0" />
+			<Line ArrowLocation="[ArrowLocation]None" Data="[PathGeometry]M 0,0 L 16,0" Height="[float]0" Id="310718376b3e4b8fb8b230b0c002c762" Left="[float]990.0667" Stroke="[SMSolidColorBrush]#ff1565c0" StrokeThickness="[float]3" Top="[float]134.7333" Width="[float]15.1778" />
+			<core:ChannelStringControl AcceptsReturn="[bool]False" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Output/Channel 1 display name" Height="[float]25.6" HorizontalScrollBarVisibility="[ScrollBarVisibility]Hidden" Id="ef3bfec8b5c04cfcaa792fc2c49acdc6" IsLabelBoundToChannel="[bool]False" IsReadOnly="[bool]True" Label="[UIModel]abd562c4d7e740b49e0aa6387e893b37" Left="[float]1011" Text="[string]PWM" Top="[float]122" VerticalScrollBarVisibility="[ScrollBarVisibility]Hidden" Width="[float]144.1889" />
+			<panel:Label Height="[float]0" Id="abd562c4d7e740b49e0aa6387e893b37" LabelOwner="[UIModel]ef3bfec8b5c04cfcaa792fc2c49acdc6" Left="[float]1011" Text="[string]Channel 1 display name" Top="[float]102" Visible="[bool]False" Width="[float]0" />
+			<Line ArrowLocation="[ArrowLocation]None" Data="[PathGeometry]M 0,0 L 16,0" Height="[float]0" Id="a65996ae6ebc49dcb9ac502146c067b5" Left="[float]990.0667" Stroke="[SMSolidColorBrush]#ff9c2aa0" StrokeThickness="[float]3" Top="[float]162.4667" Width="[float]15.1778" />
+			<core:ChannelStringControl AcceptsReturn="[bool]False" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Output/Channel 2 display name" Height="[float]25.6" HorizontalScrollBarVisibility="[ScrollBarVisibility]Hidden" Id="7a81a2b9a0e349b1a74c1c0e880e3f59" IsLabelBoundToChannel="[bool]False" IsReadOnly="[bool]True" Label="[UIModel]a675fae36f8f49c6855a2081b77b67a8" Left="[float]1011" Text="[string]ENABLE" Top="[float]150" VerticalScrollBarVisibility="[ScrollBarVisibility]Hidden" Width="[float]144.1889" />
+			<panel:Label Height="[float]0" Id="a675fae36f8f49c6855a2081b77b67a8" LabelOwner="[UIModel]7a81a2b9a0e349b1a74c1c0e880e3f59" Left="[float]1011" Text="[string]Channel 2 display name" Top="[float]130" Visible="[bool]False" Width="[float]0" />
+			<Line ArrowLocation="[ArrowLocation]None" Data="[PathGeometry]M 0,0 L 16,0" Height="[float]0" Id="c0288dcb915947758a15c6c89adc445d" Left="[float]990.0667" Stroke="[SMSolidColorBrush]#ff007a53" StrokeThickness="[float]3" Top="[float]190.2" Width="[float]15.1778" />
+			<core:ChannelStringControl AcceptsReturn="[bool]False" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Output/Channel 3 display name" Height="[float]25.6" HorizontalScrollBarVisibility="[ScrollBarVisibility]Hidden" Id="467dee5abe74477d9a74205a86931988" IsLabelBoundToChannel="[bool]False" IsReadOnly="[bool]True" Label="[UIModel]b9b22856bf184b07852298d01286626e" Left="[float]1011" Text="[string]VOUT READY" Top="[float]178" VerticalScrollBarVisibility="[ScrollBarVisibility]Hidden" Width="[float]144.1889" />
+			<panel:Label Height="[float]0" Id="b9b22856bf184b07852298d01286626e" LabelOwner="[UIModel]467dee5abe74477d9a74205a86931988" Left="[float]1011" Text="[string]Channel 3 display name" Top="[float]158" Visible="[bool]False" Width="[float]0" />
+			<Line ArrowLocation="[ArrowLocation]None" Data="[PathGeometry]M 0,0 L 16,0" Height="[float]0" Id="53a7259333bc435baee9e474f9a55123" Left="[float]990.0667" Stroke="[SMSolidColorBrush]#ff795548" StrokeThickness="[float]3" Top="[float]217.9333" Width="[float]15.1778" />
+			<core:ChannelStringControl AcceptsReturn="[bool]False" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Output/Channel 4 display name" Height="[float]25.6" HorizontalScrollBarVisibility="[ScrollBarVisibility]Hidden" Id="d6b01d0528c64fb1a086820353cf9c33" IsLabelBoundToChannel="[bool]False" IsReadOnly="[bool]True" Label="[UIModel]c723e80c8fab4475b3194af9d973b0a8" Left="[float]1011" Text="[string]CHANNEL 4" Top="[float]206" VerticalScrollBarVisibility="[ScrollBarVisibility]Hidden" Width="[float]144.1889" />
+			<panel:Label Height="[float]0" Id="c723e80c8fab4475b3194af9d973b0a8" LabelOwner="[UIModel]d6b01d0528c64fb1a086820353cf9c33" Left="[float]1011" Text="[string]Channel 4 display name" Top="[float]186" Visible="[bool]False" Width="[float]0" />
+			<Line ArrowLocation="[ArrowLocation]None" Data="[PathGeometry]M 0,0 L 16,0" Height="[float]0" Id="96ae0157f1a64645ba06fdec50f7ccf0" Left="[float]990.0667" Stroke="[SMSolidColorBrush]#ff5e35b1" StrokeThickness="[float]3" Top="[float]245.6667" Width="[float]15.1778" />
+			<core:ChannelStringControl AcceptsReturn="[bool]False" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Output/Channel 5 display name" Height="[float]25.6" HorizontalScrollBarVisibility="[ScrollBarVisibility]Hidden" Id="f2728581d0a459e8dd8c90ddd924891" IsLabelBoundToChannel="[bool]False" IsReadOnly="[bool]True" Label="[UIModel]1d379cb810064c12a538daea022b26a0" Left="[float]1011" Text="[string]CHANNEL 5" Top="[float]233" VerticalScrollBarVisibility="[ScrollBarVisibility]Hidden" Width="[float]144.1889" />
+			<panel:Label Height="[float]0" Id="1d379cb810064c12a538daea022b26a0" LabelOwner="[UIModel]f2728581d0a459e8dd8c90ddd924891" Left="[float]1011" Text="[string]Channel 5 display name" Top="[float]213" Visible="[bool]False" Width="[float]0" />
+			<Line ArrowLocation="[ArrowLocation]None" Data="[PathGeometry]M 0,0 L 16,0" Height="[float]0" Id="138c4a2f06594e11bf5bc68cdd211cc3" Left="[float]990.0667" Stroke="[SMSolidColorBrush]#ff4e555b" StrokeThickness="[float]3" Top="[float]273.4" Width="[float]15.1778" />
+			<core:ChannelStringControl AcceptsReturn="[bool]False" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Output/Channel 6 display name" Height="[float]25.6" HorizontalScrollBarVisibility="[ScrollBarVisibility]Hidden" Id="5552d1b853444daba94663863ec811db" IsLabelBoundToChannel="[bool]False" IsReadOnly="[bool]True" Label="[UIModel]77a80a3336874d55aa49b8d2ad93f9f9" Left="[float]1011" Text="[string]CHANNEL 6" Top="[float]261" VerticalScrollBarVisibility="[ScrollBarVisibility]Hidden" Width="[float]144.1889" />
+			<panel:Label Height="[float]0" Id="77a80a3336874d55aa49b8d2ad93f9f9" LabelOwner="[UIModel]5552d1b853444daba94663863ec811db" Left="[float]1011" Text="[string]Channel 6 display name" Top="[float]241" Visible="[bool]False" Width="[float]0" />
+			<Line ArrowLocation="[ArrowLocation]None" Data="[PathGeometry]M 0,0 L 16,0" Height="[float]0" Id="ca069cd8f7ef4417b4cd12100e273c03" Left="[float]990.0667" Stroke="[SMSolidColorBrush]#ff00838f" StrokeThickness="[float]3" Top="[float]301.1333" Width="[float]15.1778" />
+			<core:ChannelStringControl AcceptsReturn="[bool]False" Channel="[string]{dc4e09a0-fdfa-4dc4-9eee-2ac8fd61817e}/Output/Channel 7 display name" Height="[float]25.6" HorizontalScrollBarVisibility="[ScrollBarVisibility]Hidden" Id="7d1d5eaa612d4e3ea909f6eae4acc7ed" IsLabelBoundToChannel="[bool]False" IsReadOnly="[bool]True" Label="[UIModel]ce39094889b2400ea8aff8da96bc9020" Left="[float]1011" Text="[string]CHANNEL 7" Top="[float]289" VerticalScrollBarVisibility="[ScrollBarVisibility]Hidden" Width="[float]144.1889" />
+			<panel:Label Height="[float]0" Id="ce39094889b2400ea8aff8da96bc9020" LabelOwner="[UIModel]7d1d5eaa612d4e3ea909f6eae4acc7ed" Left="[float]1011" Text="[string]Channel 7 display name" Top="[float]269" Visible="[bool]False" Width="[float]0" />
+		</core:ScreenSurface>
+	</sd:Screen>
+</SourceFile>
