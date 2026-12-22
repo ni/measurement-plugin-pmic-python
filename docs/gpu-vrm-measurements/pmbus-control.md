@@ -4,7 +4,7 @@ This example uses an NI PXIe-6570/6571 Digital Pattern Instrument as a PMBus mas
 
 Channel A of the EVM is turned ON and OFF over PMBus, and its output voltage is changed from the default 0.88 V to 0.50 V and back. Each script reads back `READ_VOUT` and the status registers to confirm that the DUT accepted the commands.
 
-> **Note:** PMBus Control is an SDC and DPE project, not a Python measurement plug-in. It does not appear in the InstrumentStudio measurement list. Use it to configure the DUT over PMBus before or between the GPU VRM measurements, for example before the Start-up Test.
+> **Note:** PMBus Control is an SDC and DPE project, not a Python measurement plug-in. It does not appear in the InstrumentStudio measurement list. Use it to configure the DUT over PMBus before or between the GPU VRM measurements, for example before the Startup Rise Time Test.
 
 ## Demo Configuration
 

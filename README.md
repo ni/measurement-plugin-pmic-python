@@ -26,7 +26,7 @@ See the [channel-ganging measurement list](docs/channel-ganging/channel-ganging-
 
 ### GPU VRM Measurements (IS Pro Version 26.0 only)
 
-- Start-up Test
+- Startup Rise Time Test
 - PMBus Control (SDC and Digital Pattern Editor project, not a measurement plug-in)
 
 See the [GPU VRM measurement list](docs/gpu-vrm-measurements/gpu-vrm-measurements-index.md) for details.
@@ -36,7 +36,7 @@ See the [GPU VRM measurement list](docs/gpu-vrm-measurements/gpu-vrm-measurement
 The source is split into two sets of plug-ins under [source](source):
 
 - **Measurements - IS Pro Version 24.0**: built for InstrumentStudio Pro 2024 Q1 using the `ni-measurementlink-service` package. Includes Output Voltage Accuracy, Ripple, Line Regulation, and Efficiency and Load Regulation.
-- **Measurements - IS Pro Version 26.0**: built for InstrumentStudio Pro 2026 Q4 using `ni-measurement-plugin-sdk-service`. Includes Output Voltage Accuracy, Ripple, Line Regulation, Efficiency and Load Regulation, PSRR, and channel-ganging plug-ins for Output Voltage Accuracy, Line Regulation and Efficiency and Load Regulation. Also includes the GPU VRM measurement plug-in for Start-up Test.
+- **Measurements - IS Pro Version 26.0**: built for InstrumentStudio Pro 2026 Q4 using `ni-measurement-plugin-sdk-service`. Includes Output Voltage Accuracy, Ripple, Line Regulation, Efficiency and Load Regulation, PSRR, and channel-ganging plug-ins for Output Voltage Accuracy, Line Regulation and Efficiency and Load Regulation. Also includes the GPU VRM measurement plug-in for Startup Rise Time Test.
 
 The 26.0 examples use a separate Poetry project per plug-in; the 24.0 examples continue to use pip. See [development setup](docs/sw-dev.md#setup-by-instrumentstudio-version) for instructions.
 
@@ -47,15 +47,15 @@ Use the set that matches your installed InstrumentStudio Pro version. For the ma
 - NI Programmable Power Supply (PXIe-4151)
 - NI Electronic Load (PXIe-4051)
 - Digital Pattern Instrument (PXIe-6570/1) (note: the software does not include DPI or its dependencies, but it may be required to communicate with the DUT)
-- NI Oscilloscope (PXI-5122) (note: required for Ripple measurement)
-- NI Oscilloscope (PXI-5162) (note: required for Start-up Test measurement)
+- NI Oscilloscope (PXIe-5122) (note: required for Ripple measurement)
+- NI Oscilloscope (PXIe-5162) (note: required for Startup Rise Time Test measurement)
 
 Tested hardware setup:
 
 - PXIe-4151
 - PXIe-4051
-- PXI-5122
-- PXI-5162
+- PXIe-5122
+- PXIe-5162
 - PXIe-6570/1
 
 ## Software Dependencies

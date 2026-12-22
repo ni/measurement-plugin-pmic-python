@@ -1,7 +1,7 @@
-"""Start-up Test measurement plug-in.
+"""Startup Rise Time Test measurement plug-in.
 
 Powers the DUT with an NI-DCPower SMU and captures its start-up with an NI oscilloscope
-(VOUT, PWM, ENABLE, VOUT READY and up to four more channels).
+(VOUT, PWM, ENABLE and VOUT READY).
 
 Cursor times are estimated at the configured low and high thresholds. The reported
 V1 and V2 are the selected acquired samples; delta V = V2 - V1 and delta t = t2 - t1.
@@ -13,7 +13,6 @@ import pathlib
 import sys
 import threading
 import time
-from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager
 from typing import Iterator
 
@@ -35,14 +34,11 @@ from _helpers import (
     configure_logging,
     configure_scope,
     cursor_xy,
-    discover_power_supplies,
-    discover_scopes,
     fetch_waveforms,
     find_cursors,
     results_table,
     stack_display_waveforms,
     to_display_xy,
-    update_resource_dropdowns,
     verbosity_option,
 )
 
@@ -50,16 +46,11 @@ _logger = logging.getLogger(__name__)
 
 script_or_exe = sys.executable if getattr(sys, "frozen", False) else __file__
 service_directory = pathlib.Path(script_or_exe).resolve().parent
-UI_FILE = service_directory / "Start-up Test.measui"
+UI_FILE = service_directory / "Startup Rise Time Test.measui"
 measurement_service = nims.MeasurementService(
-    service_config_path=service_directory / "Start-up Test.serviceconfig",
+    service_config_path=service_directory / "Startup Rise Time Test.serviceconfig",
     ui_file_paths=[UI_FILE],
 )
-
-# Filled at start-up from NI MAX. The resource dropdowns select an index into these lists.
-_SCOPE_RESOURCES: list[str] = []
-_SMU_RESOURCES: list[str] = []
-_RESOURCES_FOUND = threading.Event()  # Set when the instrument search has finished.
 
 _SMU_START_DELAY = 0.5  # Seconds the scope is armed before the SMU output starts.
 _TRIGGER_TIMEOUT = 30.0  # Seconds.
@@ -74,14 +65,18 @@ _VERTICAL_POSITIONS = {
 }
 
 # measure() argument prefix of each channel tab, in CHANNEL_ROLES order.
-_PREFIXES = ("vout", "pwm", "enable", "vout_ready", "channel4", "channel5", "channel6", "channel7")
+_PREFIXES = ("vout", "pwm", "enable", "vout_ready")
 
 
 def _channel_settings(name: str, scope_channel: str, volts_per_division: float):
     """Register the seven settings of one channel tab, in the order of measure()'s arguments."""
+    measurement_service.configuration(f"{name} label", nims.DataType.String, name.upper())
+    measurement_service.configuration(
+        f"{name} scope channel", nims.DataType.IOResource,
+        f"NISCOPE1/{scope_channel}" if scope_channel else "",
+        instrument_type=nims.session_management.INSTRUMENT_TYPE_NI_SCOPE,
+    )
     for setting, data_type, default in (
-        (f"{name} label", nims.DataType.String, name.upper()),
-        (f"{name} scope channel", nims.DataType.String, scope_channel),
         (f"{name} volts per division (V per div)", nims.DataType.Double, volts_per_division),
         (f"{name} display lane", nims.DataType.Int32, 0),
         (f"{name} probe attenuation", nims.DataType.Double, 10.0),
@@ -112,12 +107,13 @@ def _outputs():
 @measurement_service.configuration("Vout low threshold (percent)", nims.DataType.Double, 0.0)
 @measurement_service.configuration("Vout high threshold (percent)", nims.DataType.Double, 100.0)
 # Source Config tab
-@measurement_service.configuration("SMU resource selection", nims.DataType.Int32, 0)
-@measurement_service.configuration("SMU channel", nims.DataType.String, "0")
+@measurement_service.configuration(
+    "SMU resource selection", nims.DataType.IOResource, "NISMU1",
+    instrument_type=nims.session_management.INSTRUMENT_TYPE_NI_DCPOWER,
+)
 @measurement_service.configuration("SMU voltage level (V)", nims.DataType.Double, 12.0)
 @measurement_service.configuration("SMU current limit (A)", nims.DataType.Double, 10.0)
 # Scope Config tab
-@measurement_service.configuration("Scope resource selection", nims.DataType.Int32, 0)
 @measurement_service.configuration("Time per division (s per div)", nims.DataType.Double, 5.0e-3)
 @measurement_service.configuration("Sample rate (S per s)", nims.DataType.Double, 1.0e7)
 @measurement_service.configuration(
@@ -125,25 +121,19 @@ def _outputs():
 )
 @measurement_service.configuration("Trigger level (V)", nims.DataType.Double, 0.5)
 @measurement_service.configuration("Number of channels", nims.DataType.Int32, 4)
-# Channel tabs 0-7: name, scope channel, volts per division
+# Channel tabs 0-3: name, scope channel, volts per division
 @_channel_settings("Vout", "0", 0.625)
 @_channel_settings("PWM", "1", 2.5)
 @_channel_settings("Enable", "2", 2.5)
 @_channel_settings("Vout Ready", "3", 2.5)
-@_channel_settings("CHANNEL 4", "4", 0.5)
-@_channel_settings("CHANNEL 5", "5", 0.5)
-@_channel_settings("CHANNEL 6", "6", 0.5)
-@_channel_settings("CHANNEL 7", "7", 0.5)
 @_outputs()
 def measure(
     nominal_output_voltage: float,
     low_threshold: float,
     high_threshold: float,
-    smu_resource_selection: int,
-    smu_channel: str,
+    smu_resource_selection: str,
     smu_voltage_level: float,
     smu_current_limit: float,
-    scope_resource_selection: int,
     time_per_division: float,
     sample_rate: float,
     trigger_source: SignalRole,
@@ -158,18 +148,6 @@ def measure(
     vout_ready_label: str, vout_ready_scope_channel: str, vout_ready_volts_per_division: float,
     vout_ready_display_lane: int, vout_ready_probe_attenuation: float, vout_ready_input_impedance: float,
     vout_ready_coupling: Coupling,
-    channel4_label: str, channel4_scope_channel: str, channel4_volts_per_division: float,
-    channel4_display_lane: int, channel4_probe_attenuation: float, channel4_input_impedance: float,
-    channel4_coupling: Coupling,
-    channel5_label: str, channel5_scope_channel: str, channel5_volts_per_division: float,
-    channel5_display_lane: int, channel5_probe_attenuation: float, channel5_input_impedance: float,
-    channel5_coupling: Coupling,
-    channel6_label: str, channel6_scope_channel: str, channel6_volts_per_division: float,
-    channel6_display_lane: int, channel6_probe_attenuation: float, channel6_input_impedance: float,
-    channel6_coupling: Coupling,
-    channel7_label: str, channel7_scope_channel: str, channel7_volts_per_division: float,
-    channel7_display_lane: int, channel7_probe_attenuation: float, channel7_input_impedance: float,
-    channel7_coupling: Coupling,
 ):
     """Power the DUT, capture its start-up and place cursors C1 and C2 on VOUT."""
     settings = locals()
@@ -187,53 +165,70 @@ def measure(
         )
         for p, role in zip(_PREFIXES, CHANNEL_ROLES)
     ]
-    display_names = tuple(tab.label for tab in tabs)
-
     if not (math.isfinite(nominal_output_voltage) and nominal_output_voltage > 0):
         raise ValueError("Nominal Output Voltage must be greater than 0 V.")
     if not low_threshold < high_threshold:
         raise ValueError("Low Threshold (%) must be lower than High Threshold (%).")
     if not 1 <= number_of_channels <= len(tabs):
-        raise ValueError("Select Number Of Channels (1-8).")
-    if not _RESOURCES_FOUND.is_set():
-        yield _progress("Waiting for the instrument search to finish.", display_names)
-        _RESOURCES_FOUND.wait()
-    if not 0 <= scope_resource_selection < len(_SCOPE_RESOURCES):
-        raise ValueError("Select an NI-SCOPE resource. If none is listed, check NI MAX and restart the service.")
-    if not 0 <= smu_resource_selection < len(_SMU_RESOURCES):
-        raise ValueError("Select an NI-DCPower resource. If none is listed, check NI MAX and restart the service.")
+        raise ValueError("Select Number Of Channels (1-4).")
+    smu_resource_selection = smu_resource_selection.strip()
+    if not smu_resource_selection:
+        raise ValueError("Select an NI-DCPower resource.")
     if time_per_division <= 0 or sample_rate <= 0:
         raise ValueError("Time / Division and Sample Rate must be greater than 0.")
 
+    display_names = tuple(
+        tab.label if index < number_of_channels else "" for index, tab in enumerate(tabs)
+    )
     # The first N channel tabs are displayed. VOUT and the trigger source are always acquired.
     displayed = tabs[:number_of_channels]
     acquired = displayed + [
         tab for tab in tabs[number_of_channels:] if tab.role in (SignalRole.VOUT, trigger_source)
     ]
-    scope_channels = [tab.channel for tab in acquired]
-    if len(set(scope_channels)) != len(scope_channels):
-        raise ValueError(f"Each acquired signal needs its own scope channel (got {scope_channels}).")
+    scope_resources = [tab.channel for tab in acquired]
+    if any(not resource for resource in scope_resources):
+        raise ValueError("Select an NI-SCOPE resource for each acquired signal.")
+    if len(set(scope_resources)) != len(scope_resources):
+        raise ValueError(f"Each acquired signal needs its own scope channel (got {scope_resources}).")
     assign_display_lanes(displayed)
-    trigger_channel = next(tab.channel for tab in tabs if tab.role == trigger_source)
-    scope_resource = _SCOPE_RESOURCES[scope_resource_selection]
-    smu_resource = _SMU_RESOURCES[smu_resource_selection]
-
     cancel = threading.Event()
     measurement_service.context.add_cancel_callback(cancel.set)
 
-    yield _progress(f"Opening NI-DCPower resource {smu_resource}, channel {smu_channel}.", display_names)
-    with _configured_supply(smu_resource, smu_channel, smu_voltage_level, smu_current_limit) as supply:
-        yield _progress(f"Configuring NI-SCOPE resource {scope_resource}.", display_names)
-        with niscope.Session(resource_name=scope_resource) as scope:
-            configure_scope(scope, acquired, time_per_division, sample_rate, trigger_channel, trigger_level)
-            with scope.initiate():
-                yield _progress("Scope armed. Starting SMU output in 500 ms.", display_names)
-                if cancel.wait(_SMU_START_DELAY):
-                    _abort()
-                with supply.initiate():
-                    yield _progress("SMU output is ON; waiting for the scope trigger.", display_names)
-                    _wait_for_acquisition(scope, cancel)
-                    waveforms = fetch_waveforms(scope, acquired, timeout=5.0)
+    yield _progress("Reserving the selected SMU and oscilloscope.", display_names)
+    with measurement_service.context.reserve_sessions([smu_resource_selection, *scope_resources]) as reservation:
+        with (
+            reservation.initialize_nidcpower_sessions(),
+            reservation.initialize_niscope_sessions(),
+        ):
+            smu_connection = reservation.get_nidcpower_connection(smu_resource_selection)
+            if not smu_connection.channel_name:
+                raise ValueError("Select an NI-DCPower resource that maps to one supply channel.")
+            connections = [
+                reservation.get_niscope_connection(resource) for resource in scope_resources
+            ]
+            scope = connections[0].session
+            if any(connection.session is not scope for connection in connections):
+                raise ValueError("All acquired channels must use the same oscilloscope as Vout.")
+            if any(not connection.channel_name for connection in connections):
+                raise ValueError("Each acquired signal must map to a scope channel.")
+            scope_channels = [connection.channel_name for connection in connections]
+            if len(set(scope_channels)) != len(scope_channels):
+                raise ValueError("Each acquired signal must map to a different scope channel.")
+            for tab, channel in zip(acquired, scope_channels):
+                tab.channel = channel
+            trigger_channel = next(tab.channel for tab in acquired if tab.role == trigger_source)
+            supply = smu_connection.session
+            yield _progress(f"Configuring NI-SCOPE resource {scope_resources[0]}.", display_names)
+            with _configured_supply(supply, smu_connection.channel_name, smu_voltage_level, smu_current_limit):
+                configure_scope(scope, acquired, time_per_division, sample_rate, trigger_channel, trigger_level)
+                with scope.initiate():
+                    yield _progress("Scope armed. Starting SMU output in 500 ms.", display_names)
+                    if cancel.wait(_SMU_START_DELAY):
+                        _abort()
+                    with supply.channels[smu_connection.channel_name].initiate():
+                        yield _progress("SMU output is ON; waiting for the scope trigger.", display_names)
+                        _wait_for_acquisition(scope, cancel)
+                        waveforms = fetch_waveforms(scope, acquired, timeout=5.0)
     # Leaving the blocks above turns the SMU output off and closes both instruments.
 
     result = find_cursors(waveforms[SignalRole.VOUT], nominal_output_voltage, low_threshold, high_threshold)
@@ -264,25 +259,24 @@ def _progress(status: str, display_names: tuple[str, ...]) -> tuple:
 
 @contextmanager
 def _configured_supply(
-    resource_name: str, channel_name: str, voltage_level: float, current_limit: float
-) -> Iterator[nidcpower.Session]:
+    session: nidcpower.Session, channel_name: str, voltage_level: float, current_limit: float
+) -> Iterator[None]:
     """Configure the SMU as a DC voltage source; its output is always turned off on exit."""
     if current_limit <= 0:
         raise ValueError("SMU current limit must be greater than 0 A.")
-    channel_name = channel_name.strip()
-    with nidcpower.Session(resource_name=f"{resource_name}/{channel_name}", reset=True) as session:
-        try:
-            channel = session.channels[channel_name]
-            channel.output_function = nidcpower.OutputFunction.DC_VOLTAGE
-            channel.voltage_level_autorange = True
-            channel.current_limit_autorange = True
-            channel.current_limit = current_limit
-            channel.voltage_level = voltage_level
-            channel.source_delay = 110e-9
-            channel.output_enabled = True
-            yield session
-        finally:
-            session.disable()
+    channel = session.channels[channel_name]
+    try:
+        channel.reset()
+        channel.output_function = nidcpower.OutputFunction.DC_VOLTAGE
+        channel.voltage_level_autorange = True
+        channel.current_limit_autorange = True
+        channel.current_limit = current_limit
+        channel.voltage_level = voltage_level
+        channel.source_delay = 110e-9
+        channel.output_enabled = True
+        yield
+    finally:
+        channel.reset()
 
 
 def _wait_for_acquisition(scope: niscope.Session, cancel: threading.Event) -> None:
@@ -302,42 +296,13 @@ def _abort() -> None:
     measurement_service.context.abort(grpc.StatusCode.CANCELLED, "Measurement cancelled.")
 
 
-def _find(kind: str, discover) -> list[str]:
-    """Run an instrument search; a failed search leaves the dropdown empty instead of stopping."""
-    try:
-        return discover()
-    except Exception as error:
-        _logger.error("%s discovery failed: %s", kind, error)
-        return []
-
-
-def _find_instruments() -> None:
-    """Search NI MAX for scopes and SMUs at the same time, then fill the resource dropdowns."""
-    try:
-        with ThreadPoolExecutor(max_workers=2) as pool:
-            smus = pool.submit(_find, "NI-DCPower", discover_power_supplies)
-            scopes = pool.submit(_find, "NI-SCOPE", discover_scopes)
-            _SMU_RESOURCES[:] = smus.result()
-            smu_names = {name.casefold() for name in _SMU_RESOURCES}
-            _SCOPE_RESOURCES[:] = [name for name in scopes.result() if name.casefold() not in smu_names]
-        _logger.info("NI-SCOPE resources: %s, NI-DCPower resources: %s", _SCOPE_RESOURCES, _SMU_RESOURCES)
-        update_resource_dropdowns(UI_FILE, _SCOPE_RESOURCES, _SMU_RESOURCES)
-        _logger.info("Instrument search finished. If the panel was already open, reopen it to refresh the dropdowns.")
-    except Exception:
-        _logger.exception("Updating the resource dropdowns failed.")
-    finally:
-        _RESOURCES_FOUND.set()
-
-
 @click.command
 @verbosity_option
 def main(verbosity: int) -> None:
-    """Host the Start-up Test service."""
+    """Host the Startup Rise Time Test service."""
     configure_logging(verbosity)
-    # Register first so InstrumentStudio connects at once; the slow instrument search runs meanwhile.
     with measurement_service.host_service():
-        threading.Thread(target=_find_instruments, daemon=True).start()
-        _logger.info("Measurement service is running. Searching for instruments in the background...")
+        _logger.info("Measurement service is running.")
         input("Press enter to close the measurement service.\n")
 
 

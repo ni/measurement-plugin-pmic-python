@@ -1,5 +1,5 @@
 @echo off
-REM Starts the Start-up Test measurement service. The -v option shows progress messages.
+REM Starts the Startup Rise Time Test measurement service. The -v option shows progress messages.
 REM If the service stops with an error, the window stays open so the error can be read.
 
 cd /d "%~dp0"

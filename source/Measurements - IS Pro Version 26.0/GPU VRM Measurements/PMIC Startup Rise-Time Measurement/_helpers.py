@@ -1,12 +1,7 @@
-"""Helper types and functions for the Start-up Test measurement."""
+"""Helper types and functions for the Startup Rise Time Test measurement."""
 
 import logging
 import math
-import os
-import pathlib
-import time
-import uuid
-import xml.etree.ElementTree as ET
 from dataclasses import dataclass
 from enum import Enum
 from typing import Callable, TypeVar
@@ -31,10 +26,6 @@ class SignalRole(Enum):
     VOUT = 1
     VOUT_READY = 2
     PWM = 3
-    CHANNEL4 = 4
-    CHANNEL5 = 5
-    CHANNEL6 = 6
-    CHANNEL7 = 7
 
 
 class Coupling(Enum):
@@ -44,10 +35,9 @@ class Coupling(Enum):
     AC = 1
 
 
-# Channel tabs 0-7 in the UI, in this order.
+# Channel tabs 0-3 in the UI, in this order.
 CHANNEL_ROLES = (
     SignalRole.VOUT, SignalRole.PWM, SignalRole.ENABLE, SignalRole.VOUT_READY,
-    SignalRole.CHANNEL4, SignalRole.CHANNEL5, SignalRole.CHANNEL6, SignalRole.CHANNEL7,
 )
 
 # Names used in the UI setting names, e.g. "Vout scope channel" or "PWM waveform".
@@ -56,10 +46,6 @@ ROLE_NAMES = {
     SignalRole.PWM: "PWM",
     SignalRole.ENABLE: "Enable",
     SignalRole.VOUT_READY: "Vout Ready",
-    SignalRole.CHANNEL4: "CHANNEL 4",
-    SignalRole.CHANNEL5: "CHANNEL 5",
-    SignalRole.CHANNEL6: "CHANNEL 6",
-    SignalRole.CHANNEL7: "CHANNEL 7",
 }
 
 _VERTICAL_COUPLING = {Coupling.DC: niscope.VerticalCoupling.DC, Coupling.AC: niscope.VerticalCoupling.AC}
@@ -291,76 +277,6 @@ def results_table(result: StartupResult | None) -> array_pb2.String2DArray:
         ["delta t", format_si(r.delta_t, "s")],
     ]
     return array_pb2.String2DArray(rows=len(rows), columns=2, data=[cell for row in rows for cell in row])
-
-
-def _discover(expert_filter: Callable[[str], bool]) -> list[str]:
-    """Resource names found by the NI MAX discovery experts that pass expert_filter."""
-    import nisyscfg
-
-    with nisyscfg.Session(timeout=10) as session:
-        experts = [e.expert_name for e in session.get_system_experts() if expert_filter(e.expert_name.lower())]
-        if not experts:
-            return []
-        resources = session.find_hardware(expert_names=",".join(experts))
-        try:
-            return sorted({resource.name for resource in resources if resource.name})
-        finally:
-            resources.close()
-
-
-def discover_scopes() -> list[str]:
-    """NI-SCOPE resource names listed in NI MAX."""
-    return _discover(lambda name: "scope" in name)
-
-
-def discover_power_supplies() -> list[str]:
-    """NI-DCPower resource names listed in NI MAX."""
-    return _discover(lambda name: name.startswith("nidcpower"))
-
-
-_UI_NAMESPACES = {
-    "": "http://www.ni.com/PlatformFramework",
-    "core": "http://www.ni.com/ConfigurationBasedSoftware.Core",
-    "lv": "http://www.ni.com/Controls.LabVIEW.Design",
-    "panel": "http://www.ni.com/PanelCommon",
-    "sd": "http://www.ni.com/InstrumentFramework/ScreenDocument",
-}
-
-
-def update_resource_dropdowns(ui_path: pathlib.Path, scopes: list[str], smus: list[str]) -> None:
-    """Write the found instruments into the Scope and SMU resource dropdowns of the UI file."""
-    for prefix, namespace in _UI_NAMESPACES.items():
-        ET.register_namespace(prefix, namespace)
-    tree = ET.parse(ui_path)
-    for setting, resources, empty_text in (
-        ("Scope resource selection", scopes, "No NI-SCOPE resources found"),
-        ("SMU resource selection", smus, "No NI-DCPower resources found"),
-    ):
-        dropdown = next(node for node in tree.iter()
-                        if node.get("Channel", "").endswith(f"/Configuration/{setting}"))
-        for item in [item for item in dropdown if item.tag.endswith("}RingSelectorInfo")]:
-            dropdown.remove(item)
-        for index, name in enumerate(resources or [empty_text]):
-            ET.SubElement(dropdown, f"{{{_UI_NAMESPACES['lv']}}}RingSelectorInfo", {
-                "Id": uuid.uuid4().hex, "DisplayValue": f"[string]{name}", "Value": f"[int]{index}",
-                "ValueType": "[Type]Int32", "IsEnabled": f"[bool]{bool(resources)}",
-            })
-        if int(dropdown.get("Value", "[int]0").removeprefix("[int]")) >= max(1, len(resources)):
-            dropdown.set("Value", "[int]0")
-    tree.getroot().attrib.pop("Checksum", None)
-    ET.indent(tree, space="\t")
-    # Write a temporary file and swap it in, so InstrumentStudio never reads a half-written UI.
-    temporary = pathlib.Path(ui_path).with_name(pathlib.Path(ui_path).name + ".tmp")
-    tree.write(temporary, encoding="utf-8", xml_declaration=True)
-    for attempt in range(10):
-        try:
-            os.replace(temporary, ui_path)
-            return
-        except PermissionError:  # InstrumentStudio is reading the file; try again shortly.
-            if attempt == 9:
-                temporary.unlink(missing_ok=True)
-                raise
-            time.sleep(0.2)
 
 
 def configure_logging(verbosity: int) -> None:
