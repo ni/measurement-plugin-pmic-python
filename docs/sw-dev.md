@@ -36,7 +36,14 @@ Tested with:
 
 ### InstrumentStudio Pro 2026 (IS Pro Version 26.0)
 
-Use Python 3.10 or later, but below 4.0, and install [Poetry](https://python-poetry.org/docs/#installation).
+Use Python 3.10 or later, but below 4.0, and install Poetry.
+
+To install Poetry using pipx, run:
+
+```cmd
+pip install pipx
+pipx install poetry
+```
 
 Each plug-in has its own `pyproject.toml` and `poetry.lock`. From the plug-in's directory,
 select an installed Python interpreter and install its locked dependencies. The following

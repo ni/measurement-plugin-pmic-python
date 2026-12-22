@@ -1,0 +1,20 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<SourceFile Checksum="1FF9D9CB604791B479C683D27B65E0E1E58AB2CE9F649EB8A7EB55C2738ABE4F2057AB52EE063CA90A32587C355A6D4FAECB93F146013DA7880100527E6EC1A6" xmlns="http://www.ni.com/PlatformFramework">
+	<SourceModelFeatureSet>
+		<ParsableNamespace AssemblyFileVersion="9.22.2.49761" FeatureSetName="Editor" Name="http://www.ni.com/PlatformFramework" OldestCompatibleVersion="8.1.0.49152" Version="8.1.0.49152" />
+		<ApplicationVersionInfo Build="26.8.2.49760" Name="InstrumentStudio" PersistenceVersion="22.1.0.0" Version="26.8.2.49760" />
+	</SourceModelFeatureSet>
+	<Project xmlns="http://www.ni.com/PlatformFramework">
+		<EnvoyManagerRootEnvoy Id="1c2e986bcbd1412180ca3da7d1815a68" ModelDefinitionType="EnvoyManagerRootEnvoy" Name="RootEnvoy" />
+		<EmbeddedDefinitionReference Id="7283551e662b4c51b288e3088a87d71c" ModelDefinitionType="NationalInstruments.ProjectExplorer.Modeling.ProjectDataManager" Name="ProjectExplorer">
+			<ProjectExplorer />
+		</EmbeddedDefinitionReference>
+		<NameScopingEnvoy Id="4f18a79d942245c4a4212847d6770430" ModelDefinitionType="DefaultTarget" Name="DefaultTarget">
+			<DefaultTarget />
+			<SourceFileReference Bindings="EnvoyManager" Id="33e86daca54240128e87fdb8a8ef2461" ModelDefinitionType="NationalInstruments.InstrumentFramework.Document.SourceModel.UnifiedTask" Name="tps536c7-sdc.sfp" StoragePath="tps536c7-sdc.sfp" />
+			<FileReference Bindings=".csv" Id="8f56ceb5bb684df79202af39c939fc6d" ModelDefinitionType="{http://www.ni.com/PlatformFramework}ExternalFile" Name="tps536c7_diomap.csv" StoragePath="sdc\tps536c7_diomap.csv" />
+			<FileReference Bindings=".csv" Id="3292d98351d849d8a8759e6940bc2032" ModelDefinitionType="{http://www.ni.com/PlatformFramework}ExternalFile" Name="tps536c7_regmap.csv" StoragePath="sdc\tps536c7_regmap.csv" />
+		</NameScopingEnvoy>
+	</Project>
+	<ProjectInformation xmlns="http://www.ni.com/PlatformFramework" />
+</SourceFile>

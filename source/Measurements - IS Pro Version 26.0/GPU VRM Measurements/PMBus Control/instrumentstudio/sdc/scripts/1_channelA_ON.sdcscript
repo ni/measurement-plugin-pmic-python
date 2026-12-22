@@ -1,0 +1,26 @@
+// TPS536C7EVM-051: turn channel A (rail A, all 12 phases) ON.
+// Needs EVM switch S1 ON. Safe to run right after a power cycle.
+
+writereg TPS536C7-addressing_write_protect-PAGE 0
+writereg TPS536C7-addressing_write_protect-WRITE_PROTECT 0
+writereg TPS536C7-addressing_write_protect-PHASE 255
+writereg TPS536C7-fault_warning_status_cmd-CLEAR_FAULTS 0
+wait 50
+
+// Phase shedding off, all 12 phases in FCCM.
+writereg TPS536C7-pwm_config-POWER_MODE 3
+// ON first so handing control to PMBus never drops a running rail.
+writereg TPS536C7-on_off_margin-OPERATION 128
+// 0x1F = S1 AND OPERATION. Resets to 0x17 (S1 only) at every power-up.
+writereg TPS536C7-on_off_margin-ON_OFF_CONFIG 31
+wait 50
+// OPERATION written while ON_OFF_CONFIG was 0x17 is not acted on - send it again.
+writereg TPS536C7-on_off_margin-OPERATION 128
+wait 500
+
+// Expect 128, 31, READ_VOUT = setpoint (901 = 0.88 V, 512 = 0.50 V), STATUS_WORD 0.
+readreg TPS536C7-on_off_margin-OPERATION
+readreg TPS536C7-on_off_margin-ON_OFF_CONFIG
+readreg TPS536C7-telemetry_word-READ_VOUT
+readreg TPS536C7-fault_warning_status_word-STATUS_WORD
+readreg TPS536C7-fault_warning_status-STATUS_CML
