@@ -1,0 +1,41 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<SourceFile Checksum="003A6981C0C3212F008E01893132374E93C7D9CAD051DEC81D4C85B7DF587DEDFD63B9EDFEC6A15A6FB73E662E31D1CDCC5A1D5568402796970F0D9C14A76A5E" xmlns="http://www.ni.com/PlatformFramework">
+	<SourceModelFeatureSet>
+		<ParsableNamespace AssemblyFileVersion="9.22.0.49847" FeatureSetName="Digital Pattern Editor" Name="http://www.ni.com/PatternBasedDigital" OldestCompatibleVersion="4.5.0.0" Version="9.22.0.49152" />
+		<ParsableNamespace AssemblyFileVersion="9.22.0.49847" FeatureSetName="Editor" Name="http://www.ni.com/PlatformFramework" OldestCompatibleVersion="8.1.0.49152" Version="8.1.0.49152" />
+		<ApplicationVersionInfo Build="9.22.0.49847" Name="Digital Pattern Editor" Version="26.8.0" />
+	</SourceModelFeatureSet>
+	<Project xmlns="http://www.ni.com/PlatformFramework">
+		<EnvoyManagerRootEnvoy Id="1" ModelDefinitionType="EnvoyManagerRootEnvoy" Name="RootEnvoy" />
+		<EmbeddedDefinitionReference Id="2" ModelDefinitionType="NationalInstruments.ProjectExplorer.Modeling.ProjectDataManager" Name="ProjectExplorer">
+			<ProjectExplorer />
+		</EmbeddedDefinitionReference>
+		<NameScopingEnvoy Id="3" ModelDefinitionType="DefaultTarget" Name="DefaultTarget">
+			<DefaultTarget />
+			<EmbeddedDefinitionReference Id="163" ModelDefinitionType="{http://www.ni.com/PatternBasedDigital}CaptureResultsDefinition" Name="CaptureResults">
+				<CaptureResultsDefinition xmlns="http://www.ni.com/PatternBasedDigital" />
+			</EmbeddedDefinitionReference>
+			<EmbeddedDefinitionReference Id="165" ModelDefinitionType="{http://www.ni.com/PatternBasedDigital}BurstResultsDefinition" Name="BurstResults">
+				<BurstResultsDefinition xmlns="http://www.ni.com/PatternBasedDigital" />
+			</EmbeddedDefinitionReference>
+			<EmbeddedDefinitionReference Id="168" ModelDefinitionType="{http://www.ni.com/PatternBasedDigital}DigitalScopeDefinition" Name="DigitalScope">
+				<DigitalScopeDefinition xmlns="http://www.ni.com/PatternBasedDigital" />
+			</EmbeddedDefinitionReference>
+			<FileReference Id="175" ModelDefinitionType="TimingDefinition" Name="I2C_Timeset.digitiming" StoragePath="Digital\Timing\I2C_Timeset.digitiming" p4:IsActive="True" xmlns:p4="http://www.ni.com/PatternBasedDigital" />
+			<FileReference Id="183" ModelDefinitionType="SpecificationsDefinition" Name="Specifications.specs" StoragePath="Specifications\Specifications.specs" />
+			<FileReference Id="186" ModelDefinitionType="PinLevelsDefinition" Name="PinLevels.digilevels" StoragePath="Digital\Levels\PinLevels.digilevels" p4:IsActive="True" xmlns:p4="http://www.ni.com/PatternBasedDigital" />
+			<FileReference Id="231" ModelDefinitionType="PinMap" Name="PinMap.pinmap" StoragePath="Pin Maps\PinMap.pinmap" p4:IsActive="True" xmlns:p4="http://www.ni.com/PatternBasedDigital" />
+			<FileReference Id="234" ModelDefinitionType="DigitalPatternEditor.PatternDefinition" Name="I2C_Read_7bitSlaveAddress.digipat" StoragePath="Digital\Compiled Patterns\I2C\I2C_Read_7bitSlaveAddress.digipat" />
+			<FileReference Id="235" ModelDefinitionType="DigitalPatternEditor.PatternDefinition" Name="I2C_Write_7bitSlaveAddress.digipat" StoragePath="Digital\Compiled Patterns\I2C\I2C_Write_7bitSlaveAddress.digipat" />
+			<FileReference Id="241" ModelDefinitionType="CaptureWaveformDefinition" Name="SDC_Capture.digicapture" StoragePath="Digital\Capture Waveforms\SDC_Capture.digicapture" />
+			<FileReference Id="305" ModelDefinitionType="SourceWaveformDefinition" Name="SDC_Source.tdms" StoragePath="Digital\Source Waveforms\SDC_Source.tdms" />
+			<FileReference Id="321" ModelDefinitionType="DigitalPatternEditor.PatternDefinition" Name="I2C_Write_7bitSlaveAddress_Send_Only.digipat" StoragePath="Digital\Compiled Patterns\I2C\I2C_Write_7bitSlaveAddress_Send_Only.digipat" />
+			<FileReference Id="322" ModelDefinitionType="DigitalPatternEditor.PatternDefinition" Name="I2C_Read_7bitSlaveAddress_Word.digipat" StoragePath="Digital\Compiled Patterns\I2C\I2C_Read_7bitSlaveAddress_Word.digipat" />
+			<FileReference Bindings=".digipatsrc" Id="323" ModelDefinitionType="{http://www.ni.com/PlatformFramework}ExternalFile" Name="I2C_Read_7bitSlaveAddress_Word.digipatsrc" StoragePath="Digital\Pattern Sources\I2C_Read_7bitSlaveAddress_Word.digipatsrc" />
+		</NameScopingEnvoy>
+		<EmbeddedDefinitionReference Id="9" ModelDefinitionType="DigitalPatternEditor.ProjectPropertiesDefinition" Name="ProjectProperties">
+			<ProjectPropertiesDefinition xmlns="http://www.ni.com/PatternBasedDigital" />
+		</EmbeddedDefinitionReference>
+	</Project>
+	<ProjectInformation xmlns="http://www.ni.com/PlatformFramework" />
+</SourceFile>

@@ -1,0 +1,23 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<PinMap schemaVersion="1.2" xmlns="http://www.ni.com/TestStand/SemiconductorModule/PinMap.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+	<Instruments>
+		<NIDigitalPatternInstrument name="NI6570" numberOfChannels="32" />
+	</Instruments>
+	<Pins>
+		<DUTPin name="SCL_I2C" />
+		<DUTPin name="SDA_I2C" />
+	</Pins>
+	<PinGroups>
+		<PinGroup name="I2C">
+			<PinReference pin="SCL_I2C" />
+			<PinReference pin="SDA_I2C" />
+		</PinGroup>
+	</PinGroups>
+	<Sites>
+		<Site siteNumber="0" />
+	</Sites>
+	<Connections>
+		<Connection channel="10" instrument="NI6570" pin="SCL_I2C" siteNumber="0" />
+		<Connection channel="11" instrument="NI6570" pin="SDA_I2C" siteNumber="0" />
+	</Connections>
+</PinMap>

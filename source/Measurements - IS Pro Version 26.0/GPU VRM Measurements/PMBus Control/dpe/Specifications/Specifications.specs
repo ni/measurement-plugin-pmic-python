@@ -1,0 +1,131 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Specifications xmlns:f="http://www.ni.com/schemas/Semiconductor/Formula.xsd" schemaVersion="1.0" xmlns="http://www.ni.com/schemas/Semiconductor/Specifications.xsd">
+  <Section name="NIDigital">
+    <f:Formula symbol="tOne_tick">
+      <f:Definition>10 ns</f:Definition>
+      <f:Comment>Digital Pattern instrument Minimum period</f:Comment>
+    </f:Formula>
+  </Section>
+  <Section name="I2C">
+    <f:Formula symbol="Clk_Freq">
+      <f:Definition>50000 Hz</f:Definition>
+      <f:Comment>Clock frequency for I2C transaction</f:Comment>
+    </f:Formula>
+    <f:Formula symbol="tperiod">
+      <f:Definition>1 / I2C.Clk_Freq</f:Definition>
+      <f:Comment>I2C Clock period</f:Comment>
+    </f:Formula>
+    <f:Formula symbol="tdelay">
+      <f:Definition>30 µs</f:Definition>
+      <f:Comment>I2C delay time. Fixed: 3*tperiod exceeds the 6571 40 us vector period and TPS536C7 50 us SCL-high limit below 100 kHz</f:Comment>
+    </f:Formula>
+    <f:Formula symbol="tLOW">
+      <f:Definition>I2C.tperiod * 7 / 8</f:Definition>
+      <f:Comment>I2C Low Time. 7/8 of the period: TPS536C7 clock-stretches in the low phase and the 6571 cannot wait</f:Comment>
+    </f:Formula>
+    <f:Formula symbol="tHIGH">
+      <f:Definition>I2C.tperiod / 8</f:Definition>
+      <f:Comment>I2C High time (TPS536C7 min 0.26 us)</f:Comment>
+    </f:Formula>
+    <f:Formula symbol="tSTOP_LOW">
+      <f:Definition>30 µs</f:Definition>
+      <f:Comment>SCL held low after the last ACK before STOP, so the TPS536C7 finishes processing before STOP</f:Comment>
+    </f:Formula>
+    <f:Formula symbol="tSU_STA">
+      <f:Definition>0.6 µs</f:Definition>
+      <f:Comment>I2C Start Setup time</f:Comment>
+    </f:Formula>
+    <f:Formula symbol="tHD_STA">
+      <f:Definition>1 µs</f:Definition>
+      <f:Comment>I2C Start hold time</f:Comment>
+    </f:Formula>
+    <f:Formula symbol="tHD_DAT">
+      <f:Definition>I2C.tperiod / 4</f:Definition>
+      <f:Comment>I2C Data hold time</f:Comment>
+    </f:Formula>
+    <f:Formula symbol="tSU_DAT">
+      <f:Definition>I2C.tperiod / 4</f:Definition>
+      <f:Comment>I2C Data Setup time</f:Comment>
+    </f:Formula>
+    <f:Formula symbol="tSU_STO">
+      <f:Definition>0.6 µs</f:Definition>
+      <f:Comment>I2C Stop setup time</f:Comment>
+    </f:Formula>
+    <f:Formula symbol="tBUF">
+      <f:Definition>30 µs</f:Definition>
+      <f:Comment>I2C Buffer time. Extra bus-free time so the TPS536C7 firmware is ready for back-to-back transactions</f:Comment>
+    </f:Formula>
+    <f:Formula symbol="Clk_Freq_HS">
+      <f:Definition>400 kHz</f:Definition>
+      <f:Comment>Clock frequency for High Speed master code</f:Comment>
+    </f:Formula>
+    <f:Formula symbol="tperiod_HS">
+      <f:Definition>1 / I2C.Clk_Freq_HS</f:Definition>
+      <f:Comment>I2C Clock period for High Speed master code</f:Comment>
+    </f:Formula>
+    <f:Formula symbol="tLOW_HS">
+      <f:Definition>I2C.tperiod_HS / 2</f:Definition>
+      <f:Comment>I2C Low Time for High Speed master code</f:Comment>
+    </f:Formula>
+    <f:Formula symbol="tHIGH_HS">
+      <f:Definition>I2C.tperiod_HS / 2</f:Definition>
+      <f:Comment>I2C High time for High Speed master code</f:Comment>
+    </f:Formula>
+    <f:Formula symbol="tSU_DAT_HS">
+      <f:Definition>I2C.tperiod_HS / 4</f:Definition>
+      <f:Comment>I2C Data Setup time for High Speed master code</f:Comment>
+    </f:Formula>
+    <f:Formula symbol="tHD_DAT_HS">
+      <f:Definition>I2C.tperiod_HS / 4</f:Definition>
+      <f:Comment>I2C Data hold time for High Speed master code</f:Comment>
+    </f:Formula>
+    <f:Formula symbol="VIL_SCL">
+      <f:Definition>0 V</f:Definition>
+      <f:Comment>Max voltage read as 0 by DUT in SCL line</f:Comment>
+    </f:Formula>
+    <f:Formula symbol="VIH_SCL">
+      <f:Definition>3.3 V</f:Definition>
+      <f:Comment>Min voltage read as 1 by DUT in SCL line</f:Comment>
+    </f:Formula>
+    <f:Formula symbol="VIL_SDA">
+      <f:Definition>0 V</f:Definition>
+      <f:Comment>Max voltage read as 0 by DUT in SDA line</f:Comment>
+    </f:Formula>
+    <f:Formula symbol="VIH_SDA">
+      <f:Definition>3.3 V</f:Definition>
+      <f:Comment>Min voltage read as 1 by DUT in SDA line</f:Comment>
+    </f:Formula>
+    <f:Formula symbol="VOL_SCL">
+      <f:Definition>0.4</f:Definition>
+      <f:Comment>Max voltage sent as 0 by DUT in SCL line</f:Comment>
+    </f:Formula>
+    <f:Formula symbol="VOH_SCL">
+      <f:Definition>2.9</f:Definition>
+      <f:Comment>Min voltage sent as 1 by DUT in SCL line</f:Comment>
+    </f:Formula>
+    <f:Formula symbol="VOL_SDA">
+      <f:Definition>0.4</f:Definition>
+      <f:Comment>Max voltage sent as 0 by DUT in SDA line</f:Comment>
+    </f:Formula>
+    <f:Formula symbol="VOH_SDA">
+      <f:Definition>2.9</f:Definition>
+      <f:Comment>Min voltage sent as 1 by DUT in SDA line</f:Comment>
+    </f:Formula>
+    <f:Formula symbol="VCOM_SCL">
+      <f:Definition>3.3 V</f:Definition>
+      <f:Comment>SCL Active Load Voltage</f:Comment>
+    </f:Formula>
+    <f:Formula symbol="ICOM_SCL">
+      <f:Definition>1.5 mA</f:Definition>
+      <f:Comment>SCL Active Load Current</f:Comment>
+    </f:Formula>
+    <f:Formula symbol="VCOM_SDA">
+      <f:Definition>3.3 V</f:Definition>
+      <f:Comment>SDA Active Load Voltage</f:Comment>
+    </f:Formula>
+    <f:Formula symbol="ICOM_SDA">
+      <f:Definition>1.5 mA</f:Definition>
+      <f:Comment>SDA Active Load Current</f:Comment>
+    </f:Formula>
+  </Section>
+</Specifications>

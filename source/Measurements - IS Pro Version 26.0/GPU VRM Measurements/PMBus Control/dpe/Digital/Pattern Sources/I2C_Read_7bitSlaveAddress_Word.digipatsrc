@@ -1,0 +1,45 @@
+// SMBus Read Word for SDC. SDC sources a single ACK bit (1 = NACK) per read, so the
+// master ACK after the low byte is driven by the pattern and the sourced bit is used
+// only as the final NACK after the high byte.
+file_format_version 1.1;
+timeset one_tick, i2c_start, i2c_arb_clock, i2c_low, i2c_repeated_start, i2c_clock, i2c_stop, i2c_tbuf;
+
+pattern I2C_Read_7bitSlaveAddress_Word (SCL_I2C, SDA_I2C)
+{
+source_start(SDC_Source)			one_tick				X		X;		// Declaring the Source Waveform File
+capture_start(SDC_Capture)			one_tick				X		X;		// Declaring the Capture Waveform File
+source_d_replace(0, X)				one_tick				X		X;		// To prevent 657x from driving
+repeat(298)							one_tick				X		X;		// For Providing 3us delay between source_start and source
+set_loop(reg0)						one_tick				X		X;		// To configure for multiple run
+Start:
+jump_if(!seqflag0, Not_HS)			i2c_start				H		0;		// Setting the start bit
+repeat(8), source					i2c_arb_clock			1		D;		// Source high speed master code (0000 1XXX)
+									i2c_low					0		1;		// Data Low to high transition
+									i2c_repeated_start		1		0;		// Repeated start after high speed code
+Not_HS:
+repeat(8), source					i2c_clock				1		D;		// Slave Address (b7 to b0) + W
+set_loop(reg1)						i2c_clock				1		L;		// Capturing ACK
+Write_Byte:
+repeat(8), source					i2c_clock				1		D;		// Address of register to be read
+end_loop(Write_Byte)				i2c_clock				1		L;		// Capturing ACK
+									i2c_low					0		1;		// Data Low to high transition
+Read_Rep_Start:
+									i2c_repeated_start		1		0;		// Repeated start for read operation
+Read_Address:
+repeat(8), source					i2c_clock				1		D;		// Slave Address (b7 to b0) + R
+									i2c_clock				1		L;		// Capturing ACK
+Read_Low_Byte:
+repeat(8), capture					i2c_clock				1		V;		// Reading low data byte from slave
+									i2c_clock				1		0;		// Master ACK (pattern driven)
+Read_High_Byte:
+repeat(8), capture					i2c_clock				1		V;		// Reading high data byte from slave
+source								i2c_clock				1		D;		// Master NACK (SDC sourced ACK bit = 1)
+									i2c_low					0		0;		// Data High to Low transition
+Stop:
+									i2c_stop				1		1;		// I2C stop condition
+end_loop(Start)						i2c_tbuf				X		X;		// Buffer time before next I2C start
+capture_stop						one_tick				X		X;		// Releasing the Capture Waveform File
+halt								one_tick				X		X;
+									-						X		X;
+									-						X		X;
+}

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PinLevelsFile xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" schemaVersion="1.0" xmlns="http://www.ni.com/Semiconductor/PinLevels">
+  <PinLevelsSheet>
+    <DigitalPinLevelSets>
+      <DigitalPinLevelSet pin="SCL_I2C">
+        <Vil>I2C.VIL_SCL</Vil>
+        <Vih>I2C.VIH_SCL</Vih>
+        <Vol>I2C.VOL_SCL</Vol>
+        <Voh>I2C.VOH_SCL</Voh>
+        <Iol>I2C.ICOM_SCL</Iol>
+        <Ioh>-I2C.ICOM_SCL</Ioh>
+        <Vcom>I2C.VCOM_SCL</Vcom>
+        <TerminationMode>ActiveLoad</TerminationMode>
+        <Comment>Voltage levels of SCL pin. Active load termination for I2C pull-up.</Comment>
+      </DigitalPinLevelSet>
+      <DigitalPinLevelSet pin="SDA_I2C">
+        <Vil>I2C.VIL_SDA</Vil>
+        <Vih>I2C.VIH_SDA</Vih>
+        <Vol>I2C.VOL_SDA</Vol>
+        <Voh>I2C.VOH_SDA</Voh>
+        <Iol>I2C.ICOM_SDA</Iol>
+        <Ioh>-I2C.ICOM_SDA</Ioh>
+        <Vcom>I2C.VCOM_SDA</Vcom>
+        <TerminationMode>ActiveLoad</TerminationMode>
+        <Comment>Voltage levels of SDA pin. Active load termination for I2C pull-up.</Comment>
+      </DigitalPinLevelSet>
+    </DigitalPinLevelSets>
+  </PinLevelsSheet>
+</PinLevelsFile>

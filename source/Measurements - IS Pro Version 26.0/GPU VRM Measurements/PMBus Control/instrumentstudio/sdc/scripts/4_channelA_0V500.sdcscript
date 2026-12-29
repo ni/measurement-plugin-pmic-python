@@ -1,0 +1,30 @@
+// TPS536C7EVM-051: set channel A (rail A) to 0.500 V. Does not turn the rail on or off.
+// VOUT_MODE = 22 -> code = Vout * 1024. OV/UV limits track VOUT_COMMAND; they are
+// re-written with the EVM factory offsets (fault +/-192 mV, warn +/-176 mV).
+
+writereg TPS536C7-addressing_write_protect-PAGE 0
+writereg TPS536C7-addressing_write_protect-WRITE_PROTECT 0
+writereg TPS536C7-addressing_write_protect-PHASE 255
+
+// VOUT_MAX 1.200 V, VOUT_MIN 0.400 V (must be below the target)
+writereg TPS536C7-voltage_output_limits_word-VOUT_MAX 1229
+writereg TPS536C7-voltage_output_limits_word-VOUT_MIN 410
+// VOUT_COMMAND 0.500 V
+writereg TPS536C7-voltage_output_limits_word-VOUT_COMMAND 512
+wait 300
+
+// OV fault 0.691 V, OV warn 0.676 V, UV warn 0.323 V, UV fault 0.308 V
+writereg TPS536C7-voltage_output_limits_word-VOUT_OV_FAULT_LIMIT 708
+writereg TPS536C7-voltage_output_limits_word-VOUT_OV_WARN_LIMIT 692
+writereg TPS536C7-voltage_output_limits_word-VOUT_UV_WARN_LIMIT 331
+writereg TPS536C7-voltage_output_limits_word-VOUT_UV_FAULT_LIMIT 315
+// Margin high 0.525 V, margin low 0.475 V (+/-5 %)
+writereg TPS536C7-voltage_output_limits_word-VOUT_MARGIN_HIGH 538
+writereg TPS536C7-voltage_output_limits_word-VOUT_MARGIN_LOW 486
+wait 100
+
+// Expect 512; READ_VOUT ~512 when the rail is ON; STATUS_WORD / STATUS_CML 0.
+readreg TPS536C7-voltage_output_limits_word-VOUT_COMMAND
+readreg TPS536C7-telemetry_word-READ_VOUT
+readreg TPS536C7-fault_warning_status_word-STATUS_WORD
+readreg TPS536C7-fault_warning_status-STATUS_CML
